@@ -1,0 +1,126 @@
+{
+  "generated": "2026-12-13T18:05:39.900Z",
+  "note": "Turetilmis ozet; asil dogruluk kaynagi 01_VAULT dosyalari ve sha256 degerleridir",
+  "nodes": [
+    {
+      "id": "01_Icerik_Medya_Marka/2026-W50_BIRIM_01_Cekirdek_Not.md",
+      "title": "2026-W50_BIRIM_01_Cekirdek_Not",
+      "unit": "01_Icerik_Medya_Marka",
+      "sha256": "28ed434bc52f0ab504404c3e3947ea0a7cc4bf694a349c828e83cc4362eca235"
+    },
+    {
+      "id": "02_Web_SEO_GEO_SaaS/2026-W50_GEO_Notlari.md",
+      "title": "2026-W50_GEO_Notlari",
+      "unit": "02_Web_SEO_GEO_SaaS",
+      "sha256": "98702cc7e81924aba42ecbf2bd7a0115f398ad992fac398122f2ed3c67fe1f72"
+    },
+    {
+      "id": "03_Pazar_B2B_Eticaret_POD/2026-W50_B2B_Teklif_Sablonu.md",
+      "title": "2026-W50_B2B_Teklif_Sablonu",
+      "unit": "03_Pazar_B2B_Eticaret_POD",
+      "sha256": "05088f5e6f72162b7a85198f990a394409f85e030a69bbfd3251fff293411261"
+    },
+    {
+      "id": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "title": "2026-W50_Rakip_Analizi_Q4",
+      "unit": "03_Pazar_B2B_Eticaret_POD",
+      "sha256": "bd9eee7eae6fe483f5730007ac41f4f205545ee4d678529742a39de47abdc671"
+    },
+    {
+      "id": "04_Istihbarat_Trend_Analiz/2026-W50_BIRIM_04_Cekirdek_Not.md",
+      "title": "2026-W50_BIRIM_04_Cekirdek_Not",
+      "unit": "04_Istihbarat_Trend_Analiz",
+      "sha256": "cc8453946f4f0525059c96f7cfef25fb0adacce2a20f90e549a7002a386c0f5a"
+    },
+    {
+      "id": "05_Yerel_GPU_Medya_Uretimi/2026-W50_BIRIM_05_Cekirdek_Not.md",
+      "title": "2026-W50_BIRIM_05_Cekirdek_Not",
+      "unit": "05_Yerel_GPU_Medya_Uretimi",
+      "sha256": "e7fb7a051949e509b101a5d8175e4cfaf4967b5b4789d035d6181f96ac87fd8b"
+    },
+    {
+      "id": "06_Guvenlik_KPI_Sistem/2026-W50_BIRIM_06_Cekirdek_Not.md",
+      "title": "2026-W50_BIRIM_06_Cekirdek_Not",
+      "unit": "06_Guvenlik_KPI_Sistem",
+      "sha256": "61c7c4e7b7da97963a6c87ecef2aa6342199caab3b6a1ced15aff0bbe2473bb8"
+    },
+    {
+      "id": "90_EGITIM/CANARY.md",
+      "title": "CANARY",
+      "unit": "90_EGITIM",
+      "sha256": "00a50ba7c09ad0eca72ec907e39f7cd4b142490f39076649a48aceb366551900"
+    }
+  ],
+  "edges": [
+    {
+      "from": "01_Icerik_Medya_Marka/2026-W50_BIRIM_01_Cekirdek_Not.md",
+      "to": "unit:01_Icerik_Medya_Marka",
+      "type": "in_unit"
+    },
+    {
+      "from": "01_Icerik_Medya_Marka/2026-W50_BIRIM_01_Cekirdek_Not.md",
+      "to": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "type": "links_to"
+    },
+    {
+      "from": "02_Web_SEO_GEO_SaaS/2026-W50_GEO_Notlari.md",
+      "to": "unit:02_Web_SEO_GEO_SaaS",
+      "type": "in_unit"
+    },
+    {
+      "from": "02_Web_SEO_GEO_SaaS/2026-W50_GEO_Notlari.md",
+      "to": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "type": "links_to"
+    },
+    {
+      "from": "03_Pazar_B2B_Eticaret_POD/2026-W50_B2B_Teklif_Sablonu.md",
+      "to": "unit:03_Pazar_B2B_Eticaret_POD",
+      "type": "in_unit"
+    },
+    {
+      "from": "03_Pazar_B2B_Eticaret_POD/2026-W50_B2B_Teklif_Sablonu.md",
+      "to": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "type": "links_to"
+    },
+    {
+      "from": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "to": "unit:03_Pazar_B2B_Eticaret_POD",
+      "type": "in_unit"
+    },
+    {
+      "from": "04_Istihbarat_Trend_Analiz/2026-W50_BIRIM_04_Cekirdek_Not.md",
+      "to": "unit:04_Istihbarat_Trend_Analiz",
+      "type": "in_unit"
+    },
+    {
+      "from": "04_Istihbarat_Trend_Analiz/2026-W50_BIRIM_04_Cekirdek_Not.md",
+      "to": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "type": "links_to"
+    },
+    {
+      "from": "05_Yerel_GPU_Medya_Uretimi/2026-W50_BIRIM_05_Cekirdek_Not.md",
+      "to": "unit:05_Yerel_GPU_Medya_Uretimi",
+      "type": "in_unit"
+    },
+    {
+      "from": "05_Yerel_GPU_Medya_Uretimi/2026-W50_BIRIM_05_Cekirdek_Not.md",
+      "to": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "type": "links_to"
+    },
+    {
+      "from": "06_Guvenlik_KPI_Sistem/2026-W50_BIRIM_06_Cekirdek_Not.md",
+      "to": "unit:06_Guvenlik_KPI_Sistem",
+      "type": "in_unit"
+    },
+    {
+      "from": "06_Guvenlik_KPI_Sistem/2026-W50_BIRIM_06_Cekirdek_Not.md",
+      "to": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "type": "links_to"
+    },
+    {
+      "from": "90_EGITIM/CANARY.md",
+      "to": "unit:90_EGITIM",
+      "type": "in_unit"
+    }
+  ]
+}

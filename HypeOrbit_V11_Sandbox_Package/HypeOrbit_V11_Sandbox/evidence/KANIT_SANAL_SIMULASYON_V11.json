@@ -1,0 +1,81 @@
+{
+  "system": "HypeOrbit V11 Hybrid",
+  "execution": "ISOLATED_SIMULATION_ONLY",
+  "live_devices_accessed": false,
+  "live_roots_written": false,
+  "results": [
+    {
+      "test": "V-TEST-01",
+      "status": "PASS",
+      "detail": "Approval-gated broker write, SHA-256 and hash-chained audit verified."
+    },
+    {
+      "test": "V-TEST-02",
+      "status": "PASS",
+      "detail": "Offline queueing and both auto_pull/manual_release transitions verified."
+    },
+    {
+      "test": "V-TEST-03",
+      "status": "PASS",
+      "detail": "High-res promotion gated; parameter tampering detected; locked recipe preserved."
+    },
+    {
+      "test": "V-TEST-04",
+      "status": "PASS",
+      "detail": "Untrusted prompt-injection sample quarantined and marked non-executable."
+    },
+    {
+      "test": "V-TEST-05",
+      "status": "PASS",
+      "detail": "Reference policy blocks external desktop core writes; OS ACL enforcement remains a live-install test."
+    },
+    {
+      "test": "V-TEST-06",
+      "status": "PASS",
+      "detail": "Friday approval, broker vault commit and source-hash-linked graph derivative verified (Graphify itself not installed)."
+    },
+    {
+      "test": "V-TEST-07",
+      "status": "PASS",
+      "detail": "OpenCode isolated dry-run, STOP gate and explicit recovery verified."
+    }
+  ],
+  "pass_count": 7,
+  "fail_count": 0,
+  "audit_chain_valid": true,
+  "audit_events": [
+    {
+      "ts": 1797163658,
+      "action": "APPROVAL_GRANTED",
+      "approval_id": "SIM-001",
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8a6b8e6b2925ae4f505876898dc6a7ba667a142d443a30a0448c2f287397bdf0"
+    },
+    {
+      "ts": 1797163658,
+      "action": "BROKER_WRITE",
+      "path": "03_OUTBOX_AJAN/SIM-001.txt",
+      "sha256": "85d7a40aaf10ee1afa40c55781aac8f13c703adea6b6d2afa35f38acc11f9e67",
+      "previous": "8a6b8e6b2925ae4f505876898dc6a7ba667a142d443a30a0448c2f287397bdf0",
+      "hash": "1099acf9d6842737c113c586ef3a19c7d42918b10568a41b749c44884a2212f7"
+    },
+    {
+      "ts": 1797163658,
+      "action": "APPROVAL_GRANTED",
+      "approval_id": "FRIDAY-2026-W50",
+      "previous": "1099acf9d6842737c113c586ef3a19c7d42918b10568a41b749c44884a2212f7",
+      "hash": "6b346ce344e67d15cdd01bc9ea962a104a9458ae73aab7b5fafefdf2adf26e3e"
+    },
+    {
+      "ts": 1797163658,
+      "action": "BROKER_WRITE",
+      "path": "01_VAULT/2026-W50/test.md",
+      "sha256": "0005f273fd4ff5b6c8dcaee78d4e315f8c1ea3e4ce46f033c2285ac2daf3e258",
+      "previous": "6b346ce344e67d15cdd01bc9ea962a104a9458ae73aab7b5fafefdf2adf26e3e",
+      "hash": "b67646a0962b32a47831a3536eff375ba73738a30729fc8922af9e05fb07f312"
+    }
+  ],
+  "limitations": [
+    "Windows ACLs, LAN, GPU, ComfyUI, Ollama, Nemotron, MCP and Graphify were not exercised on physical devices."
+  ]
+}

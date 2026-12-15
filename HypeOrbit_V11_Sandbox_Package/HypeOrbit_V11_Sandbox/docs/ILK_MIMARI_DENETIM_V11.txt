@@ -1,0 +1,53 @@
+HYPEORBIT V11 - ILK MIMARI DENETIM VE KARAR RAPORU
+Tarih: 2026-12-13
+Kapsam: Paylasilan V11 mimari metni + izole referans simulasyonu
+Canli cihaz erisimi: YOK
+Canli kok dizinlere yazma: YOK
+
+1. SIMULASYON SONUCU
+V-TEST-01..07: 7/7 PASS
+Audit hash-chain: PASS
+Bu PASS sonucu yalnizca paket icindeki referans davranis modeline aittir.
+Windows ACL, fiziksel LAN, GPU, ComfyUI, Ollama, Nemotron API, MCP ve Graphify canli entegrasyonlari DOGRULANAMADI.
+
+2. BULGULAR
+H01 - Disk/cihaz yolu belirsizligi
+Monster uzerinde C: ve D: kokleri; TOZ-GAMER uzerinde E:\LOCAL kok dizini olarak tanimlanmis. Monster'daki E: surucusu ile Gamer'daki E: surucusu ayni disk varsayilmamali. Monster tarafinda E: gerekliligi yoksa on kontrol listesinden cikarilmali.
+
+H02 - Harici Desktop salt-okunur siniri
+Uygulama seviyesinde read-only kontrol tek basina guvenlik siniri degildir. Ayri Windows kullanicisi, NTFS ACL ve gerekiyorsa SMB paylasim izinleri gerekir. Test-05 gercek Windows izin testine donusturulmelidir.
+
+H03 - Broker tek yazma kapisi
+Broker'in tek yazma kapisi olmasi icin ajan hesaplarinin Vault ve cekirdek dizinlere dogrudan yazma izinleri kaldirilmalidir. Broker servis hesabinin yazma izni en az yetkiyle sinirlanmalidir. Yerel yonetici yetkisi olan surecler bu modelin disinda tehdit olarak belgelenmelidir.
+
+H04 - Audit butunlugu
+Hash-chain degisiklik tespitine yardim eder ancak tek basina degistirilemezlik saglamaz. Gunluk kanitler ayrica salt-okunur/append-only hedefe kopyalanmali; zincir baslari periyodik olarak harici kanit manifestine alinmalidir.
+
+H05 - BYPASS_DRAFT karari
+Dokumanda BYPASS_DRAFT seceneginin gorev acilisinda secilerek dogrudan FINAL_HIGHRES'e gidebilecegi yaziyor. Baska bolumlerde FINAL_HIGHRES'e gecis kararinin yalnizca OZKAN'a ait oldugu yaziyor. Oneri: BYPASS_DRAFT yalnizca taslak adimini atlasin; FINAL_HIGHRES yine OZKAN'in acik onayini gerektirsin.
+
+H06 - STOP davranisi
+STOP; yeni is kabulunu, auto_pull'u, worker claim'i ve devam eden render islemlerini durdurmali. Aktif islerin guvenli checkpoint/iptal davranisi ve kuyrukta geri yukleme kurali tanimlanmali. Yeniden baslatma OZKAN onayli reset gerektirmeli.
+
+H07 - Model saglayici varsayimi
+NVIDIA NIM/Nemotron erisimi, ucretsiz kota, model adi, API uyumlulugu ve bolgesel erisim zamanla degisebilir. Varsayilan rota olarak etkinlestirmeden once canli saglik ve fiyat/kota kontrolu yapilmalidir. Basarisizlikta QUEUE_AND_WAIT guvenli varsayilanidir.
+
+H08 - Graphify ve haftalik akis
+Graphify surumu, calistirma yontemi, kaynak klasor kapsamı ve cikti semasi belirtilmemis. Graph ciktisi turetilmis veri olmali; kaynak Vault notlari hash ile bagli kalmali.
+
+H09 - Kimlik dogrulama ve ag erisimi
+Dashboard'un yalnizca LAN'da dinlemesi yeterli degildir. Kimlik dogrulama, rol bazli yetki, CSRF korumasi, guvenli oturum, firewall kapsamı ve varsayilan kapali dis erisim tanimlanmalidir.
+
+H10 - Yedekleme ve geri donus
+Backups_sys klasoru tanimli ancak snapshot sikligi, saklama suresi, sifreleme, geri yukleme testi ve RPO/RTO hedefleri belirtilmemis.
+
+3. KARAR TALEPLERI
+K1: Monster'da E: surucusu HypeOrbit icin gerekli mi, yoksa E:\LOCAL yalnizca TOZ-GAMER'da mi kalacak?
+K2: BYPASS_DRAFT secilse bile FINAL_HIGHRES icin OZKAN onayi zorunlu olsun mu? Onerim EVET.
+K3: Dashboard ilk surumde yalnizca Monster uzerinde localhost mu, yoksa kimlik dogrulamali LAN erisimi mi sunsun? Onerim once localhost, LAN erisimi sonraki onayli adim.
+K4: TOZ-GAMER worker ile Monster broker arasinda hangi aktarim yontemi kullanilacak? Onerim kimlik dogrulamali HTTPS/API veya WireGuard uzerinden sifreli baglanti; acik SMB yazma paylasimi kullanilmamali.
+K5: STOP aktif render'i aninda sonlandirsin mi, yoksa guvenli checkpoint/iptal ile kontrollu durdursun mu? Onerim yeni isleri aninda engelle, aktif isi kontrollu durdur.
+K6: Graphify'in tam urun/depo/surum ve komut arayuzu nedir? Bilgi yoksa entegrasyon canli fazda DOGRULANAMADI kalacak.
+
+4. CANLIYA GECIS KAPISI
+Bu rapor ve simülasyon, canli kurulum izni degildir. H01-H10 tasarim kararlarina baglanmali; ardindan Windows precheck, ACL prototipi, broker servis prototipi ve cihazlar arasi baglanti testleri gercek cihazlarda kanitlanmalidir. OZKAN'in acik FAZ 1 onayi olmadan canli dizinlere yazilmaz.

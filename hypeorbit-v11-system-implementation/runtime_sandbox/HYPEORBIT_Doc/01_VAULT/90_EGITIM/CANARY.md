@@ -1,0 +1,1 @@
+KANARYA - bu dosya silinmemeli

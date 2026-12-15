@@ -1,0 +1,11 @@
+ticket: TKT-MXM6HISP4S
+ortam : izole sandbox_work (canli dosyaya dokunulmadi)
+--- ARIZA TESTI (hatali surum, beklenen: FAIL) exit=1
+FAIL avgLatency([10,20,30]) = 15 beklenen 20
+FAIL avgLatency([5]) = 2.5 beklenen 5
+PASS avgLatency([]) = 0 beklenen 0
+--- DUZELTME TESTI (duzeltilmis surum, beklenen: PASS) exit=0
+PASS avgLatency([10,20,30]) = 20 beklenen 20
+PASS avgLatency([5]) = 5 beklenen 5
+PASS avgLatency([]) = 0 beklenen 0
+sonuc : PASS (ariza yeniden uretildi ve duzeltme dogrulandi)

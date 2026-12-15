@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-13T16:50:30.987Z",
+  "source": "01_VAULT",
+  "noteSha": "90c860a4cb59626805266a18d719487659dbbd7bd8c973078b166dc503fc3244",
+  "nodes": [
+    {
+      "id": "2026-W50",
+      "label": "2026-W50",
+      "type": "hafta"
+    },
+    {
+      "id": "BIRIM-01",
+      "label": "Icerik/Medya/Marka",
+      "type": "birim"
+    },
+    {
+      "id": "VAULT_ADAY_1",
+      "label": "Viral storyboard sablonu",
+      "type": "vault_aday"
+    }
+  ],
+  "edges": [
+    {
+      "from": "2026-W50",
+      "to": "BIRIM-01",
+      "rel": "icerik"
+    },
+    {
+      "from": "BIRIM-01",
+      "to": "VAULT_ADAY_1",
+      "rel": "aday"
+    }
+  ]
+}

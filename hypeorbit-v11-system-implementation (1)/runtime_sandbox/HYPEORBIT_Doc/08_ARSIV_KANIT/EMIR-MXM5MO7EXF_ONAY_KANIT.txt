@@ -1,0 +1,11 @@
+HYPEORBIT KANIT DOSYASI
+dosya   : EMIR-MXM5MO7EXF_ONAY_KANIT.txt
+zaman   : 2026-12-13T18:05:39.031Z
+cihaz   : MONSTER
+ortam   : SANAL (izole sandbox) - canli kok dizin DEGIL
+----------------------------------------------------------------------
+emir: EMIR-MXM5MO7EXF
+karar: APPROVE (OZKAN)
+sonuc: 07_PROJELER/EMIR-MXM5MO7EXF/result.md
+sha256: 442fd574b1eeb03ea1ba604dcfd4b7d654d9496b1c87a056752a8d099b41464a
+taslak_sha256: 442fd574b1eeb03ea1ba604dcfd4b7d654d9496b1c87a056752a8d099b41464a

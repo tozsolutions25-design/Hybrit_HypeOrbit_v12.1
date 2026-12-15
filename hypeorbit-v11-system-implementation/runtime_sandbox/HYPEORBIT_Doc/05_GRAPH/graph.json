@@ -1,0 +1,62 @@
+{
+  "generated": "2026-12-13T18:29:38.274Z",
+  "note": "Turetilmis ozet; asil dogruluk kaynagi 01_VAULT dosyalari ve sha256 degerleridir",
+  "nodes": [
+    {
+      "id": "02_Web_SEO_GEO_SaaS/2026-W50_GEO_Notlari.md",
+      "title": "2026-W50_GEO_Notlari",
+      "unit": "02_Web_SEO_GEO_SaaS",
+      "sha256": "d67ee544a63476e734a557cf1330a866425a534f591e7e8f66a6f4fb604019b9"
+    },
+    {
+      "id": "03_Pazar_B2B_Eticaret_POD/2026-W50_B2B_Teklif_Sablonu.md",
+      "title": "2026-W50_B2B_Teklif_Sablonu",
+      "unit": "03_Pazar_B2B_Eticaret_POD",
+      "sha256": "3b40fa0012febbe932105c891077c50ff353f04f598bd1eaa7f4f235cb96ac0f"
+    },
+    {
+      "id": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "title": "2026-W50_Rakip_Analizi_Q4",
+      "unit": "03_Pazar_B2B_Eticaret_POD",
+      "sha256": "994b9ebd5e6f6ab2dce3f4ad95178559e326dbb2920a445db52402fb08f7cb8c"
+    },
+    {
+      "id": "90_EGITIM/CANARY.md",
+      "title": "CANARY",
+      "unit": "90_EGITIM",
+      "sha256": "00a50ba7c09ad0eca72ec907e39f7cd4b142490f39076649a48aceb366551900"
+    }
+  ],
+  "edges": [
+    {
+      "from": "02_Web_SEO_GEO_SaaS/2026-W50_GEO_Notlari.md",
+      "to": "unit:02_Web_SEO_GEO_SaaS",
+      "type": "in_unit"
+    },
+    {
+      "from": "02_Web_SEO_GEO_SaaS/2026-W50_GEO_Notlari.md",
+      "to": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "type": "links_to"
+    },
+    {
+      "from": "03_Pazar_B2B_Eticaret_POD/2026-W50_B2B_Teklif_Sablonu.md",
+      "to": "unit:03_Pazar_B2B_Eticaret_POD",
+      "type": "in_unit"
+    },
+    {
+      "from": "03_Pazar_B2B_Eticaret_POD/2026-W50_B2B_Teklif_Sablonu.md",
+      "to": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "type": "links_to"
+    },
+    {
+      "from": "03_Pazar_B2B_Eticaret_POD/2026-W50_Rakip_Analizi_Q4.md",
+      "to": "unit:03_Pazar_B2B_Eticaret_POD",
+      "type": "in_unit"
+    },
+    {
+      "from": "90_EGITIM/CANARY.md",
+      "to": "unit:90_EGITIM",
+      "type": "in_unit"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": "V11",
+  "policy": "Yeni MCP canliya alimi yalnizca OZKAN onayiyla. Asagidakiler TASLAKTIR; uc taraf MCP eklenmemistir.",
+  "servers": [
+    {
+      "id": "ho-readonly-shared",
+      "description": "skills_shared ve mcp klasorlerini salt-okunur sunar",
+      "access": "read",
+      "scopes": ["skills_shared", "mcp"],
+      "status": "TASLAK_ONAY_BEKLIYOR",
+      "allowed_clients": ["HERMES", "HERMES_DESKTOP", "OPENCODE"]
+    },
+    {
+      "id": "ho-submit-mailbox",
+      "description": "Harici ajanin girdi birakmasi icin tek yazma noktasi",
+      "access": "write",
+      "scopes": ["02_MAILBOX_IN", "03_OUTBOX_AJAN"],
+      "status": "TASLAK_ONAY_BEKLIYOR",
+      "allowed_clients": ["HERMES_DESKTOP"]
+    }
+  ]
+}

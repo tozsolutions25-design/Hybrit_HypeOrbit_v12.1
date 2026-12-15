@@ -1,0 +1,53 @@
+{
+  "system": "HypeOrbit",
+  "version": "V11-HIBRIT",
+  "owner_business": "TozEcoSolutions",
+  "final_authority": "OZKAN",
+  "ascii_only_paths": true,
+  "devices": {
+    "MONSTER": { "role": "command_center", "host": "EKSIK_BILGI", "note": "Sabit IP/hostname bildirilmedi" },
+    "TOZ-GAMER": { "role": "gpu_worker", "host": "EKSIK_BILGI", "note": "Sabit IP/hostname bildirilmedi" }
+  },
+  "network": {
+    "dashboard_port": null,
+    "dashboard_port_status": "EKSIK_BILGI",
+    "dashboard_port_proposal": 8710,
+    "bind_proposal": "LAN_ONLY_PRIVATE_RANGE",
+    "worker_auth": "shared_token_env:HYPEORBIT_WORKER_TOKEN"
+  },
+  "orchestrator": { "name": "HERMES", "can_approve_for_owner": false },
+  "units": [
+    { "id": "BIRIM-01", "name": "Icerik / Medya / Marka", "vault_dir": "01_Icerik_Medya_Marka", "note_file": "BIRIM-01_Icerik_Medya.md", "keywords": ["senaryo", "storyboard", "marka", "sosyal", "sunum", "icerik", "animasyon"] },
+    { "id": "BIRIM-02", "name": "Web / SEO / GEO / SaaS", "vault_dir": "02_Web_SEO_GEO_SaaS", "note_file": "BIRIM-02_Web_SEO_GEO_SaaS.md", "keywords": ["web", "seo", "geo", "saas", "landing", "sayfa", "api"] },
+    { "id": "BIRIM-03", "name": "Pazar / B2B / E-Ticaret / POD", "vault_dir": "03_Pazar_B2B_Eticaret_POD", "note_file": "BIRIM-03_Pazar_B2B_Eticaret.md", "keywords": ["pazar", "rakip", "b2b", "lead", "teklif", "eticaret", "e-ticaret", "pod", "fiyat"] },
+    { "id": "BIRIM-04", "name": "Istihbarat / Medya Analizi / Oz-Guncelleme", "vault_dir": "04_Istihbarat_Trend_Analiz", "note_file": "BIRIM-04_Istihbarat_Guncelleme.md", "keywords": ["trend", "haber", "istihbarat", "transkript", "analiz", "tarama", "guncelleme"] },
+    { "id": "BIRIM-05", "name": "Yerel GPU / Medya Ussu", "vault_dir": "05_Yerel_GPU_Medya_Uretimi", "note_file": "BIRIM-05_GPU_Medya_Uretim.md", "keywords": ["gpu", "render", "comfyui", "video", "gorsel", "image", "taslak", "uretim"] },
+    { "id": "BIRIM-06", "name": "Guvenlik / Sentinel / Broker / KPI", "vault_dir": "06_Guvenlik_KPI_Sistem", "note_file": "BIRIM-06_Guvenlik_KPI.md", "keywords": ["guvenlik", "sentinel", "kpi", "broker", "audit", "sir"] }
+  ],
+  "queue": {
+    "modes": ["auto_pull", "manual_release"],
+    "default_mode": "manual_release",
+    "heartbeat_timeout_seconds": 90,
+    "job_states": ["QUEUED", "READY_TO_START", "RUNNING", "DONE", "WAITING_APPROVAL", "CANCELLED", "FAILED"],
+    "media_stages": ["DRAFT_LOWRES", "FINAL_HIGHRES"],
+    "promotion_decisions": ["APPROVE_HIGHRES", "REVISE_DRAFT", "REJECT_CANCEL"],
+    "bypass_draft": { "allowed_only_at_task_creation": true }
+  },
+  "param_lock_fields": ["prompt", "scene_motion", "seed", "workflow", "timing_audio"],
+  "friday_decisions": ["ONAY_VAULT", "ONAY_SKILL", "ONAY_ORTAK", "RED", "OPENCODE_CAGIR"],
+  "write_zones": {
+    "BROKER": ["*"],
+    "HERMES": ["03_OUTBOX_AJAN", "04_INBOX_ONAY", "01_VAULT/00_Haftalik_Not_Defterleri"],
+    "UNIT_AGENT": ["03_OUTBOX_AJAN", "01_VAULT/00_Haftalik_Not_Defterleri"],
+    "HERMES_DESKTOP": ["02_MAILBOX_IN", "03_OUTBOX_AJAN"],
+    "OPENCODE": ["opencode_ops/sandbox_work", "opencode_ops/active_tickets", "opencode_ops/test_proofs"],
+    "WORKER": ["gpu_work"]
+  },
+  "protected_zones": ["01_VAULT", "skills_shared", "mcp", "core", "broker", "sentinel", "models_router", "logs"],
+  "untrusted_sources": ["02_MAILBOX_IN", "web", "external_file", "hermes_desktop"],
+  "secrets": {
+    "policy": "Yalnizca ortam degiskeni ADI yazilir; deger asla dosya/log/vault icine yazilmaz.",
+    "env_names": ["NVIDIA_API_KEY", "HYPEORBIT_WORKER_TOKEN"]
+  },
+  "evidence": { "dir": "DOC:08_ARSIV_KANIT", "hash": "sha256" }
+}

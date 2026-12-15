@@ -1,0 +1,29 @@
+{
+  "$schema": "hypeorbit/registry_skills/v11",
+  "updatedAt": "2026-12-13",
+  "sharedRoot": "C:\\HYPEORBIT_System\\skills_shared",
+  "core_skills": [
+    { "id": "skill.emir_parcala", "unit": "HERMES", "version": "1.1.0", "status": "ACTIVE" },
+    { "id": "skill.birim_yonlendir", "unit": "HERMES", "version": "1.1.0", "status": "ACTIVE" },
+    { "id": "skill.broker_yaz", "unit": "BIRIM-06", "version": "1.1.0", "status": "ACTIVE", "privileged": true },
+    { "id": "skill.audit_zincir", "unit": "BIRIM-06", "version": "1.1.0", "status": "ACTIVE", "privileged": true },
+    { "id": "skill.param_lock", "unit": "BIRIM-06", "version": "1.1.0", "status": "ACTIVE", "privileged": true },
+    { "id": "skill.karantina_tara", "unit": "BIRIM-06", "version": "1.1.0", "status": "ACTIVE" },
+    { "id": "skill.draft_lowres", "unit": "BIRIM-05", "version": "1.0.3", "status": "ACTIVE" },
+    { "id": "skill.final_highres", "unit": "BIRIM-05", "version": "1.0.3", "status": "ACTIVE", "gate": "APPROVE_HIGHRES" },
+    { "id": "skill.haftalik_defter", "unit": "HERMES", "version": "1.0.0", "status": "ACTIVE" },
+    { "id": "skill.cuma_kapisi", "unit": "HERMES", "version": "1.0.0", "status": "ACTIVE", "gate": "OZKAN" },
+    { "id": "skill.graphify_guncelle", "unit": "BIRIM-06", "version": "1.0.0", "status": "ACTIVE" },
+    { "id": "skill.kill_switch_stop", "unit": "BIRIM-06", "version": "1.0.0", "status": "ACTIVE", "gate": "OZKAN" }
+  ],
+  "custom_skills": [],
+  "candidates": [
+    { "id": "skill.baslik_varyant", "source": "2026-W50 [SKILL_ADAY]", "status": "PENDING_FRIDAY_GATE" },
+    { "id": "skill.sahne_analizi", "source": "BIRIM-04", "status": "PENDING_FRIDAY_GATE" }
+  ],
+  "rules": [
+    "Yeni skill canliya alimi yalnizca OZKAN onayi ile (Cuma kapisi).",
+    "Desktop oturumu core_skills ve custom_skills'i salt-okunur kullanir.",
+    "custom_skills altina yazan ajan broker denetiminden gecer."
+  ]
+}

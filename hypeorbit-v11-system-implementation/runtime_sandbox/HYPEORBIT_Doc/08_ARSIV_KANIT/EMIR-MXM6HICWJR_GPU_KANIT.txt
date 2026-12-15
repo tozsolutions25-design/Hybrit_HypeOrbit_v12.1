@@ -1,0 +1,14 @@
+HYPEORBIT KANIT DOSYASI
+dosya   : EMIR-MXM6HICWJR_GPU_KANIT.txt
+zaman   : 2026-12-13T18:29:37.741Z
+cihaz   : MONSTER
+ortam   : SANAL (izole sandbox) - canli kok dizin DEGIL
+----------------------------------------------------------------------
+emir        : EMIR-MXM6HICWJR (GPU is 2)
+asama       : GPU
+cozunurluk  : n/a
+param_lock  : -
+taslak sha  : -
+cikti       : 06_MEDYA_VE_VERI/transkript_analiz/JOB-MXM6HID1-3S7J.txt
+cikti sha256: 0d33c29d910110a15eaca4da37dcea8876098d37f32f60a513fa3c2b0191d62c
+bypass_draft: false

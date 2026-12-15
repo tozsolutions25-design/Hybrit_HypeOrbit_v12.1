@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0d12;
+  --color-ink2: #0e131a;
+  --color-panel: #11161e;
+  --color-line: #1e2733;
+  --color-line2: #2a3543;
+  --color-text: #e7ebf1;
+  --color-muted: #8a96a6;
+  --color-teal: #2dd4bf;
+  --color-amber: #f2a93b;
+  --color-u01: #e879a8;
+  --color-u02: #5b9cf8;
+  --color-u03: #9b87f5;
+  --color-u04: #34d399;
+  --color-u05: #f0794a;
+
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0a0d12;
+  color: #e7ebf1;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    linear-gradient(to right, rgba(30, 39, 51, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 39, 51, 0.35) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.28);
+  color: #ffffff;
+}
+
+/* İzli mono etiket — konsol kanal adı */
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a96a6;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  background: linear-gradient(180deg, #11161e 0%, #0e131a 100%);
+  border: 1px solid #1e2733;
+}
+
+.hairline {
+  border-color: #1e2733;
+}
+
+/* LED nabzı */
+@keyframes ledPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 8px 1px currentColor;
+  }
+}
+.led {
+  animation: ledPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+.sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(45, 212, 191, 0.16),
+    transparent
+  );
+  animation: sweep 3.6s linear infinite;
+}
+
+input[type="text"],
+textarea,
+select {
+  background: #0a0d12;
+  border: 1px solid #1e2733;
+  color: #e7ebf1;
+}
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #2dd4bf;
+}
+
+*:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0d12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2733;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3543;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

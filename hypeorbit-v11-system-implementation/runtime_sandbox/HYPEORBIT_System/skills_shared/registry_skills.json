@@ -1,0 +1,40 @@
+{
+  "version": "V11",
+  "policy": "Yeni skill canliya alimi yalnizca OZKAN onayiyla (Cuma ONAY_SKILL).",
+  "skills": [
+    {
+      "id": "quarantine-scan",
+      "file": "core_skills/quarantine-scan.md",
+      "owner": "BIRIM-06",
+      "status": "CORE"
+    },
+    {
+      "id": "param-lock",
+      "file": "core_skills/param-lock.md",
+      "owner": "BIRIM-05",
+      "status": "CORE"
+    },
+    {
+      "id": "weekly-note",
+      "file": "core_skills/weekly-note.md",
+      "owner": "HERMES",
+      "status": "CORE"
+    },
+    {
+      "id": "seo_kontrol_listesi",
+      "file": "custom_skills/seo_kontrol_listesi.md",
+      "owner": "BIRIM-02",
+      "status": "CUSTOM_APPROVED",
+      "approval": 9,
+      "sha256": "4fc3debe5a916492229acc2d49257864850798e7593a4f1f67340e67264ee37f"
+    },
+    {
+      "id": "geo_notlari",
+      "file": "custom_skills/geo_notlari.md",
+      "owner": "BIRIM-02",
+      "status": "CUSTOM_APPROVED",
+      "approval": 11,
+      "sha256": "4c70f188756f2417cb4f8ab3bf84107c1cf78637678b5b3adefd69f415500a8f"
+    }
+  ]
+}

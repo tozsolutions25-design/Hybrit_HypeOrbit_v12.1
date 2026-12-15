@@ -1,0 +1,107 @@
+{
+  "$schema": "hypeorbit/config_master/v11",
+  "system": {
+    "name": "HypeOrbit",
+    "version": "V11-HIBRIT",
+    "business": "TozEcoSolutions",
+    "preparedBy": "@TozSolutions",
+    "finalAuthority": "OZKAN",
+    "locale": "tr-TR",
+    "charset": "ASCII",
+    "timezone": "Europe/Istanbul"
+  },
+  "devices": {
+    "MONSTER": {
+      "role": "Komuta Merkezi",
+      "hostname": "MONSTER",
+      "roots": ["C:\\HYPEORBIT_System", "D:\\HYPEORBIT_Doc"],
+      "runs": ["hermes", "broker", "sentinel", "dashboard", "vault", "graphify"]
+    },
+    "TOZ-GAMER": {
+      "role": "4-Serisi GPU Uretim Ussu",
+      "hostname": "TOZ-GAMER",
+      "roots": ["E:\\LOCAL"],
+      "runs": ["worker_agent", "comfyui", "ollama"],
+      "network": "Ayni Wi-Fi/LAN - DHCP reservation veya dogrulanmis hostname"
+    }
+  },
+  "orchestration": {
+    "orchestrator": "HERMES",
+    "units": {
+      "BIRIM-01": "Icerik, Medya, Marka",
+      "BIRIM-02": "Web, SEO, GEO, SaaS",
+      "BIRIM-03": "Pazar, B2B, E-Ticaret, POD",
+      "BIRIM-04": "Istihbarat, Medya Analizi, Oz-Guncelleme",
+      "BIRIM-05": "Yerel GPU, Medya Uretim Ussu",
+      "BIRIM-06": "Guvenlik, Sentinel, Broker, KPI"
+    },
+    "technicalIntervention": "OPENCODE",
+    "externalDesktop": {
+      "name": "HERMES_AGENT_DESKTOP",
+      "readOnly": ["C:\\HYPEORBIT_System\\skills_shared", "C:\\HYPEORBIT_System\\mcp"],
+      "dropZones": ["D:\\HYPEORBIT_Doc\\02_MAILBOX_IN", "D:\\HYPEORBIT_Doc\\03_OUTBOX_AJAN"],
+      "denyWrite": ["C:\\HYPEORBIT_System", "D:\\HYPEORBIT_Doc\\01_VAULT"]
+    }
+  },
+  "broker": {
+    "singleWriteGate": true,
+    "writableRoots": [
+      "D:\\HYPEORBIT_Doc\\02_MAILBOX_IN",
+      "D:\\HYPEORBIT_Doc\\03_OUTBOX_AJAN",
+      "D:\\HYPEORBIT_Doc\\04_INBOX_ONAY",
+      "D:\\HYPEORBIT_Doc\\06_MEDYA_VE_VERI",
+      "C:\\HYPEORBIT_System\\opencode_ops"
+    ],
+    "lockedRoots": [
+      "C:\\HYPEORBIT_System\\core",
+      "C:\\HYPEORBIT_System\\broker",
+      "C:\\HYPEORBIT_System\\sentinel",
+      "C:\\HYPEORBIT_System\\logs",
+      "C:\\HYPEORBIT_System\\models_router",
+      "D:\\HYPEORBIT_Doc\\01_VAULT"
+    ],
+    "hash": "SHA-256",
+    "auditFile": "C:\\HYPEORBIT_System\\logs\\audit.jsonl",
+    "anchorFile": "C:\\HYPEORBIT_System\\logs\\anchors.txt",
+    "quarantineDir": "C:\\HYPEORBIT_System\\broker\\quarantine",
+    "paramLockDir": "C:\\HYPEORBIT_System\\broker\\param_locks"
+  },
+  "queue": {
+    "stages": [
+      "QUEUED",
+      "CLAIMED",
+      "DRAFT_LOWRES",
+      "WAITING_APPROVAL",
+      "FINAL_HIGHRES",
+      "DONE",
+      "BLOCKED",
+      "CANCELLED"
+    ],
+    "modes": ["auto_pull", "manual_release"],
+    "offlineBehavior": "Isler Monster kuyrugunda QUEUED bekler",
+    "promotionGate": {
+      "type": "HIGHRES_PROMOTION",
+      "approve": "APPROVE_HIGHRES",
+      "revise": "REVISE_DRAFT",
+      "reject": "REJECT_CANCEL",
+      "bypass": "BYPASS_DRAFT - sadece gorev acilisinda acikca secilir",
+      "enforcement": "Onaysiz FINAL_HIGHRES gecisi BLOCKED olur"
+    }
+  },
+  "killSwitch": {
+    "path": "C:\\HYPEORBIT_System\\sentinel\\kill_switch",
+    "states": ["ARMED", "STOPPED"],
+    "onStop": ["Otonom islemler durur", "Yeni cekme engellenir", "Kontrollu geri alma: OZKAN"],
+    "operator": "OZKAN"
+  },
+  "secrets": {
+    "policy": "Gercek anahtar degeri dokumana/log/vault'a YAZILMAZ",
+    "referenceFile": "C:\\HYPEORBIT_System\\models_router\\secrets_ref\\env.example",
+    "envNames": ["NVIDIA_NIM_API_KEY", "NEMOTRON_API_KEY", "DEEP_MODEL_API_KEY"]
+  },
+  "evidence": {
+    "root": "D:\\HYPEORBIT_Doc\\08_ARSIV_KANIT",
+    "naming": "KANIT_<FAZ>_<KONU>.txt",
+    "requirement": "Her kanit: tarih, cihaz, islem, cikti ozeti, SHA-256"
+  }
+}

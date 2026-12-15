@@ -1,0 +1,14 @@
+{
+  "jobRef": "JOB-HR-2026-12-13T16-49-30-800Z",
+  "lockHash": "181deee4030d62afb0213478c7c92d880ef7e55aea2c66dc749685d60b34e27b",
+  "lockedAt": "2026-12-13T16:49:30.800Z",
+  "params": {
+    "prompt": "toz orbitu - kapanis sahnesi",
+    "seed": 9081726,
+    "workflow": "sdxl_locked_recipe",
+    "motion": "slow_orbit_pan",
+    "draftResolution": "768x432",
+    "finalResolution": "3840x2160",
+    "audioCue": "none"
+  }
+}

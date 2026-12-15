@@ -1,0 +1,12 @@
+export const TASK_STATUSES = ['BACKLOG','QUEUED','IN_PROGRESS','IN_REVIEW','COMPLETED','FAILED','BLOCKED','CANCELLED'] as const;
+export const TASK_RESULTS = ['PASS','FAIL','BLOCKED','REVISION_REQUIRED','PENDING_APPROVAL','NOT_APPLICABLE'] as const;
+export const STATUS_LABEL: Record<string,string> = { BACKLOG:'Bekleme Havuzu', QUEUED:'Kuyrukta', IN_PROGRESS:'Devam Ediyor', IN_REVIEW:'İncelemede', COMPLETED:'Tamamlandı', FAILED:'Başarısız', BLOCKED:'Bloke', CANCELLED:'İptal Edildi' };
+export const RESULT_LABEL: Record<string,string> = { PASS:'PASS · Başarılı', FAIL:'FAIL · Başarısız', BLOCKED:'BLOCKED · Bloke', REVISION_REQUIRED:'REVISION_REQUIRED · Revizyon Gerekli', PENDING_APPROVAL:'PENDING_APPROVAL · Onay Bekliyor', NOT_APPLICABLE:'NOT_APPLICABLE · Uygulanamaz' };
+export const RESULT_SHORT: Record<string,string> = { PASS:'PASS', FAIL:'FAIL', BLOCKED:'BLOCKED', REVISION_REQUIRED:'REVİZYON', PENDING_APPROVAL:'ONAY BEKLİYOR', NOT_APPLICABLE:'UYGULANAMAZ' };
+export const HEALTH_LABEL: Record<string,string> = { OK:'Sağlıklı / Bağlı', WARN:'Uyarı', DOWN:'Çalışmıyor', NOT_CONFIGURED:'Yapılandırılmadı', UNVERIFIED:'Doğrulanmadı' };
+export const AGENT_STATUS_LABEL: Record<string,string> = { ACTIVE:'Aktif', IDLE:'Boşta', PAUSED:'Duraklatıldı', STOPPED:'Durduruldu', BLOCKED:'Bloke' };
+export const LEVEL_LABEL: Record<string,string> = { INFO:'Bilgi', SUCCESS:'Başarı', WARN:'Uyarı', ERROR:'Hata', AUDIT:'Denetim' };
+export const PRIORITY_LABEL: Record<string,string> = { LOW:'Düşük', NORMAL:'Normal', HIGH:'Yüksek', CRITICAL:'Kritik' };
+export const RISK_LABEL: Record<string,string> = { LOW:'Düşük', MEDIUM:'Orta', HIGH:'Yüksek', CRITICAL:'Kritik' };
+export const fmtDate = (iso?: string) => iso ? new Date(iso).toLocaleString('tr-TR', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }) : '—';
+export const UNIT_CHANNELS = ['İçerik / Medya / Marka','Web / SEO / SaaS','Ticaret / Pazarlama / Büyüme','Yerel AI / GPU','Teknik Güvenlik / Denetim','Genel Koordinasyon'];
