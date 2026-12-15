@@ -1,0 +1,14 @@
+HYPEORBIT KANIT DOSYASI
+dosya   : EMIR-MXM5MOCCFR_GPU_KANIT.txt
+zaman   : 2026-12-13T18:05:39.171Z
+cihaz   : MONSTER
+ortam   : SANAL (izole sandbox) - canli kok dizin DEGIL
+----------------------------------------------------------------------
+emir        : EMIR-MXM5MOCCFR (GPU is 2)
+asama       : GPU
+cozunurluk  : n/a
+param_lock  : -
+taslak sha  : -
+cikti       : 06_MEDYA_VE_VERI/transkript_analiz/JOB-MXM5MOCJ-BK51.txt
+cikti sha256: e2c0b02b77d022dd28e19da66936b1e72eab9d249c99275c438d49f34537657b
+bypass_draft: false

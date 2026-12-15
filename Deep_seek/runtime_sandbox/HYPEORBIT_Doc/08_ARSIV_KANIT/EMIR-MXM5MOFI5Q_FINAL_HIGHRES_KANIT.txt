@@ -1,0 +1,14 @@
+HYPEORBIT KANIT DOSYASI
+dosya   : EMIR-MXM5MOFI5Q_FINAL_HIGHRES_KANIT.txt
+zaman   : 2026-12-13T18:05:39.347Z
+cihaz   : MONSTER
+ortam   : SANAL (izole sandbox) - canli kok dizin DEGIL
+----------------------------------------------------------------------
+emir        : EMIR-MXM5MOFI5Q (Viral animasyon)
+asama       : FINAL_HIGHRES
+cozunurluk  : 1920x1080
+param_lock  : ecb250640851550194c6e9bc8567f5ffc829d5ce259bd06c08e203dd57983121
+taslak sha  : e04dc1e571241077e359d38db5491bd4f46971ec4ae118c5f7a9550009b0ad3f
+cikti       : 06_MEDYA_VE_VERI/final_highres/JOB-MXM5MOHN-U4DL.txt
+cikti sha256: aa6d11ed1d5c7ca21ad3fc4f3e8e5f81048ac3a6c31514ff16e1e732d828a226
+bypass_draft: false

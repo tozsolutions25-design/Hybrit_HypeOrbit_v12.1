@@ -1,0 +1,14 @@
+HYPEORBIT KANIT DOSYASI
+dosya   : EMIR-MXM5MOA721_GPU_KANIT.txt
+zaman   : 2026-12-13T18:05:39.113Z
+cihaz   : MONSTER
+ortam   : SANAL (izole sandbox) - canli kok dizin DEGIL
+----------------------------------------------------------------------
+emir        : EMIR-MXM5MOA721 (GPU toplu esitleme)
+asama       : GPU
+cozunurluk  : n/a
+param_lock  : -
+taslak sha  : -
+cikti       : 06_MEDYA_VE_VERI/transkript_analiz/JOB-MXM5MOAE-3IBV.txt
+cikti sha256: 56ab90bb223891bc7af5c77a05b036b3c21bc4758a6fd04e3db116e11536d788
+bypass_draft: false

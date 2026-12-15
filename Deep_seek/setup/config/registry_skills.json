@@ -1,0 +1,9 @@
+{
+  "version": "V11",
+  "policy": "Yeni skill canliya alimi yalnizca OZKAN onayiyla (Cuma ONAY_SKILL).",
+  "skills": [
+    { "id": "quarantine-scan", "file": "core_skills/quarantine-scan.md", "owner": "BIRIM-06", "status": "CORE" },
+    { "id": "param-lock", "file": "core_skills/param-lock.md", "owner": "BIRIM-05", "status": "CORE" },
+    { "id": "weekly-note", "file": "core_skills/weekly-note.md", "owner": "HERMES", "status": "CORE" }
+  ]
+}
