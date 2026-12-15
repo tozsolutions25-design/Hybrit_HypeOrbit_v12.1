@@ -1,0 +1,1 @@
+Masaustu oturumundan birakilan taslak girdisi.

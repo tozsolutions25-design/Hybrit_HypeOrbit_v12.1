@@ -1,0 +1,9 @@
+SIMULATED_RENDER stage=DRAFT_LOWRES resolution=512x288
+order=EMIR-MXM5MOM4HF param_lock=97e60bd2397bb566c684758cb9b08bfae48a7a24eb809003215945bff2d28eda
+prompt=revize edilecek
+scene_motion=static_camera_slow_pan workflow=workflows_locked/default_v1 timing_audio=8s@24fps;audio=none
+seed=99
+frame_000 noise=6fb08460
+frame_001 noise=18bdcd00
+frame_002 noise=6b467940
+frame_003 noise=2d735000

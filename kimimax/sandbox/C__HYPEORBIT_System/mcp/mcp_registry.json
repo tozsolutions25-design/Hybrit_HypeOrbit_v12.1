@@ -1,0 +1,47 @@
+{
+  "$schema": "hypeorbit/mcp_registry/v11",
+  "updatedAt": "2026-12-13",
+  "sharedRoot": "C:\\HYPEORBIT_System\\mcp",
+  "access": {
+    "HERMES": "read_write",
+    "BIRIM-01..06": "read",
+    "HERMES_AGENT_DESKTOP": "read_only",
+    "OPENCODE": "read_write_in_sandbox_only"
+  },
+  "servers": [
+    {
+      "id": "mcp-filesystem-vault",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "D:\\HYPEORBIT_Doc"],
+      "mode": "read_only",
+      "owner": "BIRIM-06"
+    },
+    {
+      "id": "mcp-postgres-hypeorbit",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres"],
+      "env": ["DATABASE_URL"],
+      "mode": "read_only",
+      "owner": "BIRIM-06"
+    },
+    {
+      "id": "mcp-web-fetch",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch"],
+      "mode": "untrusted_input_quarantined",
+      "owner": "BIRIM-04"
+    },
+    {
+      "id": "mcp-comfyui-local",
+      "command": "npx",
+      "args": ["-y", "hypeorbit-mcp-comfyui", "--host", "TOZ-GAMER", "--port", "8188"],
+      "mode": "job_submit_only",
+      "owner": "BIRIM-05"
+    }
+  ],
+  "rules": [
+    "Kayit disi MCP sunucusu registry'e eklenemez (OZKAN onayi gerekir).",
+    "Gucvenilmeyen girdi ureten MCP sonucu karantina hattina dusurulur.",
+    "Desktop oturumu registry'yi okur, yazamaz."
+  ]
+}

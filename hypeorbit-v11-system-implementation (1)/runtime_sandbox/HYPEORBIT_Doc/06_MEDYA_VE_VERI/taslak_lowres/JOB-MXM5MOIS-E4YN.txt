@@ -1,0 +1,9 @@
+SIMULATED_RENDER stage=DRAFT_LOWRES resolution=512x288
+order=EMIR-MXM5MOII3V param_lock=f872280f6a8b87237d88f3da9f87ed4cb3c36f058c1c77fba81926942e32166b
+prompt=tanitim
+scene_motion=static_camera_slow_pan workflow=workflows_locked/default_v1 timing_audio=8s@24fps;audio=none
+seed=7
+frame_000 noise=4c6c5534
+frame_001 noise=264e4f00
+frame_002 noise=4569d300
+frame_003 noise=7e590700

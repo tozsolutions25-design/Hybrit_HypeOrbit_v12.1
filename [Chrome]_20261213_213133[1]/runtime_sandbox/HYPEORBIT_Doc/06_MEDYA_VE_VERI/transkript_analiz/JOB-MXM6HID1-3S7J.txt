@@ -1,0 +1,9 @@
+SIMULATED_RENDER stage=GPU resolution=n/a
+order=EMIR-MXM6HICWJR param_lock=-
+prompt=GPU is 2
+scene_motion=- workflow=- timing_audio=-
+seed=1
+frame_000 noise=41c67ea6
+frame_001 noise=167eb100
+frame_002 noise=13df8d40
+frame_003 noise=12b8d480

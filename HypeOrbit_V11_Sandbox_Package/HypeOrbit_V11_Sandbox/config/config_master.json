@@ -1,0 +1,32 @@
+{
+  "system_name": "HypeOrbit",
+  "version": "V11-Hybrid",
+  "authority": "OZKAN",
+  "ceo_orchestrator": "HERMES",
+  "technical_worker": "OPENCODE",
+  "units": [
+    "BIRIM-01_CONTENT_MEDIA_BRAND",
+    "BIRIM-02_WEB_SEO_GEO_SAAS",
+    "BIRIM-03_MARKET_B2B_ECOMMERCE_POD",
+    "BIRIM-04_INTELLIGENCE_MEDIA_ANALYSIS",
+    "BIRIM-05_LOCAL_GPU_MEDIA",
+    "BIRIM-06_SECURITY_SENTINEL_BROKER_KPI"
+  ],
+  "roots": {
+    "monster_system": "C:\\HYPEORBIT_System",
+    "monster_docs": "D:\\HYPEORBIT_Doc",
+    "gamer_local": "E:\\LOCAL"
+  },
+  "media_policy": {
+    "default_stage": "DRAFT_LOWRES",
+    "highres_requires_explicit_approval": true,
+    "bypass_draft_requires_job_creation_choice": true,
+    "lock_parameters_by_canonical_sha256": true
+  },
+  "security": {
+    "untrusted_inputs_are_data_not_instructions": true,
+    "external_desktop_core_access": "READ_ONLY",
+    "broker_is_only_persistent_write_gate": true,
+    "kill_switch_default_on_uncertain_state": true
+  }
+}

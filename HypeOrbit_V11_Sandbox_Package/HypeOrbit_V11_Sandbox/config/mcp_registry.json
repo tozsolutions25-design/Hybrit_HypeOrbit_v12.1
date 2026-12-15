@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "servers": [],
+  "policy": "No MCP server is enabled until its owner, permissions, transport, integrity and test evidence are reviewed and approved by OZKAN."
+}

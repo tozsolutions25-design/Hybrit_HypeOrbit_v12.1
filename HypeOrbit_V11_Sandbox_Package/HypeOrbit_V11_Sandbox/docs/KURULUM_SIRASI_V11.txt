@@ -1,0 +1,32 @@
+HYPEORBIT V11 - ONERILEN KURULUM SIRASI
+
+ADIM 0 - IZOLЕ SIMULASYON
+- Python 3.10+ ile unittest ve referans simulator calistirilir.
+- V-TEST-01..07 sonuc ve SHA-256 kanitlari uretilir.
+- Mimari kararlar OZKAN'a sunulur.
+
+FAZ 1 - SADECE ON KONTROL VE KLASOR AGACI
+- Monster ve TOZ-GAMER cihaz kimlikleri, Windows surumu, diskler, bos alan, hostname/IP, firewall ve ping kontrol edilir.
+- OZKAN onayi olmadan kok dizinler olusturulmaz.
+
+FAZ 2 - GUVENLIK TEMELI
+- Ayrilmis servis kullanicilari, NTFS ACL, Broker, karantina, audit zinciri, sir yonetimi ve STOP tasarlanir.
+- Yetkisiz yazma testleri gercek Windows hesaplariyla yapilir.
+
+FAZ 3 - MODEL / MCP / SKILL / AJAN
+- Her entegrasyon kapali varsayilanla kaydedilir.
+- API anahtarlari secret store veya korumali environment uzerinden kullanilir.
+- Model saglik, kota ve maliyet testi yapilir.
+
+FAZ 4 - DASHBOARD
+- Ilk kurulum localhost ile sinirlanir.
+- Kimlik dogrulama ve rol testleri tamamlanmadan LAN erisimi acilmaz.
+
+FAZ 5 - TOZ-GAMER WORKER
+- Kimlik dogrulamali sifreli haberlesme, heartbeat, kuyruk ve dosya hash testi yapilir.
+- Auto-pull varsayilan kapali; manual_release ilk kabul modu olur.
+
+FAZ 6 - CANLI UCTAN UCA
+- TEST-01..07 fiziksel cihazlarda tekrar edilir.
+- Tum kanitlar cihaz, zaman, komut, cikti ve SHA-256 ile saklanir.
+- Kritik hata sifir ve OZKAN'in acik devreye alma onayi olmadan sistem uretime hazir ilan edilmez.

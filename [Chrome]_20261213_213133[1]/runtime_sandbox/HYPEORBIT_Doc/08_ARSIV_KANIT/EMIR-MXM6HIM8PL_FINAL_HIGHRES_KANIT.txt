@@ -1,0 +1,14 @@
+HYPEORBIT KANIT DOSYASI
+dosya   : EMIR-MXM6HIM8PL_FINAL_HIGHRES_KANIT.txt
+zaman   : 2026-12-13T18:29:38.079Z
+cihaz   : MONSTER
+ortam   : SANAL (izole sandbox) - canli kok dizin DEGIL
+----------------------------------------------------------------------
+emir        : EMIR-MXM6HIM8PL (Taslak atla)
+asama       : FINAL_HIGHRES
+cozunurluk  : 1920x1080
+param_lock  : 7b9e0d1017e9a7c1d12e3c445eaa3b655e355f916acb05fee0c408179716210d
+taslak sha  : -
+cikti       : 06_MEDYA_VE_VERI/final_highres/JOB-MXM6HIMI-CY4Y.txt
+cikti sha256: c99de3e18dd884005c0420829bcb91b78b30287ef9d73837426ef01f8a282802
+bypass_draft: true

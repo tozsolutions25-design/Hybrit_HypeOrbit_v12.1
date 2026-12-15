@@ -1,0 +1,15 @@
+{
+  "principal": "HERMES_AGENT_DESKTOP",
+  "readOnly": [
+    "C__HYPEORBIT_System/skills_shared",
+    "C__HYPEORBIT_System/mcp"
+  ],
+  "dropZones": [
+    "D__HYPEORBIT_Doc/02_MAILBOX_IN",
+    "D__HYPEORBIT_Doc/03_OUTBOX_AJAN"
+  ],
+  "denyWrite": [
+    "C__HYPEORBIT_System",
+    "D__HYPEORBIT_Doc/01_VAULT"
+  ]
+}

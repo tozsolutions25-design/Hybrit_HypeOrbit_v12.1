@@ -1,0 +1,1 @@
+Desktop girdisi (guvenilmeyen)

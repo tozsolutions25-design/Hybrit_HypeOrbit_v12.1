@@ -1,0 +1,44 @@
+{
+  "$schema": "hypeorbit/models_router/v11",
+  "defaultTier": "fast_free_cloud",
+  "tiers": {
+    "fast_free_cloud": {
+      "purpose": "Varsayilan hizli/acik/ucretsiz bulut katmani",
+      "provider": "NVIDIA NIM",
+      "models": ["nvidia/nemotron-mini-4b-instruct", "nvidia/llama-3.1-nemotron-70b-instruct"],
+      "envKey": "NVIDIA_NIM_API_KEY",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "timeoutMs": 20000,
+      "fallback": "local_gpu"
+    },
+    "deep_reasoning": {
+      "purpose": "Derin muhakeme / kritik analiz / mimari karar",
+      "provider": "Secili bulut modeli",
+      "envKey": "DEEP_MODEL_API_KEY",
+      "timeoutMs": 120000,
+      "requiresApproval": false,
+      "notes": "Maliyet izlenir; KPI raporuna yazilir (BIRIM-06)"
+    },
+    "local_gpu": {
+      "purpose": "Yerel / gizli / agir uretim",
+      "provider": "E:\\LOCAL (Ollama + ComfyUI)",
+      "endpoints": {
+        "ollama": "http://TOZ-GAMER:11434",
+        "comfyui": "http://TOZ-GAMER:8188"
+      },
+      "modelsPath": "E:\\LOCAL\\gpu_models",
+      "checkpoints": "E:\\LOCAL\\comfyui\\models_checkpoints"
+    }
+  },
+  "routingRules": [
+    { "match": "icerik|ozet|baslik|translate", "tier": "fast_free_cloud" },
+    { "match": "mimari|strateji|sistem tasarimi|risk", "tier": "deep_reasoning" },
+    { "match": "render|video|gorsel|ses|stt|batch", "tier": "local_gpu" },
+    { "match": "dusuk cozunurluk|taslak|draft|lowres", "tier": "local_gpu" },
+    { "match": "yuksek cozunurluk|final|highres", "tier": "local_gpu", "gate": "APPROVE_HIGHRES" }
+  ],
+  "privacy": {
+    "localOnlyKeywords": ["gizli", "hassas", "kvkk", "musteri_verisi"],
+    "onMatch": "Bulut gonderimi yasak, yalnizca local_gpu"
+  }
+}

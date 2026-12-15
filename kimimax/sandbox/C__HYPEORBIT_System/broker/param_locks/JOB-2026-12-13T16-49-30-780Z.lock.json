@@ -1,0 +1,13 @@
+{
+  "jobRef": "JOB-2026-12-13T16-49-30-780Z",
+  "lockHash": "98457289dc53a8149ea7e128d78bfbc5e4efba3382b509d23176bc721eb1d7a4",
+  "lockedAt": "2026-12-13T16:49:30.780Z",
+  "params": {
+    "prompt": "tozecosolutions kapak gorseli",
+    "seed": 421337,
+    "workflow": "wan21_i2v_base",
+    "draftResolution": "832x480",
+    "finalResolution": "1920x1080",
+    "fps": 24
+  }
+}

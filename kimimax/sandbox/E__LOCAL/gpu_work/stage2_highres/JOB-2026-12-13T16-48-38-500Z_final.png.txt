@@ -1,0 +1,6 @@
+FINAL_HIGHRES JOB-2026-12-13T16-48-38-500Z
+param_lock=05d0446bbf5d704c22f8e720bf3bf67ae7ef6b6642cd2e8de5082dd754d29ca7
+resolution=1920x1080
+seed=5602689
+workflow=sdxl_locked_recipe
+generated=2026-12-13T16:48:38.627Z

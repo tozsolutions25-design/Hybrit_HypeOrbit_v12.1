@@ -1,0 +1,4 @@
+OPENCODE KANIT TCK-2026-12-13T16-49-30-836Z
+ortam=opencode_ops/sandbox_work (izole)
+cozum=heartbeat timeout 5s -> 15s
+test=PASS

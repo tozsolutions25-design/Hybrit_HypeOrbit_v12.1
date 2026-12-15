@@ -1,0 +1,23 @@
+# HypeOrbit V99 — yerel PostgreSQL (Windows 11 / Docker Desktop)
+# Kullanim: docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hypeorbit-postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: hypeorbit
+      POSTGRES_PASSWORD: hypeorbit_local
+      POSTGRES_DB: hypeorbit
+    volumes:
+      - hypeorbit_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hypeorbit -d hypeorbit"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  hypeorbit_pgdata:
+    name: hypeorbit_pgdata

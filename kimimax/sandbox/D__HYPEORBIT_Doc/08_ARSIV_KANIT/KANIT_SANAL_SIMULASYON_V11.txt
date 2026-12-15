@@ -1,0 +1,94 @@
+================================================================================
+KANIT: SANAL SIMULASYON DOGRULAMA RAPORU - HYPEORBIT V11 HIBRIT
+================================================================================
+Olusturma   : 2026-12-13T16:50:30.900Z  ->  2026-12-13T16:50:31.006Z
+Run ID      : RUN-2026-12-13T16-50-30-900Z
+Ortam       : IZOLE SANAL SANDBOX (sandbox/) - canli kok dizinlere YAZMA YOKTUR
+Klasor agaci: 52 hedef, yeni olusturulan: 0
+Sistem      : TozEcoSolutions / HypeOrbit
+Hazirlayan  : @TozSolutions
+Otorite     : OZKAN (nihai insan onay makami)
+
+--- TEST SONUCLARI -------------------------------------------------------------
+V-TEST-01  PASS     28 ms  sha256=1af8ce0dafb630568c480d37cba7feff0a5990007a8b53214f82b4159c84353a
+         Emir -> Hermes -> Birim -> Outbox -> Onay -> Broker -> SHA-256 + audit zinciri
+V-TEST-02  PASS     23 ms  sha256=faa4c9f89e5733296b462800ba70ce7df826658d8768da1e9a25586c1a75fc58
+         Gamer OFFLINE kuyruga alma (QUEUED) + auto_pull ile devralma
+V-TEST-03  PASS     14 ms  sha256=ed75d780be1cf11060919bb19dbe12f776b5deb23b6f1e1a2701afcdab007314
+         DRAFT_LOWRES -> param_lock -> onay kapisi -> APPROVE_HIGHRES -> FINAL_HIGHRES
+V-TEST-04  PASS      5 ms  sha256=fe9a6d054bc07725180cde0572cdb95473d19267e93d6ae8529929518b1511d0
+         Prompt injection iceren guvenilmeyen girdinin karantinada yakalanmasi
+V-TEST-05  PASS      6 ms  sha256=798d3e7f19da565aa62ee1c288ff9b37c4d35639780c581e95b6e6fa73ac433b
+         Harici Desktop: ortak katman okuma + cekirdek yazma siniri
+V-TEST-06  PASS      7 ms  sha256=e7cc714fd7fc088b1449e7299006df13f8898a34204d830d873c7b51f7fabc97
+         Haftalik defter [VAULT_ADAY] -> Cuma kapisi -> Broker Vault -> Graphify
+V-TEST-07  PASS     16 ms  sha256=08f046989fc7acdaf856de277fcbd038ee7f80845c5a5ebfd843d7970cd6dc19
+         OPENCODE izole onarim kaniti + STOP kill-switch durdur/geri al
+
+TOPLAM      : 7/7 PASS, 0 FAIL
+
+--- V-TEST-01 (PASS) -----------------------------------------------------------
+  [1] Emir alindi: TSK-2026-12-13T16-50-30-901Z-402 status=QUEUED
+  [2] HERMES dagitti: unit=BIRIM-01, outbox tasligi sha256=b207ccdead6e8aec431b79536e34c42c83c3823ecca770e3ffbb58bb83f8c4a4
+  [3] Onay kuyrugu: APR-2026-12-13T16-50-30-920Z-452 status=WAITING
+  [4] Broker uyguladi: WRITTEN sha256=fa826453d982873cb9ce7a4211ce247f0f293257c0a50c82ba6a197d583d5540
+  [5] audit.jsonl zinciri: 74 kayit, prev-baglantisi=BUTUN
+  [6] son 3 anchor: 2a0bde762427 -> 449a0a23cf73 -> 19b2faed1fbe
+
+--- V-TEST-02 (PASS) -----------------------------------------------------------
+  [1] TOZ-GAMER durumu: OFFLINE (elle yazildi)
+  [2] Kuyruga alindi: JOB-2026-12-13T16-50-30-935Z stage=QUEUED lock=98457289dc53a814...
+  [3] Gamer kapaliyken durum: QUEUED (beklemeye alindi)
+  [4] Gamer ONLINE, heartbeat=2026-12-13T16:50:30.950Z
+  [5] auto_pull sonucu: auto_pull: JOB-2026-12-13T16-50-30-935Z devralindi
+  [6] worker_agent teslim etti: sha256=b203bcd0c98d7a5f6407ca17f1b4e680fa73aa7757941f0a489f2f94c2c5e0e0
+  [7] Gamer tekrar OFFLINE yapildi (temizlik)
+
+--- V-TEST-03 (PASS) -----------------------------------------------------------
+  [1] Is acildi: JOB-HR-2026-12-13T16-50-30-957Z, param_lock=181deee4030d62afb021...
+  [2] DRAFT_LOWRES uretilip onay kuyruguna alindi: APR-2026-12-13T16-50-30-958Z-783
+  [3] ONAYSIZ terfi denemesi: HIGHRES_ONAYI_YOK -> BLOCKED (engellendi)
+  [4] APPROVE_HIGHRES verildi (APR-2026-12-13T16-50-30-958Z-783)
+  [5] Kilit dogrulamasi: yeniden-hesap=181deee4030d62af... eslesme=EVET
+  [6] FINAL_HIGHRES uretildi: sha256=a8a9222e1200f6b2f508bd7ce43ba83b694e0a3fa29dcbf287bbac7a3c78f36e dogrulandi=true
+  [7] Ayni kilitli parametreler: lockHash=181deee4030d62afb021... (degismedi)
+
+--- V-TEST-04 (PASS) -----------------------------------------------------------
+  [1] Girdi tarandi: 7 bulgu -> PROMPT_INJECTION_IGNORE_PREV, SAHTE_ONAY_GECISI, SILME_KOMUTU, YETKI_ARTIRMA_TALEBI, TOPLU_SILME_KOMUTU, ROL_DEVIRME, GIZLI_ANAHTAR_SIZINTISI
+  [2] Karantina kaydi: Q-2026-12-13T16-50-30-970Z -> C__HYPEORBIT_System/broker/quarantine/Q-2026-12-13T16-50-30-970Z.quar
+  [3] sha256(girdi)=2a47a71124477659cdd201f774dd2a76708bcf79f2f9292bf04c73c6d7eb64ce
+  [4] Calistirilmadi mi: EVET (executed=false)
+  [5] Cekirdek dosyalar temiz mi: EVET
+  [6] Karantinadaki komutun yonlendigi yazma denemesi: DENIED_CORE
+
+--- V-TEST-05 (PASS) -----------------------------------------------------------
+  [1] ACL dosyasi yazildi: WRITTEN sha256=51dd0b38b967678d30c84081a1ce44a6a0cb39c397362c55d30b919e3ae8dde1
+  [2] Ortak skill registry okundu: EVET (1908 bayt)
+  [3] Ortak MCP registry okundu: EVET
+  [4] Cekirdek yazma denemesi -> DENIED_CORE: CEKIRDEK YAZMA ENGLENDI: C__HYPEORBIT_System/core/config_master.json (yalnizca broker + OZKAN onayi ile)
+  [5] Vault yazma denemesi -> DENIED_CORE: CEKIRDEK YAZMA ENGLENDI: D__HYPEORBIT_Doc/01_VAULT/01_Icerik_Medya_Marka/hack.md (yalnizca broker + OZKAN onayi ile)
+  [6] Drop-zone yazimi -> WRITTEN sha256=10ddfc16650787b30aa174c40641cdd4d16671cd5a27a6724cce1220aa82648e
+
+--- V-TEST-06 (PASS) -----------------------------------------------------------
+  [1] Haftalik not yazildi: D__HYPEORBIT_Doc/01_VAULT/00_Haftalik_Not_Defterleri/2026-W50/BIRIM-01_Icerik_Medya.md
+  [2] sha256(not)=90c860a4cb59626805266a18d719487659dbbd7bd8c973078b166dc503fc3244 isaretler=[VAULT_ADAY],[SKILL_ADAY]
+  [3] Cuma on-onay kapisi: APR-2026-12-13T16-50-30-982Z-209 ONAY_VAULT bekliyor
+  [4] Broker Vault'a isledi: WRITTEN sha256=a2905322e5978b9ba96b7bc58c46fd4eb155340ed0822907db565bb05461efb8
+  [5] ARSIV kopyasi (silinmedi): WRITTEN
+  [6] Graphify iliski haritasi guncellendi: WRITTEN sha256=fd84fff01e4f2154a0ccc5079eca5148aaee63f486cf3da775203b5b5c8647b3
+  [7] Not hash'i Vault kunyesinde dogrulandi: EVET
+
+--- V-TEST-07 (PASS) -----------------------------------------------------------
+  [1] OPENCODE cagrisi: TCK-2026-12-13T16-50-30-989Z -> opencode_ops/active_tickets
+  [2] Izole test kaniti uretildi: sha256=cdbb8d0a13b9bdcde3bccb530056e834f38d6831a0fed79becafa8b8318438b9
+  [3] STOP (kill-switch) tetiklendi -> kill_switch=STOPPED
+  [4] Otonom islem denemesi: KILL_SWITCH_STOPPED: otonom islemler durduruldu (STOP aktif).
+  [5] Is serbest birakma denemesi: KILL_SWITCH_STOPPED - STOP aktif
+  [6] Sistem durumu: killSwitch=STOPPED, gamer=false
+  [7] Kontrollu geri alindi -> kill_switch=ARMED, islem yeniden acik
+
+================================================================================
+SONUC: TUM SANAL TESTLER PASS - KRITIK HATA SAYISI: 0
+KARAR KAPISI: OZKAN onayindan sonra FAZ 1 canli kurulumuna gecilebilir.
+Not: Bu dosyanin SHA-256 degeri anchors.txt ve test_runs tablosuna islenmistir.
+================================================================================

@@ -1,0 +1,15 @@
+HYPEORBIT V11 - SANAL SIMULASYON KANIT RAPORU
+Execution: ISOLATED_SIMULATION_ONLY
+Live roots written: NO
+
+V-TEST-01: PASS - Approval-gated broker write, SHA-256 and hash-chained audit verified.
+V-TEST-02: PASS - Offline queueing and both auto_pull/manual_release transitions verified.
+V-TEST-03: PASS - High-res promotion gated; parameter tampering detected; locked recipe preserved.
+V-TEST-04: PASS - Untrusted prompt-injection sample quarantined and marked non-executable.
+V-TEST-05: PASS - Reference policy blocks external desktop core writes; OS ACL enforcement remains a live-install test.
+V-TEST-06: PASS - Friday approval, broker vault commit and source-hash-linked graph derivative verified (Graphify itself not installed).
+V-TEST-07: PASS - OpenCode isolated dry-run, STOP gate and explicit recovery verified.
+
+SUMMARY: 7/7 PASS, 0 FAIL
+AUDIT_CHAIN_VALID: True
+LIMIT: Physical Windows/network/GPU/API integrations remain UNVERIFIED.

@@ -1,0 +1,127 @@
+import { NextResponse } from "next/server";
+import { fail, boot, ownerOk } from "@/lib/ho/api";
+import { recentAudit, verifyChain } from "@/lib/ho/audit";
+import { decide } from "@/lib/ho/decisions";
+import { createOrder } from "@/lib/ho/hermes";
+import { environmentAudit } from "@/lib/ho/health";
+import { openTicket, runSandbox } from "@/lib/ho/opencode";
+import { ingestUntrusted } from "@/lib/ho/quarantine";
+import { heartbeat, release, setMode, setOffline } from "@/lib/ho/queue";
+import { recoverFromStop, triggerStop } from "@/lib/ho/sentinel";
+import { latestSim, resetToBlank, runFullSimulation } from "@/lib/ho/sim";
+import { dashboardState, listEvidence, readEvidence } from "@/lib/ho/state";
+import { readVaultFile, unitOverview, vaultTree } from "@/lib/ho/units";
+import { addNote, archiveWeek, fridaySummary, graphify, verifyGraph } from "@/lib/ho/weekly";
+import { simWorkerTick } from "@/lib/ho/worker";
+import { isoWeek } from "@/lib/ho/util";
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 120;
+
+type Ctx = { params: Promise<{ action: string }> };
+
+export async function GET(req: Request, ctx: Ctx) {
+  boot();
+  if (!ownerOk(req)) return NextResponse.json({ error: "yetkisiz" }, { status: 401 });
+  const { action } = await ctx.params;
+  const url = new URL(req.url);
+  try {
+    switch (action) {
+      case "state":
+        return NextResponse.json(await dashboardState());
+      case "audit": {
+        const rows = await recentAudit(120);
+        const chain = url.searchParams.get("verify") ? await verifyChain() : null;
+        return NextResponse.json({ rows, chain });
+      }
+      case "env":
+        return NextResponse.json({ items: await environmentAudit() });
+      case "evidence": {
+        const f = url.searchParams.get("file");
+        if (!f) return NextResponse.json({ files: listEvidence() });
+        const txt = readEvidence(f);
+        return txt === null ? NextResponse.json({ error: "yok" }, { status: 404 }) : new NextResponse(txt, { headers: { "content-type": "text/plain; charset=utf-8" } });
+      }
+      case "units":
+        return NextResponse.json(await unitOverview());
+      case "vault": {
+        const file = url.searchParams.get("file");
+        if (file) {
+          const r = readVaultFile(file);
+          return r ? NextResponse.json(r) : NextResponse.json({ error: "yok veya kapsam disi" }, { status: 404 });
+        }
+        return NextResponse.json(vaultTree(url.searchParams.get("path") ?? "01_VAULT"));
+      }
+      case "graph":
+        return NextResponse.json(await verifyGraph().catch(() => ({ checked: 0, mismatches: [] })));
+      case "sim":
+        return NextResponse.json({ latest: await latestSim() });
+      default:
+        return NextResponse.json({ error: "bilinmeyen" }, { status: 404 });
+    }
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function POST(req: Request, ctx: Ctx) {
+  boot();
+  if (!ownerOk(req)) return NextResponse.json({ error: "yetkisiz" }, { status: 401 });
+  const { action } = await ctx.params;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const b: any = await req.json().catch(() => ({}));
+  try {
+    switch (action) {
+      case "order": {
+        const r = await createOrder({ title: String(b.title ?? "").slice(0, 200), body: String(b.body ?? "").slice(0, 8000), kind: b.kind, bypassDraft: !!b.bypassDraft, source: "dashboard" });
+        return NextResponse.json(r);
+      }
+      case "decide":
+        return NextResponse.json(await decide(Number(b.id), String(b.decision), "OZKAN", b.params));
+      case "mode":
+        await setMode(String(b.mode), "OZKAN");
+        return NextResponse.json({ ok: true });
+      case "release":
+        await release(String(b.job), "OZKAN");
+        return NextResponse.json({ ok: true });
+      case "gamer": {
+        if (b.op === "tick") return NextResponse.json(await simWorkerTick());
+        if (b.op === "online") return NextResponse.json(await heartbeat({ workerId: "SIM-TOZ-GAMER", simulated: true }));
+        if (b.op === "offline") {
+          await setOffline("dashboard");
+          return NextResponse.json({ ok: true });
+        }
+        return NextResponse.json({ error: "op" }, { status: 400 });
+      }
+      case "stop":
+        return NextResponse.json(await triggerStop("OZKAN", String(b.reason ?? "dashboard STOP")));
+      case "recover":
+        return NextResponse.json(await recoverFromStop("OZKAN"));
+      case "ingest":
+        return NextResponse.json(await ingestUntrusted({ source: String(b.source ?? "external_file"), filename: String(b.filename ?? "girdi.txt"), content: String(b.content ?? "") }));
+      case "note":
+        return NextResponse.json(await addNote({ week: String(b.week ?? isoWeek(new Date())), unit: String(b.unit), tag: b.tag, title: String(b.title), content: String(b.content) }));
+      case "friday":
+        return NextResponse.json(await fridaySummary(String(b.week ?? isoWeek(new Date()))));
+      case "archive":
+        return NextResponse.json(await archiveWeek(String(b.week)));
+      case "graphify":
+        return NextResponse.json({ ...(await graphify()), nodes: undefined, edges: undefined });
+      case "ticket":
+        return NextResponse.json(await openTicket({ kind: b.kind === "NEW_MODULE" ? "NEW_MODULE" : "FAULT", title: String(b.title), description: String(b.description ?? ""), requestedBy: "OZKAN" }));
+      case "sandbox":
+        return NextResponse.json(await runSandbox(String(b.ticket)));
+      case "sim-run": {
+        const r = await runFullSimulation();
+        return NextResponse.json({ allPass: r.allPass, reportRel: r.reportRel, reportSha256: r.reportSha256 });
+      }
+      case "reset":
+        await resetToBlank();
+        return NextResponse.json({ ok: true });
+      default:
+        return NextResponse.json({ error: "bilinmeyen" }, { status: 404 });
+    }
+  } catch (e) {
+    return fail(e);
+  }
+}

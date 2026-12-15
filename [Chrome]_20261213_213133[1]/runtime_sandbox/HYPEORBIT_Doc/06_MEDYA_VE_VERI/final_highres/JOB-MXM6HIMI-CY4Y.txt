@@ -1,0 +1,17 @@
+SIMULATED_RENDER stage=FINAL_HIGHRES resolution=1920x1080
+order=EMIR-MXM6HIM8PL param_lock=7b9e0d1017e9a7c1d12e3c445eaa3b655e355f916acb05fee0c408179716210d
+prompt=acikca secildi
+scene_motion=static_camera_slow_pan workflow=workflows_locked/default_v1 timing_audio=8s@24fps;audio=none
+seed=592696
+frame_000 noise=2a950711
+frame_001 noise=51c16000
+frame_002 noise=7a961000
+frame_003 noise=4ac50000
+frame_004 noise=5be13000
+frame_005 noise=5b81a000
+frame_006 noise=34f15000
+frame_007 noise=711f4000
+frame_008 noise=2fce7000
+frame_009 noise=6105e000
+frame_010 noise=59c09000
+frame_011 noise=42dd8000

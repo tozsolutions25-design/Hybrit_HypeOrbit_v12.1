@@ -1,0 +1,10 @@
+{
+  "default_route": "nvidia_nim_nemotron",
+  "routes": {
+    "nvidia_nim_nemotron": {"type": "cloud_api", "enabled": false, "secret_env": "NVIDIA_API_KEY", "note": "Enable only after live account, pricing and API health verification."},
+    "deep_reasoning": {"type": "cloud_api", "enabled": false, "secret_env": "DEEP_MODEL_API_KEY"},
+    "local_llm": {"type": "local", "endpoint_env": "OLLAMA_BASE_URL", "enabled": false},
+    "local_media": {"type": "local_worker", "endpoint_env": "COMFYUI_BASE_URL", "enabled": false}
+  },
+  "fallback": "QUEUE_AND_WAIT"
+}
