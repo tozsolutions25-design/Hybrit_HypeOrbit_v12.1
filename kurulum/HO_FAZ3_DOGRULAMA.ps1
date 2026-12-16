@@ -41,9 +41,12 @@ try {
   INFO ("registry_skills: " + @($reg.skills).Count + " kayit")
 } catch { FL "registry_skills okunamadi" }
 $diskSkills = @(Get-ChildItem "$sys\skills_shared" -Recurse -Filter "skill.md" -File -ErrorAction SilentlyContinue)
-INFO ("diskte skill.md: " + $diskSkills.Count)
-if ($null -ne $reg -and $diskSkills.Count -ne @($reg.skills).Count) {
-  L "[UYARI] registry sayisi ile disk skill sayisi eslesmiyor -- HERMES guncellemesi OZKAN onayina aday"
+INFO ("diskte klasor skill paketi (skill.md): " + $diskSkills.Count + " (V11 mirasi - registry disi, V12.1 uygulamasi tarafindan okunmaz)")
+if ($null -ne $reg) {
+    # Dogru metrik: registry'deki TUM skill dosyalari diskte mevcut mu (configcheck SKILL_FILES ile ayni mantik)
+    $missing = @(@($reg.skills) | Where-Object { -not (Test-Path -LiteralPath (Join-Path "$sys\skills_shared" $_.file)) })
+    if ($missing.Count -eq 0) { OK ("registry " + @($reg.skills).Count + " skill dosyasinin hepsi mevcut") }
+    else { FL ("registry eksik skill dosyalari: " + (($missing | ForEach-Object { $_.file }) -join ", ")) }
 }
 try {
   $router = Get-Content "$sys\models_router\router_config.json" -Raw -Encoding UTF8 | ConvertFrom-Json
