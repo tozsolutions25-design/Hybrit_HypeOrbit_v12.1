@@ -16,6 +16,17 @@
     "worker_auth": "shared_token_env:HYPEORBIT_WORKER_TOKEN"
   },
   "orchestrator": { "name": "HERMES", "can_approve_for_owner": false },
+  "automation_engine": {
+    "name": "n8n",
+    "role": "workflow_executor",
+    "decides": false,
+    "approves": false,
+    "replaces_orchestrator": false,
+    "controls_unit_decisions": false,
+    "boundary": "HERMES karar veren CEO'dur (A1); n8n yalnizca is akisini calistiran otomasyon motorudur. n8n HERMES'in yerine gecemez ve uzman birimlerin karar mekanizmasini kontrolsuz ele alamaz. Karar zinciri: OZKAN (A2 nihai) > HERMES (A1 CEO) > BIRIM-01..06 (A0 uzman). n8n bu zincirin disinde, yalnizca onayli akisi yurutur.",
+    "write_scope": "Tanimli write_zones icinde calisir; BROKER / approvals / param_lock disiplini n8n icin de gecerlidir.",
+    "status": "not_installed"
+  },
   "units": [
     { "id": "BIRIM-01", "name": "Icerik / Medya / Marka", "vault_dir": "01_Icerik_Medya_Marka", "note_file": "BIRIM-01_Icerik_Medya.md", "keywords": ["senaryo", "storyboard", "marka", "sosyal", "sunum", "icerik", "animasyon"] },
     { "id": "BIRIM-02", "name": "Web / SEO / GEO / SaaS", "vault_dir": "02_Web_SEO_GEO_SaaS", "note_file": "BIRIM-02_Web_SEO_GEO_SaaS.md", "keywords": ["web", "seo", "geo", "saas", "landing", "sayfa", "api"] },
