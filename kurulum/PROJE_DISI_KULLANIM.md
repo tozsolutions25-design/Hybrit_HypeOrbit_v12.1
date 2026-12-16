@@ -24,10 +24,23 @@ NVIDIA endpoint'inden. (§6.2'deki açık sorunun cevabı.)
 
 ## 2. Nereden başlatılır (kurulum sonrası)
 
-- **HERMES:** terminal → `hermes` ajanı → çalışma dizini `D:\HYPEORBIT_Doc\99_PROJE_DISI\HERMES`
-- **OPENCODE:** terminal → `opencode` ajanı → çalışma dizini `D:\HYPEORBIT_Doc\99_PROJE_DISI\OPENCODE`
+- **HERMES:** terminal → çalışma dizini `D:\HYPEORBIT_Doc\99_PROJE_DISI\HERMES`
+- **OPENCODE:** terminal → çalışma dizini `D:\HYPEORBIT_Doc\99_PROJE_DISI\OPENCODE`
 
-(Asıl komutlar tools kurulum penceresinde netleşecek — §7'deki test koşulur.)
+**Çalışır komut (canlı cevapla kanıtlandı — 2026-12-17):**
+
+```powershell
+Set-Location "D:\HYPEORBIT_Doc\99_PROJE_DISI\HERMES"
+opencode run -m "opencode/hy4-flash-free" "mesajın"
+```
+
+- **Model:** `opencode/hy4-flash-free` — opencode'un ücretsiz host edilmiş
+  modeli, **anahtar gerekmez** (kanıt: tek cümlelik canlı cevap alındı).
+- TUI istenirse: aynı dizinde `opencode` yazmak yeterli.
+- NVIDIA (`local.*`) ve Groq sağlayıcıları: NVIDIA anahtarı canlı (doğrudan
+  chat OK); opencode içi `local` model çözümlemesi ve Groq anahtarı (401,
+  ölü) — tamamlanacaklar, §7'de `opencode/hy4-flash-free` ile yürünür.
+- Her oturumda persona dosyası (`opencode.md`) çalışma dizininden okunur.
 
 ## 3. Kaynak erişim tablosu (proje dışı)
 
