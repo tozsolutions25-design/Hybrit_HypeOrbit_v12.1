@@ -54,7 +54,7 @@ Bu belgedeki ve `automation_engine` bloklarindaki yetki sinirlari
 ---
 
 ## 5. Hibrit calisma modeli — HERMES ic / OPENCODE dis mudahale
-### (TASLAK — OZKAN ONAYI BEKLIYOR, 2026-12-16)
+### (ONAYLI — OZKAN, 2026-12-16)
 
 > OZKAN yonergesi: "Sistem icinde hibrit calisacak: kurulumu Hermes; disaridan
 > mudahale edecek, sorunlu ve sikintili zamanlarda Opencode."
@@ -82,7 +82,7 @@ Sınırlar:
 - Hiçbir durumda ikinci CEO / orkestrator oluşmaz (§1).
 
 ## 6. Ortak erişim katmanı — proje içi + proje dışı
-### (TASLAK — OZKAN ONAYI BEKLIYOR, 2026-12-16)
+### (ONAYLI — OZKAN, 2026-12-16; proje-dışı CLI seçimi: OpenCode CLI ÖNERİSİ onayınız bekleniyor — bkz. kurulum/PROJE_DISI_KULLANIM.md)
 
 ### 6.1 Tek kaynak (her iki bağlam aynı veriyi okur)
 | Kaynak | Yol |

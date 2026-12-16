@@ -27,6 +27,38 @@
     "write_scope": "Tanimli write_zones icinde calisir; BROKER / approvals / param_lock disiplini n8n icin de gecerlidir.",
     "status": "not_installed"
   },
+  "hybrid_model": {
+    "approved_by": "OZKAN",
+    "approved_at": "2026-12-16",
+    "hermes": { "role": "internal_operations", "continuous": true, "proposes": true, "decides": false },
+    "opencode": {
+      "role": "external_intervention",
+      "escalation_triggers": ["kill_switch_recovery", "hermes_double_failure", "quarantine_review", "owner_direct"],
+      "write_scope": ["opencode_ops"],
+      "permanent_decisions": false,
+      "deliverable": "active_tickets + test_proofs uzerinden oneri"
+    },
+    "handover": { "channels": ["weekly-note", "active_tickets"], "closing_approval": "OZKAN" }
+  },
+  "shared_layer": {
+    "approved_by": "OZKAN",
+    "approved_at": "2026-12-16",
+    "sources": {
+      "vault": "DOC:01_VAULT",
+      "skills": "SYSTEM:skills_shared",
+      "mcp": "SYSTEM:mcp",
+      "evidence": "DOC:08_ARSIV_KANIT"
+    },
+    "out_of_project": {
+      "clients": { "hermes": "HERMES_DESKTOP", "opencode": "OPENCODE" },
+      "work_dir_hermes": "DOC:99_PROJE_DISI/HERMES",
+      "work_dir_opencode": "DOC:99_PROJE_DISI/OPENCODE",
+      "read": ["DOC:01_VAULT", "SYSTEM:skills_shared", "SYSTEM:mcp", "DOC:08_ARSIV_KANIT"],
+      "write": ["own work_dir"],
+      "project_contact": "02_MAILBOX_IN",
+      "guide": "kurulum/PROJE_DISI_KULLANIM.md"
+    }
+  },
   "units": [
     { "id": "BIRIM-01", "name": "Icerik / Medya / Marka", "vault_dir": "01_Icerik_Medya_Marka", "note_file": "BIRIM-01_Icerik_Medya.md", "keywords": ["senaryo", "storyboard", "marka", "sosyal", "sunum", "icerik", "animasyon"] },
     { "id": "BIRIM-02", "name": "Web / SEO / GEO / SaaS", "vault_dir": "02_Web_SEO_GEO_SaaS", "note_file": "BIRIM-02_Web_SEO_GEO_SaaS.md", "keywords": ["web", "seo", "geo", "saas", "landing", "sayfa", "api"] },
@@ -50,8 +82,8 @@
     "BROKER": ["*"],
     "HERMES": ["03_OUTBOX_AJAN", "04_INBOX_ONAY", "01_VAULT/00_Haftalik_Not_Defterleri"],
     "UNIT_AGENT": ["03_OUTBOX_AJAN", "01_VAULT/00_Haftalik_Not_Defterleri"],
-    "HERMES_DESKTOP": ["02_MAILBOX_IN", "03_OUTBOX_AJAN"],
-    "OPENCODE": ["opencode_ops/sandbox_work", "opencode_ops/active_tickets", "opencode_ops/test_proofs"],
+    "HERMES_DESKTOP": ["02_MAILBOX_IN", "03_OUTBOX_AJAN", "99_PROJE_DISI/HERMES"],
+    "OPENCODE": ["opencode_ops/sandbox_work", "opencode_ops/active_tickets", "opencode_ops/test_proofs", "99_PROJE_DISI/OPENCODE"],
     "WORKER": ["gpu_work"]
   },
   "protected_zones": ["01_VAULT", "skills_shared", "mcp", "core", "broker", "sentinel", "models_router", "logs"],
