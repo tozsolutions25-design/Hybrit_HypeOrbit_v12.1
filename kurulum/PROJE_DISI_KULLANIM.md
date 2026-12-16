@@ -58,7 +58,7 @@ opencode run -m "opencode/hy4-flash-free" "mesajın"
 ## 4. Projeyle iletişim — tek kapı
 
 Proje-dışı oturum **proje işine** dokunmak isterse → yalnızca
-`02_MAILBOX_IN`'e talep yazar (HERMES_DESKTOP). Proje tarafındaki HERMES
+`D:\HYPEORBIT_Doc\02_MAILBOX_IN`'e talep yazar (HERMES_DESKTOP). Proje tarafındaki HERMES
 talebi değerlendirir; **karar ve onay yine sende.** OPENCODE mailbox'a
 yazmaz — işi bittiğinde kendi alanında rapor bırakır, sen HERMES'e
 iletirsin.
@@ -90,6 +90,16 @@ iletirsin.
 3. **Kendi alana yazma:** `99_PROJE_DISI\HERMES` içine bir rapor kaydet
 4. **Mailbox:** proje işi için tek talep yaz (`02_MAILBOX_IN`)
 5. **OPENCODE provası:** `99_PROJE_DISI\OPENCODE` içinde küçük bir kod/düzeltme işi
+
+**Durum: 5/5 PASS — 2026-12-17, model `opencode/hy4-flash-free`.**
+
+Kanıt dosyaları: `HERMES_TEST_RAPORU_20261217.txt` (HERMES alanı),
+`02_MAILBOX_IN\TEST_TALEP_20261217.md`, `99_PROJE_DISI\OPENCODE\merhaba.txt`.
+
+Notlar: çalışma dizini dışına Read/Write için `opencode run --auto` gerekir
+(non-interactive'te dış dizin otomatik reddedilir — güvenlik davranışıdır;
+günlük TUI kullanımında izin sorulur). Ripgrep cache bozulursa:
+`Remove-Item "C:\AI\cache\opencode\bin\ripgrep-*" -Recurse -Force`.
 
 ## 8. Ne YAPILAMAZ (sınır örnekleri)
 
