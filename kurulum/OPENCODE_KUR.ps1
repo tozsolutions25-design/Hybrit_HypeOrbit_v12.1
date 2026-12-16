@@ -14,31 +14,31 @@
 #>
 $ErrorActionPreference = "Stop"
 $report = New-Object System.Collections.Generic.List[string]
-function R([string]$s) { Write-Host $s; $script:report.Add($s) }
+function Log([string]$s) { Write-Host $s; $script:report.Add($s) }
 
-R "=== OPENCODE_KUR basliyor: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="
+Log "=== OPENCODE_KUR basliyor: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="
 
 # --- 1) node/npm ---
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw "node bulunamadi - once tools\node PATH'e eklenmeli (GAMER_KUR mantigi)" }
-R "[1] node: $(node -v)  npm: $(npm -v)"
+Log "[1] node: $(node -v)  npm: $(npm -v)"
 
 # --- 2) opencode kurulumu ---
 if (-not (Get-Command opencode -ErrorAction SilentlyContinue)) {
-    R "[2] opencode-ai kuruluyor (npm install -g opencode-ai) - 1-3 dk surebilir..."
+    Log "[2] opencode-ai kuruluyor (npm install -g opencode-ai) - 1-3 dk surebilir..."
     npm install -g opencode-ai
     if ($LASTEXITCODE -ne 0) { throw "npm kurulum hatasi (exit $LASTEXITCODE)" }
     $prefix = (npm config get prefix).ToString().Trim()
     $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") + ";$prefix"
     if (-not (Get-Command opencode -ErrorAction SilentlyContinue)) { throw "kurulum yapti ama opencode bulunamadi - prefix: $prefix" }
-    R "[2] prefix PATH'e eklendi: $prefix"
+    Log "[2] prefix PATH'e eklendi: $prefix"
 }
 $ocVer = (& opencode --version 2>&1 | Out-String).Trim()
-R "[2] opencode: $ocVer"
+Log "[2] opencode: $ocVer"
 
 # --- 3) proje-disi klasorler ---
 $base = "D:\HYPEORBIT_Doc\99_PROJE_DISI"
 foreach ($d in @("HERMES", "OPENCODE")) { New-Item -ItemType Directory -Force -Path (Join-Path $base $d) | Out-Null }
-R "[3] klasorler hazir: $base\{HERMES,OPENCODE}"
+Log "[3] klasorler hazir: $base\{HERMES,OPENCODE}"
 
 # --- 4) persona dosyalari (opencode.md) ---
 $hermesMd = @'
@@ -75,7 +75,7 @@ Sen OPENCODE'sun: teknik tamir, kod ve agir teknik islerin ustasi'sin.
 - Sirlar asla dosyaya YAZILMAZ.
 '@
 Set-Content -Path (Join-Path $base "OPENCODE\opencode.md") -Value $opMd -Encoding UTF8
-R "[4] persona dosyalari yazildi: opencode.md (HERMES + OPENCODE)"
+Log "[4] persona dosyalari yazildi: opencode.md (HERMES + OPENCODE)"
 
 # --- 5) NVIDIA model listesi (sadece id'ler rapora; anahtar hicbir yere yazilmaz) ---
 $k = [Environment]::GetEnvironmentVariable("NVIDIA_API_KEY", "User")
@@ -86,14 +86,14 @@ if ($k) {
     try {
         $resp = Invoke-RestMethod "https://integrate.api.nvidia.com/v1/models" -Headers @{ Authorization = "Bearer $k" } -TimeoutSec 15
         $models = @($resp.data | ForEach-Object { $_.id }) | Sort-Object
-        R "[5] NVIDIA model sayisi: $($models.Count)"
-    } catch { R "[5] NVIDIA listeleme HATASI: $($_.Exception.Message)" }
-} else { R "[5] NVIDIA_API_KEY tanimli degil - listeleme atlandi" }
+        Log "[5] NVIDIA model sayisi: $($models.Count)"
+    } catch { Log "[5] NVIDIA listeleme HATASI: $($_.Exception.Message)" }
+} else { Log "[5] NVIDIA_API_KEY tanimli degil - listeleme atlandi" }
 $nemotron = @($models | Where-Object { $_ -match "nemotron" })
-R ("[5] nemotron onerileri: " + $(if ($nemotron.Count) { $nemotron -join ", " } else { "yok" }))
+Log ("[5] nemotron onerileri: " + $(if ($nemotron.Count) { $nemotron -join ", " } else { "yok" }))
 
 # --- 6) opencode kesif ciktisi ---
-R "[6] opencode --help (ilk 25 satir):"
+Log "[6] opencode --help (ilk 25 satir):"
 $help = (& opencode --help 2>&1 | Out-String)
 ($help -split "`n" | Select-Object -First 25) | ForEach-Object { Write-Host ("    " + $_) }
 
@@ -101,7 +101,7 @@ $help = (& opencode --help 2>&1 | Out-String)
 $rd = Join-Path $base ("opencode_kurulum_raporu_" + (Get-Date -Format "yyyyMMdd") + ".txt")
 $report + @("", "--- opencode --help (tam) ---", $help, "--- NVIDIA model id'leri (" + $models.Count + ") ---") + $models | Set-Content -Path $rd -Encoding UTF8
 
-R "=== TAMAM ==="
-R "Rapor: $rd"
-R "KULLANIM: cd $base\HERMES  sonra: opencode   (OPENCODE ayni, klasoru degistir)"
-R "SONRAKI ADIM: model secimi (OZKAN onayi) + NVIDIA provider baglamasi + test."
+Log "=== TAMAM ==="
+Log "Rapor: $rd"
+Log "KULLANIM: cd $base\HERMES  sonra: opencode   (OPENCODE ayni, klasoru degistir)"
+Log "SONRAKI ADIM: model secimi (OZKAN onayi) + NVIDIA provider baglamasi + test."
