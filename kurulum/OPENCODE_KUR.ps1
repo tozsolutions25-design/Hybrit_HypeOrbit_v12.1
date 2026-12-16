@@ -1,39 +1,64 @@
 <#
- OPENCODE_KUR.ps1 -- OpenCode CLI kurulumu + proje-disi HERMES/OPENCODE iskeleti (MONSTER)
+ OPENCODE_KUR.ps1 v3 -- OpenCode CLI kurulumu + proje-disi HERMES/OPENCODE iskeleti (MONSTER)
  Kullanim (YONETICI penceresi):
    powershell -NoProfile -ExecutionPolicy Bypass -File .\OPENCODE_KUR.ps1
- Yapilan:
-   1) node/npm kontrolu
-   2) npm ile opencode-ai kurulumu (C:\Program Files'a dokunulmaz)
-   3) D:\HYPEORBIT_Doc\99_PROJE_DISI\{HERMES,OPENCODE} klasorleri
-   4) Persona dosyalari (opencode.md - opencode varsayilan contextPaths'inde okur)
-   5) NVIDIA model listesi cekimi (sadece id'ler; anahtar chat'e/dosyaya YAZILMAZ)
-   6) opencode --help kesfi + rapor dosyasi
- Kurulum sonrasi: model secimi OZKAN onayi ile tamamlanir (router_config model_id).
- Guvenlik: sadece okuma + kendi klasorlerine yazma; proje sistemine dokunulmaz.
+ v3 duzeltmeleri:
+   - Native komutlar (npm/opencode) icin EAP korumali Exec yardimcisi
+     (npm uyarilari / stderr NativeCommandError ile script'i oldurmaz)
+   - Bozuk opencode shim'lerini tespit + otomatik temizlik + taze kurulum
+ Yapilan: node/npm kontrol -> opencode kurulum/onarim -> 99_PROJE_DISI klasorleri
+          -> persona dosyalari (opencode.md) -> NVIDIA model listesi -> kesif + rapor.
 #>
 $ErrorActionPreference = "Stop"
 $report = New-Object System.Collections.Generic.List[string]
 function Log([string]$s) { Write-Host $s; $script:report.Add($s) }
 
-Log "=== OPENCODE_KUR basliyor: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="
+# Native komut calistirici: stderr'i oldurucu hataya cevirmez, cikti + exit code dondurur
+function Exec([string]$cmd, [string[]]$argv) {
+    $eap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $out = (& $cmd @argv 2>&1 | Out-String)
+        $code = $LASTEXITCODE
+    } finally { $ErrorActionPreference = $eap }
+    return @{ out = $out.Trim(); code = $code }
+}
+
+Log "=== OPENCODE_KUR v3 basliyor: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="
 
 # --- 1) node/npm ---
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw "node bulunamadi - once tools\node PATH'e eklenmeli (GAMER_KUR mantigi)" }
-Log "[1] node: $(node -v)  npm: $(npm -v)"
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw "node bulunamadi - once tools\node PATH'e eklenmeli" }
+$nv = Exec "node" @("--version"); $npmv = Exec "npm" @("--version")
+Log "[1] node: $($nv.out)  npm: $($npmv.out)"
 
-# --- 2) opencode kurulumu ---
-if (-not (Get-Command opencode -ErrorAction SilentlyContinue)) {
-    Log "[2] opencode-ai kuruluyor (npm install -g opencode-ai) - 1-3 dk surebilir..."
-    npm install -g opencode-ai
-    if ($LASTEXITCODE -ne 0) { throw "npm kurulum hatasi (exit $LASTEXITCODE)" }
-    $prefix = (npm config get prefix).ToString().Trim()
-    $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") + ";$prefix"
-    if (-not (Get-Command opencode -ErrorAction SilentlyContinue)) { throw "kurulum yapti ama opencode bulunamadi - prefix: $prefix" }
-    Log "[2] prefix PATH'e eklendi: $prefix"
+# --- 2) opencode: var mi, calisiyor mu? -> bozuksa temizle + taze kur ---
+function Test-Oc {
+    $c = Get-Command opencode -ErrorAction SilentlyContinue
+    if (-not $c) { return @{ ok = $false; why = "komut yok" } }
+    $r = Exec "opencode" @("--version")
+    if ($r.code -eq 0 -and $r.out -and $r.out -notmatch "bulamad") { return @{ ok = $true; ver = $r.out; src = $c.Source } }
+    return @{ ok = $false; why = "calismiyor (exit $($r.code)): $($r.out)" }
 }
-$ocVer = (& opencode --version 2>&1 | Out-String).Trim()
-Log "[2] opencode: $ocVer"
+$st = Test-Oc
+if (-not $st.ok) {
+    Log "[2] opencode kullanilamaz: $($st.why)"
+    Log "[2] eski shim/ kalintilar temizleniyor + taze kurulum..."
+    Exec "npm" @("uninstall", "-g", "opencode-ai") | Out-Null
+    $prefix = (Exec "npm" @("config", "get", "prefix")).out
+    if ($prefix) {
+        Get-ChildItem $prefix -Filter "opencode*" -ErrorAction SilentlyContinue | ForEach-Object {
+            Remove-Item $_.FullName -Force -ErrorAction SilentlyContinue
+            Log "[2] kalinti silindi: $($_.FullName)"
+        }
+    }
+    Log "[2] npm install -g opencode-ai (1-3 dk)..."
+    $ins = Exec "npm" @("install", "-g", "opencode-ai")
+    if ($ins.code -ne 0) { Log "[2] npm ciktisi:"; Log $ins.out; throw "npm kurulum hatasi (exit $($ins.code))" }
+    $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") + ";$prefix"
+    $st = Test-Oc
+    if (-not $st.ok) { Log "[2] kurulum sonrasi hala calismiyor: $($st.why)"; throw "opencode onarilamadi - ciktiyi raporla" }
+}
+Log "[2] opencode OK: $($st.ver)  [$($st.src)]"
 
 # --- 3) proje-disi klasorler ---
 $base = "D:\HYPEORBIT_Doc\99_PROJE_DISI"
@@ -45,7 +70,7 @@ $hermesMd = @'
 # HERMES - Kisisel Asistan (Proje Disi Oturum)
 Sen HERMES'sin: OZKAN'in gunluk asistani. Kibar, net, Turkce konusursun.
 
-## Kaynaklar (proje ici ile AYNI kütüphane)
+## Kaynaklar (proje ici ile AYNI kutuphane)
 - Vault: D:\HYPEORBIT_Doc\01_VAULT (okuma serbest)
 - Skill'ler: C:\HYPEORBIT_System\skills_shared (salt-okunur)
 - Kanit arsivi: D:\HYPEORBIT_Doc\08_ARSIV_KANIT (okuma)
@@ -77,7 +102,7 @@ Sen OPENCODE'sun: teknik tamir, kod ve agir teknik islerin ustasi'sin.
 Set-Content -Path (Join-Path $base "OPENCODE\opencode.md") -Value $opMd -Encoding UTF8
 Log "[4] persona dosyalari yazildi: opencode.md (HERMES + OPENCODE)"
 
-# --- 5) NVIDIA model listesi (sadece id'ler rapora; anahtar hicbir yere yazilmaz) ---
+# --- 5) NVIDIA model listesi (sadece id'ler; anahtar hicbir yere yazilmaz) ---
 $k = [Environment]::GetEnvironmentVariable("NVIDIA_API_KEY", "User")
 if (-not $k) { $k = [Environment]::GetEnvironmentVariable("NVIDIA_API_KEY", "Machine") }
 if (-not $k) { $k = $env:NVIDIA_API_KEY }
@@ -94,7 +119,7 @@ Log ("[5] nemotron onerileri: " + $(if ($nemotron.Count) { $nemotron -join ", " 
 
 # --- 6) opencode kesif ciktisi ---
 Log "[6] opencode --help (ilk 25 satir):"
-$help = (& opencode --help 2>&1 | Out-String)
+$help = (Exec "opencode" @("--help")).out
 ($help -split "`n" | Select-Object -First 25) | ForEach-Object { Write-Host ("    " + $_) }
 
 # --- 7) rapor ---
