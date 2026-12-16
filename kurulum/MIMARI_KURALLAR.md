@@ -30,7 +30,7 @@ Teknik karsiligi (`config_master.json → automation_engine`):
 - `controls_unit_decisions: false` — birimlerin karar mekanizmasini ele alamaz
 - `write_scope`: yalnizca tanimli `write_zones` icinde; BROKER / approvals /
   param_lock disiplini n8n icin de gecerlidir
-- `status`: `not_installed` (FAZ 5'te kurulunca guncellenir)
+- `status`: `not_installed` (n8n kurulumu yapilinca guncellenir)
 
 **Ozet:** HERMES karar verir, n8n calistirir. Karar yetkisi hicbir zaman
 otomasyon aracina gecmez.
@@ -50,3 +50,59 @@ Bu kural `folder_tree.json` (roots + `tools` klasoru) ile de tanimlidir.
 
 Bu belgedeki ve `automation_engine` bloklarindaki yetki sinirlari
 **OZKAN onayi olmadan degistirilemez**; degisiklik KANIT + SHA-256 ile kayda gecer.
+
+---
+
+## 5. Hibrit calisma modeli — HERMES ic / OPENCODE dis mudahale
+### (TASLAK — OZKAN ONAYI BEKLIYOR, 2026-12-16)
+
+> OZKAN yonergesi: "Sistem icinde hibrit calisacak: kurulumu Hermes; disaridan
+> mudahale edecek, sorunlu ve sikintili zamanlarda Opencode."
+
+### 5.1 HERMES — ic operasyon (sürekli)
+- Sistem içinde çalışır: birim koordinasyonu, kuyruk, onay akışı, kanıt yazımı.
+- Karar vermez (A1 teklif eder); nihai karar OZKAN (A2); uzman kararları BIRIM-01..06 (A0).
+- Yazma yalnızca `write_zones` + broker / approvals / param_lock disiplini içinde.
+
+### 5.2 OPENCODE — dış müdahale (eşikli)
+Devreye girme eşikleri (her biri OZKAN tetiklemesi veya OZKAN'ın önceden onayladığı olay):
+1. KILL-SWITCH sonrası kurtarma incelemesi
+2. HERMES'in aynı işi 2 kez üst üste başarısız olması (timeout/hata)
+3. Quarantine'a düşen dosya/param incelemesi
+4. OZKAN'ın doğrudan "OPENCODE'a ver" demesi
+
+Sınırlar:
+- OPENCODE kalıcı karar **YAZMAZ**; bulguyu `opencode_ops/active_tickets` +
+  `test_proofs` ile sunar; onay OZKAN'ın.
+- Yazma yalnız `opencode_ops/*`; `skills_shared` / `mcp` salt-okunur (MCP: `ho-readonly-shared`).
+- İş bitince ticket kapatılır → HERMES devralır → **kapanış onayı OZKAN'ın**.
+
+### 5.3 Devir teslim
+- Görev durumu: `weekly-note` (HERMES defteri) + `active_tickets` (OPENCODE).
+- Hiçbir durumda ikinci CEO / orkestrator oluşmaz (§1).
+
+## 6. Ortak erişim katmanı — proje içi + proje dışı
+### (TASLAK — OZKAN ONAYI BEKLIYOR, 2026-12-16)
+
+### 6.1 Tek kaynak (her iki bağlam aynı veriyi okur)
+| Kaynak | Yol |
+|---|---|
+| Vault | `D:\HYPEORBIT_Doc` |
+| Skills | `C:\HYPEORBIT_System\skills_shared` |
+| MCP | `C:\HYPEORBIT_System\mcp` |
+| Kanıt | `D:\HYPEORBIT_Doc\08_ARSIV_KANIT` |
+
+### 6.2 Taraflar ve yetkiler
+| Taraf | Proje içi (HypeOrbit) | Proje dışı (MONSTER'dan doğrudan) |
+|---|---|---|
+| HERMES | Orchestrator (uygulama) | CLI oturumu: aynı vault/skill/mcp — salt-okunur + mailbox |
+| OPENCODE | İzole müdahale (zone'lar) | CLI oturumu: `sandbox_work` + salt-okunur |
+| OZKAN | Onay kapıları | Her ikisine de doğrudan komut |
+
+Açık soru (kurulum öncesi onay): HERMES'in proje-dışı çalışma kabuğu (hangi CLI/ürün).
+
+### 6.3 Kurulum sırası (onay sonrası)
+1. MCP taslaklarının onaylanması (`status` → `ACTIVE`)
+2. Proje-dışı CLI iskeleti (ortak context: vault yolu, skill keşfi, MCP config)
+3. Tools: n8n (`workflow_executor`) + OpenCode CLI — `C:\HYPEORBIT_System\tools`
+4. Test senaryosu: proje-dışı vault okuma + mailbox'a tek yazma + §5.2 eşiği 1 provası
