@@ -15,6 +15,7 @@
       "models_router", "models_router/secrets_ref",
       "opencode_ops", "opencode_ops/active_tickets", "opencode_ops/sandbox_work", "opencode_ops/test_proofs",
       "logs",
+      "tools",
       "backups_sys", "backups_sys/snapshots", "backups_sys/manifests"
     ],
     "DOC": [
