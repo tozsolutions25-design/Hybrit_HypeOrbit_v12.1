@@ -19,8 +19,12 @@ function Resolve-HoRoot {
 }
 
 function Test-Ascii {
+    # NOT: PS 5.1 (.NET Framework) regex'i Turkce kulturde yanlis eslestiriyordu
+    # (or. "I" harfi kucultulunce 305 -> ASCII disi saniliyordu). Karakter kodu
+    # dongusu ile kulture bagimsiz, kanitlanabilir test.
     param([string]$Text)
-    return ($Text -notmatch '[^\x00-\x7F]')
+    foreach ($c in $Text.ToCharArray()) { if ([int]$c -gt 127) { return $false } }
+    return $true
 }
 
 function Write-HoEvidence {
