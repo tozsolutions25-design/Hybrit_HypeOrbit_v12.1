@@ -24,6 +24,15 @@ function Exec([string]$cmd, [string[]]$argv) {
     return @{ out = $out.Trim(); code = $code }
 }
 
+# KURAL: npm/opencode yazmalari yalnizca C:\HYPEORBIT_System altina.
+# Makine env'i baska bir koku (orn. C:\AI) gosterse bile bu surece gecerli.
+$env:npm_config_prefix     = "C:\HYPEORBIT_System\tools\npm-global"
+$env:npm_config_cache      = "C:\HYPEORBIT_System\cache\npm"
+$env:npm_config_userconfig = "C:\HYPEORBIT_System\config\npmrc"
+$env:XDG_CONFIG_HOME       = "C:\HYPEORBIT_System\config"
+$env:XDG_DATA_HOME         = "C:\HYPEORBIT_System\data"
+$env:XDG_CACHE_HOME        = "C:\HYPEORBIT_System\cache"
+
 Log "=== OPENCODE_KUR v3 basliyor: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="
 
 # --- 1) node/npm ---

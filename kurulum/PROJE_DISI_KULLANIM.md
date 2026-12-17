@@ -99,7 +99,8 @@ Kanıt dosyaları: `HERMES_TEST_RAPORU_20261217.txt` (HERMES alanı),
 Notlar: çalışma dizini dışına Read/Write için `opencode run --auto` gerekir
 (non-interactive'te dış dizin otomatik reddedilir — güvenlik davranışıdır;
 günlük TUI kullanımında izin sorulur). Ripgrep cache bozulursa:
-`Remove-Item "C:\AI\cache\opencode\bin\ripgrep-*" -Recurse -Force`.
+`Remove-Item "C:\HYPEORBIT_System\cache\opencode\bin\ripgrep-*" -Recurse -Force`
+(eski kök `C:\AI\cache` — 2026-12-17'de `C:\HYPEORBIT_System` altına taşındı).
 
 ## 8. Ne YAPILAMAZ (sınır örnekleri)
 
