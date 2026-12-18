@@ -41,27 +41,48 @@ export async function optimizePrompt(input: { kind: string; text: string }): Pro
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 60_000);
   try {
-    const res = await fetch(`${tier.base_url}/chat/completions`, {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-      body: JSON.stringify({
-        model,
-        messages: [
-          { role: "system", content: systemPrompt(category) },
-          { role: "user", content: text },
-        ],
-        temperature: 0.4,
-        max_tokens: 2400,
-      }),
-      signal: ctl.signal,
-    });
-    if (!res.ok) throw new HoError("NIM_UNAVAILABLE", `NIM çağrısı HTTP ${res.status} — prompt geliştirilemedi`);
-    const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-    const raw = data.choices?.[0]?.message?.content?.trim();
-    if (!raw) throw new HoError("NIM_EMPTY", "Model boş yanıt döndürdü — prompt geliştirilemedi");
-    const optimized = stripFences(raw);
-    await audit("HERMES", "PROMPT_OPTIMIZED", { category, model, chars: optimized.length });
-    return { ok: true, category, model, optimized };
+    let last = "";
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const res = await fetch(`${tier.base_url}/chat/completions`, {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: "system", content: systemPrompt(category) },
+            { role: "user", content: text },
+          ],
+          temperature: 0.4,
+          max_tokens: 2400,
+          chat_template_kwargs: { enable_thinking: false },
+        }),
+        signal: ctl.signal,
+      });
+      if (!res.ok) throw new HoError("NIM_UNAVAILABLE", `NIM çağrısı HTTP ${res.status} — prompt geliştirilemedi`);
+      const data = (await res.json()) as {
+        choices?: {
+          finish_reason?: string;
+          message?: { content?: string | { text?: string }[]; refusal?: string | null; reasoning_content?: string };
+        }[];
+      };
+      const ch = data.choices?.[0];
+      const msg = ch?.message;
+      const c = msg?.content;
+      const raw =
+        typeof c === "string"
+          ? c.trim()
+          : Array.isArray(c)
+            ? c.map((p) => (p && typeof p === "object" && "text" in p ? String(p.text ?? "") : "")).join("").trim()
+            : "";
+      if (raw) {
+        const optimized = stripFences(raw);
+        await audit("HERMES", "PROMPT_OPTIMIZED", { category, model, chars: optimized.length, attempt });
+        return { ok: true, category, model, optimized };
+      }
+      last = `finish=${ch?.finish_reason ?? "?"} refusal=${msg?.refusal ?? "yok"} reasoning=${(msg?.reasoning_content ?? "").length}k content=0`;
+      if (attempt === 1) await new Promise((r) => setTimeout(r, 1500));
+    }
+    throw new HoError("NIM_EMPTY", `Model boş yanıt döndürdü (${last}) — prompt geliştirilemedi`);
   } catch (e) {
     if (e instanceof HoError) throw e;
     const msg = (e as Error).name === "AbortError" ? "60 sn zaman aşımı" : (e as Error).message;
