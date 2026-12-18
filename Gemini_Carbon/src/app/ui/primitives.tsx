@@ -4,7 +4,7 @@ import { useState, type ReactNode, type SyntheticEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertTriangle, Check, CheckCircle2, Copy, FileText, X, type LucideIcon } from "lucide-react";
 import { backdropVariants, modalVariants, staggerItem, useAnimatedNumber } from "./motion";
-import { BADGE_STYLES, STATUS_LABEL, fmtBytes, fmtDateTime, shortHash, unitTheme } from "./theme";
+import { BADGE_STYLES, STATUS_LABEL, UNIT_LABELS, fmtBytes, fmtDateTime, shortHash, unitTheme } from "./theme";
 
 export const btnBase =
   "inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/20 hover:bg-white/[0.08] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 cursor-pointer";
@@ -189,7 +189,7 @@ export function UnitPill({ unitId, onClick, compact }: { unitId: string; onClick
       className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10.5px] font-medium ${t.bg} ${t.border} ${t.text} ${onClick ? "cursor-pointer hover:brightness-125 transition" : "cursor-default"}`}
     >
       <Icon className="h-3 w-3" />
-      <span>{compact ? `B-${t.code}` : unitId}</span>
+      <span title={unitId}>{UNIT_LABELS[unitId] ?? unitId}</span>
     </span>
   );
 }

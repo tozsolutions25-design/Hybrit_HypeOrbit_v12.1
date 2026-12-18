@@ -311,7 +311,7 @@ export function OrdersView({
                     <option value="">Otomatik (HERMES)</option>
                     {(st.units ?? []).map((u: S) => (
                       <option key={u.id} value={u.id}>
-                        {u.id} · {u.shortName}
+                        {u.shortName}
                       </option>
                     ))}
                   </>
@@ -408,7 +408,7 @@ export function OrdersView({
             <select className={`${inputCls} w-32 py-1 text-xs`} value={filterUnit} onChange={(e) => setFilterUnit(e.target.value)}>
               <option value="ALL">Tüm birimler</option>
               {(st.units ?? []).map((u: S) => (
-                <option key={u.id} value={u.id}>{u.id}</option>
+                <option key={u.id} value={u.id}>{u.shortName}</option>
               ))}
             </select>
             <select className={`${inputCls} w-36 py-1 text-xs`} value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
@@ -1220,6 +1220,30 @@ export function LogsView({
                   <CopyHash hash={qItem.sha256} len={8} />
                 </div>
                 <div className="mt-1 font-mono text-[10px] text-rose-300/90">{(qItem.findings as string[]).join(", ")}</div>
+                <div className="mt-1.5 flex gap-1.5">
+                  <button
+                    type="button"
+                    className="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-slate-300 hover:bg-white/[0.08] cursor-pointer"
+                    onClick={async () => {
+                      await run("Karantina temizlendi", "quarantine", { id: qItem.id, action: "TEMIZLE" });
+                      refresh();
+                    }}
+                  >
+                    Temizle
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+                    onClick={async () => {
+                      if (window.confirm(`Karantina kaydı ve dosyası silinsin: ${qItem.filename}?`)) {
+                        await run("Karantina silindi", "quarantine", { id: qItem.id, action: "SIL" });
+                        refresh();
+                      }
+                    }}
+                  >
+                    Sil
+                  </button>
+                </div>
               </div>
             ))}
             {!st.quarantine?.length && <div className="py-4 text-center text-xs text-slate-500">Karantinada öğe yok.</div>}

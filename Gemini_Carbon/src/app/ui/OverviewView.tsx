@@ -201,8 +201,7 @@ export function OverviewView({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className={`font-mono text-[10.5px] font-semibold tracking-wider ${th.text}`}>{u.id}</span>
-                          <span className="text-[10px] text-slate-500">· {u.device}</span>
+                          <span className="text-[10px] text-slate-500">{u.device}</span>
                         </div>
                         <h3 className="font-display text-[15px] font-semibold tracking-tight text-white truncate">{u.shortName}</h3>
                         <p className="mt-0.5 text-[11px] leading-snug text-slate-400 line-clamp-1">{u.role}</p>
