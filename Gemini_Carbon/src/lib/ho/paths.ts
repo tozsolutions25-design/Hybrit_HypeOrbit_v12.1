@@ -95,7 +95,16 @@ export function walk(dir: string, out: string[] = []): string[] {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, out);
+    let isDir = e.isDirectory();
+    if (!isDir && e.isSymbolicLink()) {
+      // Junction/symlink klasörleri dosya sanıp readFileSync -> EISDIR hatasini onler
+      try {
+        isDir = fs.statSync(p).isDirectory();
+      } catch {
+        continue; // kopuk baglanti: atla
+      }
+    }
+    if (isDir) walk(p, out);
     else out.push(p);
   }
   return out;
