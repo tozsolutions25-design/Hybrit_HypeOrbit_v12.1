@@ -18,7 +18,7 @@ import { SPRING_SNAPPY, backdropVariants, drawerVariants } from "./motion";
 import { Badge, CopyHash, EmptyState, btnBase, btnPrimary } from "./primitives";
 import { ROUTE_LABEL, fmtBytes, fmtDateTime, unitTheme } from "./theme";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 type S = any;
 
 const DRAWER_TABS = [

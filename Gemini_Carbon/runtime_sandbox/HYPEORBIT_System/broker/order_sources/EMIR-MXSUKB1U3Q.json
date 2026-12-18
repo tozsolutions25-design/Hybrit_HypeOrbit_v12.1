@@ -1,0 +1,35 @@
+{
+  "code": "EMIR-MXSUKB1U3Q",
+  "folder": "saas-ornek",
+  "urls": [
+    "https://example.com/rapor",
+    "https://yeni-kaynak.test/x"
+  ],
+  "files": [
+    {
+      "name": "rapor.md",
+      "rel": "02_MAILBOX_IN/projeler/saas-ornek/rapor.md",
+      "size": 33,
+      "sha256": "6f5330402bf830907c83eb40600c143e1ec312ff1811dfe3d174e06d6cc9cbc4"
+    },
+    {
+      "name": "veri.bin",
+      "rel": "02_MAILBOX_IN/projeler/saas-ornek/veri.bin",
+      "size": 3000,
+      "sha256": "5a374bc1bee45c57795f087bb88e49e447877e1e8154d609cfb0f2725b37638c"
+    },
+    {
+      "name": "not.txt",
+      "rel": "02_MAILBOX_IN/projeler/saas-ornek/not.txt",
+      "size": 27,
+      "sha256": "e551b19936d5da9af876f6744ace60a11f5e00f2715cb4f65feacc1ca983e986"
+    },
+    {
+      "name": "gorsel.png",
+      "rel": "02_MAILBOX_IN/projeler/saas-ornek/gorsel.png",
+      "size": 27,
+      "sha256": "e551b19936d5da9af876f6744ace60a11f5e00f2715cb4f65feacc1ca983e986"
+    }
+  ],
+  "updatedAt": "2026-12-18T10:30:45.637Z"
+}

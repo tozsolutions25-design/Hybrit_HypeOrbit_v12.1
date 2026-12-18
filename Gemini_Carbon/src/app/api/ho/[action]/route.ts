@@ -4,11 +4,14 @@ import { recentAudit, verifyChain } from "@/lib/ho/audit";
 import { decide } from "@/lib/ho/decisions";
 import { createOrder } from "@/lib/ho/hermes";
 import { environmentAudit } from "@/lib/ho/health";
+import { optimizePrompt } from "@/lib/ho/masterprompt";
 import { getVaultSnapshot, readSafeFile } from "@/lib/ho/inspect";
 import { openTicket, runSandbox } from "@/lib/ho/opencode";
+import { listNotebooks, weekendMeeting } from "@/lib/ho/notebooks";
 import { ingestUntrusted } from "@/lib/ho/quarantine";
 import { heartbeat, release, setMode, setOffline } from "@/lib/ho/queue";
 import { recoverFromStop, triggerStop } from "@/lib/ho/sentinel";
+import { addUrls, getOrderSources, listFolders, scanFolder, uploadFiles } from "@/lib/ho/sources";
 import { latestSim, resetToBlank, runFullSimulation } from "@/lib/ho/sim";
 import { dashboardState, listEvidence, readEvidence } from "@/lib/ho/state";
 import { addNote, archiveWeek, fridaySummary, graphify, verifyGraph } from "@/lib/ho/weekly";
@@ -54,6 +57,15 @@ export async function GET(req: Request, ctx: Ctx) {
         return NextResponse.json(await verifyGraph().catch(() => ({ checked: 0, mismatches: [] })));
       case "sim":
         return NextResponse.json({ latest: await latestSim() });
+      case "sources": {
+        const op = url.searchParams.get("op");
+        if (op === "folders") return NextResponse.json({ folders: listFolders() });
+        const code = url.searchParams.get("code");
+        if (!code) return NextResponse.json({ error: "code gerekli" }, { status: 400 });
+        return NextResponse.json(getOrderSources(code));
+      }
+      case "notebooks":
+        return NextResponse.json(listNotebooks(url.searchParams.get("week") ?? undefined));
       default:
         return NextResponse.json({ error: "bilinmeyen" }, { status: 404 });
     }
@@ -66,7 +78,7 @@ export async function POST(req: Request, ctx: Ctx) {
   boot();
   if (!ownerOk(req)) return NextResponse.json({ error: "yetkisiz" }, { status: 401 });
   const { action } = await ctx.params;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const b: any = await req.json().catch(() => ({}));
   try {
     switch (action) {
@@ -78,9 +90,23 @@ export async function POST(req: Request, ctx: Ctx) {
           targetUnit: typeof b.targetUnit === "string" && b.targetUnit ? b.targetUnit : undefined,
           bypassDraft: !!b.bypassDraft,
           params: b.params && typeof b.params === "object" ? b.params : undefined,
+          urls: Array.isArray(b.urls) ? b.urls.map(String).slice(0, 20) : undefined,
+          sourceFolder: typeof b.sourceFolder === "string" && b.sourceFolder ? b.sourceFolder : undefined,
           source: "dashboard",
         });
         return NextResponse.json(r);
+      }
+      case "optimize-prompt":
+        return NextResponse.json(
+          await optimizePrompt({ kind: String(b.kind ?? "general"), text: String(b.text ?? "").slice(0, 12000) }),
+        );
+      case "sources": {
+        const op = String(b.op ?? "");
+        const code = String(b.code ?? "");
+        if (op === "add-url") return NextResponse.json(await addUrls(code, b.urls));
+        if (op === "scan") return NextResponse.json(await scanFolder(code, typeof b.folder === "string" ? b.folder : undefined));
+        if (op === "upload") return NextResponse.json(await uploadFiles(code, b.files));
+        return NextResponse.json({ error: "op" }, { status: 400 });
       }
       case "decide":
         return NextResponse.json(await decide(Number(b.id), String(b.decision), "OZKAN", b.params));
@@ -109,6 +135,8 @@ export async function POST(req: Request, ctx: Ctx) {
         return NextResponse.json(await addNote({ week: String(b.week ?? isoWeek(new Date())), unit: String(b.unit), tag: b.tag, title: String(b.title), content: String(b.content) }));
       case "friday":
         return NextResponse.json(await fridaySummary(String(b.week ?? isoWeek(new Date()))));
+      case "notebook_meeting":
+        return NextResponse.json(await weekendMeeting(String(b.week ?? isoWeek(new Date()))));
       case "archive":
         return NextResponse.json(await archiveWeek(String(b.week)));
       case "graphify": {

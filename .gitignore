@@ -1,0 +1,18 @@
+# Uretilmis artefaktlar git'e girmez (buyuk/tekrar uretilen veriler)
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+package-lock.json
+
+# Sirlar/anahtarlar asla git'e girmez (sadece ornek sablonlar kalir)
+.env
+.env.*
+!.env.example
+
+# Isletim sistemi artik dosyalari
+Thumbs.db
+.DS_Store

@@ -22,8 +22,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HypeOrbit V11 · Orbital Komuta Merkezi",
-  description: "TozEcoSolutions HypeOrbit V11 Hibrit Otonom Ofis — 6 Birim, Vault, Kuyruk, Onay ve SHA-256 Kanıt Paneli.",
+  title: "HypeOrbit · Orbital Komuta Merkezi",
+  description: "TozEcoSolutions HypeOrbit Hibrit Otonom Ofis — 6 Birim, Vault, Kuyruk, Onay ve SHA-256 Kanıt Paneli.",
+  icons: { icon: "/hypeorbit-logo.png" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

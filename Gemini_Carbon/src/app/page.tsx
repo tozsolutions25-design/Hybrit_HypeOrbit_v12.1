@@ -19,18 +19,19 @@ import {
   RefreshCw,
   Send,
   ShieldCheck,
+  Wrench,
   X,
 } from "lucide-react";
 import { api } from "./ui/api";
 import { SPRING_SNAPPY, backdropVariants, pageVariants } from "./ui/motion";
-import { ApprovalsView, GamerView, LogsView, OrdersView, SimView, WeeklyView } from "./ui/OperationsViews";
+import { ApprovalsView, GamerView, LogsView, NotebooksView, OrdersView, SimView, SupportView } from "./ui/OperationsViews";
 import { OverviewView } from "./ui/OverviewView";
 import { ConfirmModal, FileModal, PulseDot, ToastStack, btnBase, btnDanger, btnSuccess, inputCls, type Toast, type ViewedFile } from "./ui/primitives";
 import { fmtTime, unitTheme } from "./ui/theme";
 import { UnitDrawer } from "./ui/UnitDrawer";
 import { VaultView } from "./ui/VaultView";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 type S = any;
 
 type NavItem = { id: string; label: string; tag?: string; icon: any; group: "KOMUTA" | "OPERASYON" | "SİSTEM"; desc: string };
@@ -42,7 +43,8 @@ const NAV: NavItem[] = [
   { id: "approvals", label: "Onay Kuyruğu", tag: "2", icon: CheckSquare, group: "OPERASYON", desc: "Çıktı, DRAFT_LOWRES → FINAL_HIGHRES ve Cuma onayları" },
   { id: "gamer", label: "Gamer & Kuyruk", tag: "3", icon: Cpu, group: "OPERASYON", desc: "TOZ-GAMER (E:\\LOCAL) durumu ve iki kademeli render" },
   { id: "logs", label: "Log / Kanıt", tag: "4", icon: Activity, group: "OPERASYON", desc: "audit.jsonl SHA-256 zinciri, kanıt arşivi ve karantina" },
-  { id: "weekly", label: "Defter & OpenCode", icon: BookOpen, group: "SİSTEM", desc: "Haftalık not defterleri, Cuma akışı ve izole müdahale" },
+  { id: "notebooks", label: "Defter", icon: BookOpen, group: "SİSTEM", desc: "Ajan defterleri (salt okunur), hafta sonu toplantısı ve VAULT_BATCH onayı" },
+  { id: "support", label: "Teknik Destek", icon: Wrench, group: "SİSTEM", desc: "OpenCode biletleri, sandbox testi ve izole müdahale" },
   { id: "sim", label: "Sanal Doğrulama", icon: FlaskConical, group: "SİSTEM", desc: "V-TEST-01..07, X-01..03 ve ortam denetimi" },
 ];
 
@@ -52,6 +54,7 @@ export default function Page() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [st, setSt] = useState<S>(null);
   const [authNeeded, setAuthNeeded] = useState(false);
+  const [loadErr, setLoadErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [ownerKey, setOwnerKey] = useState("");
   const [selectedUnit, setSelectedUnit] = useState<string | null>(null);
@@ -78,10 +81,14 @@ export default function Page() {
       const data = await api("state");
       setSt(data);
       setAuthNeeded(false);
+      setLoadErr(null);
     } catch (e) {
       const m = (e as Error).message;
       if (m.includes("yetkisiz") || m.includes("401")) setAuthNeeded(true);
-      else notify(false, m);
+      else {
+        setLoadErr(m);
+        notify(false, m);
+      }
     }
   }, [notify]);
 
@@ -138,30 +145,29 @@ export default function Page() {
     return (
       <div className={`flex h-full flex-col border-r border-white/[0.07] bg-[#080C15]/90 backdrop-blur-2xl ${compact ? "w-[74px]" : "w-[252px]"} transition-[width] duration-200`}>
         {/* Brand */}
-        <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-4">
-          <button type="button" onClick={() => setTab("overview")} className="flex items-center gap-2.5 min-w-0 cursor-pointer">
-            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-400/35 bg-gradient-to-br from-indigo-500/25 to-sky-500/15 text-indigo-200 shadow-lg shadow-indigo-950/50">
-              <Orbit className={`h-5 w-5 ${killed ? "text-rose-300" : "ho-orbit-slow"}`} />
-            </div>
+        <div className={`flex items-center justify-between border-b border-white/[0.06] py-4 ${compact ? "gap-1 px-1" : "gap-2 px-4"}`}>
+          <button type="button" onClick={() => setTab("overview")} className="flex shrink-0 items-center gap-2.5 cursor-pointer" title="Genel Bakış">
+            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-white shadow-lg shadow-indigo-950/40">
+              <img src="/toz-ecosolutions-logo.jpeg" alt="TozEcoSolutions" className="h-9 w-9 object-contain" />
+            </span>
             {!compact && (
               <div className="min-w-0 text-left">
-                <div className="font-display text-sm font-bold tracking-tight text-white">
-                  HypeOrbit <span className="text-indigo-400">V11</span>
-                </div>
+                <div className="font-display text-sm font-bold tracking-tight text-white">HypeOrbit</div>
                 <div className="truncate text-[10px] text-slate-500">TozEcoSolutions · MONSTER</div>
               </div>
             )}
           </button>
           {isMobile ? (
-            <button type="button" onClick={() => setMobileOpen(false)} className="rounded-lg p-1 text-slate-400 hover:bg-white/10 cursor-pointer">
+            <button type="button" onClick={() => setMobileOpen(false)} className="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-white/10 cursor-pointer">
               <X className="h-4 w-4" />
             </button>
           ) : (
             <button
               type="button"
               onClick={() => setCollapsed((v) => !v)}
-              className="hidden rounded-lg p-1 text-slate-500 hover:bg-white/[0.06] hover:text-slate-200 lg:inline-flex cursor-pointer"
+              className={`shrink-0 rounded-lg p-1 text-slate-500 hover:bg-white/[0.06] hover:text-slate-200 cursor-pointer ${compact ? "inline-flex border border-white/10 bg-white/[0.04]" : "hidden lg:inline-flex"}`}
               title={compact ? "Genişlet" : "Daralt"}
+              aria-label={compact ? "Genişlet" : "Daralt"}
             >
               {compact ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
             </button>
@@ -386,7 +392,7 @@ export default function Page() {
           <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">
             {!st && authNeeded ? (
               <div className="mx-auto mt-20 max-w-sm ho-panel rounded-2xl p-6 text-center">
-                <KeyRound className="mx-auto h-8 w-8 text-indigo-300" />
+                <img src="/hypeorbit-logo.png" alt="HypeOrbit" className="mx-auto h-16 w-auto rounded-xl" />
                 <h2 className="mt-3 font-display text-base font-semibold text-white">OZKAN Yetki Anahtarı Gerekli</h2>
                 <p className="mt-1 text-xs text-slate-400">Sunucuda kimlik doğrulama aktif. Devam etmek için anahtarınızı girin.</p>
                 <input
@@ -404,8 +410,14 @@ export default function Page() {
             ) : !st ? (
               <div className="flex flex-col items-center justify-center py-28 text-slate-400">
                 <Orbit className="h-9 w-9 text-indigo-400 ho-orbit-slow" />
-                <div className="mt-3 font-display text-sm font-medium text-slate-300">HypeOrbit V11 başlatılıyor…</div>
+                <div className="mt-3 font-display text-sm font-medium text-slate-300">HypeOrbit başlatılıyor…</div>
                 <div className="mt-1 text-xs text-slate-500">PostgreSQL ve sanal kök dizinler senkronize ediliyor</div>
+                {loadErr && (
+                  <div className="mt-4 max-w-md rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-center text-xs text-rose-300">
+                    State alınamadı: {loadErr}
+                    <div className="mt-1 text-[10px] text-rose-200/70">F12 → Network sekmesinde <b>state</b> satırının durumunu da gönder</div>
+                  </div>
+                )}
               </div>
             ) : (
               <AnimatePresence mode="wait">
@@ -429,7 +441,8 @@ export default function Page() {
                   {tab === "approvals" && <ApprovalsView st={st} run={run} busy={busy} onSelectUnit={setSelectedUnit} />}
                   {tab === "gamer" && <GamerView st={st} run={run} busy={busy} />}
                   {tab === "logs" && <LogsView st={st} run={run} onOpenFile={openFile} onNotify={notify} />}
-                  {tab === "weekly" && <WeeklyView st={st} run={run} busy={busy} onSelectUnit={setSelectedUnit} onOpenFile={openFile} />}
+                  {tab === "notebooks" && <NotebooksView st={st} run={run} busy={busy} onSelectUnit={setSelectedUnit} onOpenFile={openFile} />}
+                  {tab === "support" && <SupportView st={st} run={run} busy={busy} onOpenFile={openFile} />}
                   {tab === "sim" && <SimView st={st} run={run} busy={busy} onAskReset={() => setResetOpen(true)} onOpenFile={openFile} />}
                 </motion.div>
               </AnimatePresence>

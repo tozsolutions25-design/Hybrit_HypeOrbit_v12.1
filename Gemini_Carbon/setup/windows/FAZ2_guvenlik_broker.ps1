@@ -54,11 +54,20 @@ Set-Content -Path (Join-Path $sys 'models_router\secrets_ref\SECRETS_REF.txt') -
 # 4) Sizinti taramasi
 $patterns = @('nvapi-[A-Za-z0-9_\-]{16,}', 'sk-[A-Za-z0-9]{20,}', 'Bearer\s+[A-Za-z0-9._\-]{24,}', '-----BEGIN [A-Z ]*PRIVATE KEY-----')
 $hits = @()
+# Uc taraf kodlari (tools, node_modules, .git) tarama DISI: bunlar bizim sirti yuzeyimiz
+# degil; PEM/Bearer/sk- format ornekleri barindirdikleri icin yalnizca yanlis pozitif uretirler.
+$skip = @('\tools\', '\node_modules\', '\.git\')
+$scanned = 0
 foreach ($root in @($sys, $doc)) {
-    Get-ChildItem -Path $root -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 5MB } | ForEach-Object {
+    Get-ChildItem -Path $root -Recurse -File -ErrorAction SilentlyContinue | Where-Object {
+        $f = $_.FullName
+        $_.Length -lt 5MB -and -not ($skip | Where-Object { $f -like "*$_*" })
+    } | ForEach-Object {
+        $scanned++
         foreach ($pt in $patterns) { if (Select-String -Path $_.FullName -Pattern $pt -Quiet) { $hits += "$($_.FullName) <- $pt" } }
     }
 }
+$lines += "[INFO] tarama kapsami: tools/node_modules/.git HARIC ($scanned dosya tarandi)"
 if ($hits.Count -eq 0) { $lines += '[OK] sir sizinti taramasi: bulgu yok' } else { $lines += "[FAIL] sizinti: $($hits -join '; ')"; $fail++ }
 $lines += "SONUC: " + $(if ($fail -eq 0) { 'FAZ 2 PASS (DOGRULANAMADI maddeleri haric)' } else { "FAZ 2 FAIL ($fail)" })
 Write-HoEvidence -EvidenceDir (Join-Path $doc '08_ARSIV_KANIT') -Name 'KANIT_FAZ2_GUVENLIK_BROKER.txt' -Lines $lines -Device 'MONSTER' | Out-Null

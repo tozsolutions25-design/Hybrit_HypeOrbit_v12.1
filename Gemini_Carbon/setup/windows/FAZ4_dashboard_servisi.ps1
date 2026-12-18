@@ -8,9 +8,14 @@ param(
     [Parameter(Mandatory = $true)][int]$Port,
     [Parameter(Mandatory = $true)][string]$BindAddress,
     [Parameter(Mandatory = $true)][string]$LanSubnet,
-    [string]$AppDir = (Split-Path $PSScriptRoot -Parent | Split-Path -Parent),
+    [string]$AppDir,
     [switch]$WhatIf
 )
+# PS 5.1'de param varsayilanlari $PSScriptRoot'u BOG görebilir; cozum: govdede cozumle.
+if (-not $AppDir) {
+    if (-not $PSScriptRoot) { throw 'AppDir verilmedi ve $PSScriptRoot bos. -AppDir ile Gemini_Carbon yolunu gecin.' }
+    $AppDir = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+}
 if (-not $env:HYPEORBIT_OWNER_TOKEN -and -not [Environment]::GetEnvironmentVariable('HYPEORBIT_OWNER_TOKEN', 'User')) {
     throw 'HYPEORBIT_OWNER_TOKEN tanimli degil. Dashboard kimliksiz acilmaz. Once: [Environment]::SetEnvironmentVariable("HYPEORBIT_OWNER_TOKEN","<uzun-rastgele>","User")'
 }
