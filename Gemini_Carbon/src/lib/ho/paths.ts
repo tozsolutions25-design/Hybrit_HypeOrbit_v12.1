@@ -95,17 +95,11 @@ export function walk(dir: string, out: string[] = []): string[] {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    let isDir = e.isDirectory();
-    if (!isDir && e.isSymbolicLink()) {
-      // Junction/symlink klasörleri dosya sanıp readFileSync -> EISDIR hatasini onler
-      try {
-        isDir = fs.statSync(p).isDirectory();
-      } catch {
-        continue; // kopuk baglanti: atla
-      }
-    }
-    if (isDir) walk(p, out);
-    else out.push(p);
+    if (e.isSymbolicLink()) continue; // junction/symlink: dosya sanilmaz, taramaya girmez
+    if (e.isDirectory()) {
+      if (e.name === "node_modules" || e.name === ".git" || e.name === ".next") continue; // artik dizinler
+      walk(p, out);
+    } else out.push(p);
   }
   return out;
 }
