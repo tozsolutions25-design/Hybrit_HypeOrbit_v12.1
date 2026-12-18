@@ -124,7 +124,7 @@ foreach ($d in $Dirs) {
 Write-Host "GitHub'dan prompt-master indiriliyor..." -ForegroundColor Cyan
 # (npx skills add YOK - asagidaki git clone kullanilir)
 if (!(Test-Path "$BaseDir\.agents\skills\prompt-master")) {
-    \1
+    git clone --depth 1 https://github.com/nidhinjs/prompt-master.git "$BaseDir\.agents\skills\prompt-master"
 }
 
 # 4. HİBRİT MASTER PROMPT ARCHITECT SKILL.MD DOSYASINI OLUŞTUR
