@@ -4,7 +4,7 @@ export function ownerToken(): string {
   return typeof window === "undefined" ? "" : window.localStorage.getItem("ho_owner_token") ?? "";
 }
 
-export async function api<T = any>(action: string, body?: unknown): Promise<T> { // eslint-disable-line @typescript-eslint/no-explicit-any
+export async function api<T = any>(action: string, body?: unknown): Promise<T> {  
   const res = await fetch(`/api/ho/${action}`, {
     method: body === undefined ? "GET" : "POST",
     headers: { "content-type": "application/json", "x-owner-token": ownerToken() },

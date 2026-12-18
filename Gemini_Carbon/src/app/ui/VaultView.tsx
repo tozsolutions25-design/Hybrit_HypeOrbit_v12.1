@@ -26,7 +26,7 @@ import { SPRING_SNAPPY, staggerContainer, staggerItem } from "./motion";
 import { Badge, CopyHash, EmptyState, Panel, UnitPill, btnBase, btnPrimary, inputCls } from "./primitives";
 import { fmtBytes, fmtDateTime, shortHash, unitTheme } from "./theme";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 type S = any;
 
 const SUB_TABS = [

@@ -30,7 +30,7 @@ import { fmtTime, unitTheme } from "./ui/theme";
 import { UnitDrawer } from "./ui/UnitDrawer";
 import { VaultView } from "./ui/VaultView";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 type S = any;
 
 type NavItem = { id: string; label: string; tag?: string; icon: any; group: "KOMUTA" | "OPERASYON" | "SİSTEM"; desc: string };

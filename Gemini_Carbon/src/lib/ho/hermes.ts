@@ -8,6 +8,7 @@ import { loadConfig } from "./paths";
 import { createJob, createParamLock, lockHash, type LockParams } from "./queue";
 import { ingestUntrusted } from "./quarantine";
 import { loadApproval, markApproval, requireOwner } from "./owner";
+import { initSources, readManifest } from "./sources";
 import { HoError, nowIso, sha256 } from "./util";
 
 type Unit = { id: string; name: string; keywords: string[] };
@@ -37,6 +38,8 @@ export type OrderInput = {
   bypassDraft?: boolean;
   source?: string; // dashboard | mailbox | hermes_desktop | web
   params?: Partial<LockParams>;
+  urls?: string[]; // kaynak URL'ler (dashboard, opsiyonel)
+  sourceFolder?: string; // 02_MAILBOX_IN/projeler altı kaynak klasör adı (opsiyonel)
 };
 
 function orderCode() {
@@ -74,6 +77,9 @@ export async function createOrder(input: OrderInput) {
     .values({ code, title: input.title, body: input.body, unit, kind, status: "DISPATCHED", bypassDraft: !!input.bypassDraft, source, lowConfidence })
     .returning();
   await audit("OZKAN", "ORDER_CREATED", { order: code, kind, title: input.title, bypassDraft: !!input.bypassDraft });
+  if ((input.urls && input.urls.length) || input.sourceFolder) {
+    await initSources(code, input.urls ?? [], input.sourceFolder);
+  }
   await audit("HERMES", "HERMES_DISPATCH", { order: code, unit, lowConfidence, route: kind === "general" ? "fast_cloud" : "local_gpu" });
 
   if (kind === "general") {
@@ -102,6 +108,16 @@ async function produceDraft(orderId: number, version: number) {
   const [o] = await db.select().from(hoOrders).where(eq(hoOrders.id, orderId));
   const cfg = loadConfig<MasterCfg>("config_master.json");
   const unit = cfg.units.find((u) => u.id === o.unit);
+  const src = readManifest(o.code);
+  const srcLines: string[] = [];
+  if (src && (src.urls.length || src.files.length)) {
+    srcLines.push("", "## Kaynaklar", `Klasör: 02_MAILBOX_IN/projeler/${src.folder}`);
+    for (const u of src.urls) srcLines.push(`- URL: ${u}`);
+    if (src.files.length) {
+      const totalBytes = src.files.reduce((s, f) => s + f.size, 0);
+      srcLines.push(`- Dosya: ${src.files.length} adet (toplam ${totalBytes} bayt) — güvenilmeyen bölge, vault geçişi onaylıdır`);
+    }
+  }
   const draft = [
     `# ${o.code} - ${o.title} (v${version})`,
     `Birim: ${o.unit} - ${unit?.name}`,
@@ -109,6 +125,7 @@ async function produceDraft(orderId: number, version: number) {
     ``,
     `## Emir`,
     o.body,
+    ...srcLines,
     ``,
     `## Taslak plan`,
     `1. Kapsam ve kaynaklar belirlenir (dis veri GUVENILMEYEN kabul edilir).`,

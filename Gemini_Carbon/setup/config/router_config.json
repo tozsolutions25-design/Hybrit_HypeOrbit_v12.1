@@ -7,8 +7,8 @@
       "description": "Varsayilan hizli/acik/ucretsiz bulut katmani (NVIDIA NIM / Nemotron)",
       "base_url": "https://integrate.api.nvidia.com/v1",
       "api_key_env": "NVIDIA_API_KEY",
-      "model_id": null,
-      "model_id_status": "EKSIK_BILGI",
+      "model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "model_id_status": "ONAYLI_S3",
       "model_name_filter": "nemotron",
       "requires_owner_approval_to_change": true
     },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
@@ -15,8 +15,11 @@ import {
   FileCheck2,
   Film,
   FlaskConical,
+  FolderOpen,
   GitBranch,
+  Link2,
   Lock,
+  Paperclip,
   Play,
   Power,
   PowerOff,
@@ -26,7 +29,9 @@ import {
   Send,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   Terminal,
+  Upload,
   Wrench,
   XCircle,
 } from "lucide-react";
@@ -35,13 +40,81 @@ import { SPRING_SNAPPY, staggerContainer, staggerItem } from "./motion";
 import { Badge, CopyHash, EmptyState, Panel, PulseDot, UnitPill, btnBase, btnDanger, btnPrimary, btnSuccess, inputCls } from "./primitives";
 import { fmtBytes, fmtDateTime, fmtTime, shortHash } from "./theme";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 type S = any;
 type RunFn = (label: string, action: string, body?: unknown) => Promise<any>;
 
 /* =========================================================================
    [1] GÖREV / EMİR
    ========================================================================= */
+
+/** Otomatik iş türü önerisi (metinden) — kullanıcı elle değiştirirse dokunulmaz. */
+function suggestKind(text: string): "general" | "media" | "gpu" {
+  const t = text
+    .toLowerCase()
+    .replace(/ı/g, "i")
+    .replace(/ş/g, "s")
+    .replace(/ğ/g, "g")
+    .replace(/ü/g, "u")
+    .replace(/ö/g, "o")
+    .replace(/ç/g, "c");
+  if (/(agir gpu|heavy gpu|batch render|toplu render)/.test(t)) return "gpu";
+  if (/(video|reels|short|animasyon|render|gorsel|image|foto|instagram|midjourney|comfy|klip|slideshow|storyboard|senaryo)/.test(t))
+    return "media";
+  return "general";
+}
+
+function b64FromFile(file: File, nameOverride?: string): Promise<{ name: string; data: string }> {
+  return file.arrayBuffer().then((buf) => {
+    const bytes = new Uint8Array(buf);
+    let bin = "";
+    const CH = 0x8000;
+    for (let i = 0; i < bytes.length; i += CH) bin += String.fromCharCode(...bytes.subarray(i, i + CH));
+    return { name: nameOverride || file.webkitRelativePath || file.name, data: btoa(bin) };
+  });
+}
+
+/** Chrome sürükle-bırak: dosya VE klasör girdilerini (webkitGetAsEntry) toplar. */
+async function collectDropFiles(dt: DataTransfer): Promise<{ files: { name: string; data: string }[]; skipped: number }> {
+  const MAX_ONE = 20 * 1024 * 1024;
+  const out: { name: string; data: string }[] = [];
+  let skipped = 0;
+  const items = dt.items ? Array.from(dt.items) : [];
+  const entries: (FileSystemEntry | null)[] = items.map((it) => (it as any).webkitGetAsEntry?.() ?? null);  
+  if (entries.some(Boolean)) {
+    const walk = async (entry: any, prefix: string): Promise<void> => {  
+      if (!entry || out.length >= 12) return;
+      if (entry.isFile) {
+        const file: File = await new Promise((res, rej) => entry.file(res, rej));
+        if (file.size > MAX_ONE) {
+          skipped++;
+          return;
+        }
+        out.push(await b64FromFile(file, prefix ? `${prefix}/${file.name}` : file.name));
+      } else if (entry.isDirectory) {
+        const reader = entry.createReader();
+        const readBatch = (): Promise<any[]> => new Promise((res) => reader.readEntries(res, () => res([])));  
+        let batch = await readBatch();
+        while (batch.length && out.length < 12) {
+          for (const child of batch) await walk(child, prefix ? `${prefix}/${entry.name}` : entry.name);
+          batch = await readBatch();
+        }
+      }
+    };
+    for (const e of entries) await walk(e, "");
+  } else {
+    for (const f of Array.from(dt.files)) {
+      if (out.length >= 12) break;
+      if (f.size > MAX_ONE) {
+        skipped++;
+        continue;
+      }
+      out.push(await b64FromFile(f));
+    }
+  }
+  return { files: out, skipped };
+}
+
 export function OrdersView({
   st,
   run,
@@ -67,11 +140,24 @@ export function OrdersView({
     scene_motion: "",
     workflow: "",
     timing_audio: "",
+    urls: "",
+    sourceFolder: "",
   });
+  const [kindTouched, setKindTouched] = useState(false);
+  const [advOpen, setAdvOpen] = useState(false);
+  const [optBusy, setOptBusy] = useState(false);
+  const [optNote, setOptNote] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [folders, setFolders] = useState<string[]>([]);
   const [filterUnit, setFilterUnit] = useState("ALL");
   const [filterStatus, setFilterStatus] = useState("ALL");
   const [q, setQ] = useState("");
   const [expanded, setExpanded] = useState<number | null>(null);
+
+  useEffect(() => {
+    api("sources?op=folders")
+      .then((r: S) => setFolders(r.folders ?? []))
+      .catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     if (!initialUnit) return;
@@ -93,6 +179,31 @@ export function OrdersView({
     });
   }, [st.orders, filterUnit, filterStatus, q]);
 
+  const onText = (patch: Partial<typeof f>) => {
+    setF((prev) => {
+      const next = { ...prev, ...patch };
+      if (!kindTouched) {
+        const suggested = suggestKind(`${next.title} ${next.body}`);
+        if (suggested !== next.kind) next.kind = suggested;
+      }
+      return next;
+    });
+  };
+
+  const optimize = async () => {
+    setOptBusy(true);
+    setOptNote(null);
+    try {
+      const r = await api("optimize-prompt", { kind: f.kind, text: f.body });
+      setF((prev) => ({ ...prev, body: r.optimized }));
+      setOptNote({ ok: true, msg: `Geliştirildi · ${r.category} · ${r.model}` });
+    } catch (e) {
+      setOptNote({ ok: false, msg: (e as Error).message });
+    } finally {
+      setOptBusy(false);
+    }
+  };
+
   const submit = async () => {
     const params =
       f.kind === "media"
@@ -103,6 +214,10 @@ export function OrdersView({
             ...(f.timing_audio ? { timing_audio: f.timing_audio } : {}),
           }
         : undefined;
+    const urls = f.urls
+      .split(/\n+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
     const r = await run("Emir", "order", {
       title: f.title,
       body: f.body,
@@ -110,8 +225,27 @@ export function OrdersView({
       targetUnit: f.kind === "general" ? f.targetUnit || undefined : undefined,
       bypassDraft: f.kind === "media" ? f.bypassDraft : false,
       params,
+      urls: urls.length ? urls : undefined,
+      sourceFolder: f.sourceFolder || undefined,
     });
-    if (r) setF({ title: "", body: "", kind: "general", targetUnit: "", bypassDraft: false, seed: "", scene_motion: "", workflow: "", timing_audio: "" });
+    if (r) {
+      setF({
+        title: "",
+        body: "",
+        kind: "general",
+        targetUnit: "",
+        bypassDraft: false,
+        seed: "",
+        scene_motion: "",
+        workflow: "",
+        timing_audio: "",
+        urls: "",
+        sourceFolder: "",
+      });
+      setKindTouched(false);
+      setOptNote(null);
+      setAdvOpen(false);
+    }
   };
 
   return (
@@ -120,16 +254,45 @@ export function OrdersView({
         <div className="space-y-3">
           <div>
             <label className="mb-1 block text-[11px] font-medium text-slate-400">Başlık</label>
-            <input className={inputCls} placeholder="Örn. Q1 rakip ve SEO görünürlük analizi" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} />
+            <input className={inputCls} placeholder="Örn. Q1 rakip ve SEO görünürlük analizi" value={f.title} onChange={(e) => onText({ title: e.target.value })} />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-medium text-slate-400">Emir Detayı</label>
-            <textarea className={`${inputCls} h-28 resize-none`} placeholder="Kapsam, hedef ve beklentiler…" value={f.body} onChange={(e) => setF({ ...f, body: e.target.value })} />
+            <div className="mb-1 flex items-center justify-between">
+              <label className="block text-[11px] font-medium text-slate-400">Emir Detayı</label>
+              <button
+                type="button"
+                className="flex items-center gap-1 rounded-md border border-violet-400/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold text-violet-200 transition hover:bg-violet-500/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                disabled={optBusy || f.body.trim().length < 20}
+                onClick={optimize}
+                title="Emir detayını görev türüne göre master prompt'a çevirir (canlı model)"
+              >
+                <Sparkles className="h-3 w-3" /> {optBusy ? "Geliştiriliyor…" : "Promptu Geliştir"}
+              </button>
+            </div>
+            <textarea
+              className={`${inputCls} h-28 resize-none`}
+              placeholder="Kapsam, hedef ve beklentiler… (en az 20 karakter yazınca ✨ aktif olur)"
+              value={f.body}
+              onChange={(e) => onText({ body: e.target.value })}
+            />
+            {optNote && (
+              <p className={`mt-1 text-[10px] ${optNote.ok ? "text-emerald-300" : "text-rose-300"}`}>
+                {optNote.ok ? "✓ " : "✗ "}
+                {optNote.msg}
+              </p>
+            )}
           </div>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[11px] font-medium text-slate-400">İş Türü</label>
-              <select className={inputCls} value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}>
+              <label className="mb-1 block text-[11px] font-medium text-slate-400">İş Türü {!kindTouched && <span className="text-sky-400/80">(otomatik)</span>}</label>
+              <select
+                className={inputCls}
+                value={f.kind}
+                onChange={(e) => {
+                  setKindTouched(true);
+                  setF({ ...f, kind: e.target.value });
+                }}
+              >
                 <option value="general">Genel (Birim → Onay)</option>
                 <option value="media">Medya (DRAFT → FINAL)</option>
                 <option value="gpu">Ağır GPU (Kuyruk)</option>
@@ -159,8 +322,45 @@ export function OrdersView({
             </div>
           </div>
 
+          <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-3">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+              <Paperclip className="h-3.5 w-3.5 text-sky-300" /> Kaynaklar (opsiyonel)
+            </div>
+            <textarea
+              className={`${inputCls} h-14 resize-none py-1.5 text-xs`}
+              placeholder={"Kaynak URL — her satıra bir tane: https://…"}
+              value={f.urls}
+              onChange={(e) => setF({ ...f, urls: e.target.value })}
+            />
+            <select className={`${inputCls} py-1.5 text-xs`} value={f.sourceFolder} onChange={(e) => setF({ ...f, sourceFolder: e.target.value })}>
+              <option value="">Kaynak klasörü: otomatik (emir koduyla açılır)</option>
+              {folders.map((name) => (
+                <option key={name} value={name}>
+                  Mevcut klasör: {name}
+                </option>
+              ))}
+            </select>
+            <p className="text-[10px] leading-relaxed text-slate-500">
+              Dosyaları emir gönderildikten sonra kartın <b className="text-slate-400">Kaynaklar</b> alanına sürükleyebilir veya masaüstü
+              <b className="text-slate-400"> Posta Kutusu</b> kısayoluyla klasöre kopyalayıp <b className="text-slate-400">TARA</b> ile kaydedebilirsin.
+            </p>
+          </div>
+
+          {f.kind === "media" && (
+            <button
+              type="button"
+              className="flex w-full items-center justify-between rounded-lg border border-orange-500/20 bg-orange-500/[0.04] px-3 py-1.5 text-[11px] font-semibold text-orange-300 transition hover:bg-orange-500/[0.08] cursor-pointer"
+              onClick={() => setAdvOpen(!advOpen)}
+            >
+              <span className="flex items-center gap-1.5">
+                <Lock className="h-3.5 w-3.5" /> Gelişmiş ayarlar (param_lock)
+              </span>
+              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${advOpen ? "rotate-180" : ""}`} />
+            </button>
+          )}
+
           <AnimatePresence initial={false}>
-            {f.kind === "media" && (
+            {f.kind === "media" && advOpen && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
@@ -261,6 +461,7 @@ export function OrdersView({
                         className="overflow-hidden border-t border-white/[0.05] bg-black/25 px-4 py-3 text-xs text-slate-300"
                       >
                         <div className="whitespace-pre-wrap leading-relaxed">{o.body}</div>
+                        <OrderSources code={o.code} run={run} busy={busy} />
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -272,6 +473,215 @@ export function OrdersView({
           <EmptyState icon={Send} title="Eşleşen emir yok" desc="Yeni bir emir oluşturun veya filtreleri temizleyin." />
         )}
       </Panel>
+    </div>
+  );
+}
+
+/* =========================================================================
+   [1b] EMİR KAYNAKLARI — sürükle-bırak / URL / klasör tarama
+   ========================================================================= */
+function OrderSources({ code, run, busy }: { code: string; run: RunFn; busy: boolean }) {
+  const [data, setData] = useState<S>(null);
+  const [urlIn, setUrlIn] = useState("");
+  const [drag, setDrag] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const fileRef = useRef<HTMLInputElement | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      setData(await api(`sources?code=${encodeURIComponent(code)}`));
+    } catch {
+      /* kart açılışında sessiz — butonlar tekrar dener */
+    }
+  }, [code]);
+
+  useEffect(() => {
+    let alive = true;
+    api(`sources?code=${encodeURIComponent(code)}`)
+      .then((r: S) => {
+        if (alive) setData(r);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [code]);
+
+  const doUpload = async (dt: DataTransfer | FileList) => {
+    setMsg(null);
+    let files: { name: string; data: string }[];
+    let skipped = 0;
+    if (dt instanceof DataTransfer) {
+      const r = await collectDropFiles(dt);
+      files = r.files;
+      skipped = r.skipped;
+    } else {
+      const list = Array.from(dt).slice(0, 12);
+      files = await Promise.all(list.map((f) => b64FromFile(f)));
+      skipped = Array.from(dt).length - list.length;
+    }
+    if (!files.length) {
+      setMsg({ ok: false, text: "Yüklenecek dosya yok (dosya başı sınır 20 MB, tek seferde 12 dosya)" });
+      return;
+    }
+    const r = await run("Kaynak yükle", "sources", { op: "upload", code, files });
+    if (r) {
+      setMsg({
+        ok: true,
+        text: `${r.added.length} dosya yüklendi → 02_MAILBOX_IN/projeler/${r.folder}${skipped ? ` · ${skipped} dosya sınır nedeniyle atlandı` : ""}${r.flagged?.length ? ` · ⚠ ${r.flagged.length} dosyada karantina uyarısı` : ""}`,
+      });
+      await load();
+    }
+  };
+
+  const doScan = async () => {
+    setMsg(null);
+    const r = await run("Klasör tara", "sources", { op: "scan", code });
+    if (r) {
+      setMsg({
+        ok: true,
+        text: `${r.count} dosya tarandı · ${fmtBytes(r.bytes)} · SHA-256 kaydedildi${r.findings?.length ? ` · ⚠ ${r.findings.length} dosyada uyarı` : ""}${r.capped ? " · ⚠ 500 dosya sınırı" : ""}`,
+      });
+      await load();
+    }
+  };
+
+  const doAddUrl = async () => {
+    setMsg(null);
+    const urls = urlIn
+      .split(/\n+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!urls.length) return;
+    const r = await run("URL ekle", "sources", { op: "add-url", code, urls });
+    if (r) {
+      setMsg({ ok: true, text: `${r.added} URL eklendi${r.rejected ? ` · ${r.rejected} geçersiz reddedildi` : ""}` });
+      setUrlIn("");
+      await load();
+    }
+  };
+
+  const manifest = data?.manifest as S;
+  const live: { name: string; size: number }[] = data?.live ?? [];
+  const totalBytes = live.reduce((s: number, x: { size: number }) => s + x.size, 0);
+  const folder: string = data?.folder ?? code;
+
+  return (
+    <div className="mt-3 space-y-2 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+          <Paperclip className="h-3.5 w-3.5 text-sky-300" /> Kaynaklar
+        </div>
+        <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-500">
+          <FolderOpen className="h-3 w-3" /> 02_MAILBOX_IN/projeler/{folder}
+        </div>
+      </div>
+
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDrag(true);
+        }}
+        onDragLeave={() => setDrag(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDrag(false);
+          if (!busy) doUpload(e.dataTransfer);
+        }}
+        onClick={() => fileRef.current?.click()}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") fileRef.current?.click();
+        }}
+        className={`cursor-pointer rounded-lg border-2 border-dashed px-3 py-3 text-center text-[11px] transition ${
+          drag ? "border-sky-400/60 bg-sky-500/10 text-sky-200" : "border-white/15 text-slate-500 hover:border-white/30 hover:text-slate-400"
+        }`}
+        title="Dosya veya klasör sürükle (Chrome) — ya da tıkla seç"
+      >
+        <Upload className="mx-auto mb-1 h-4 w-4" />
+        Dosyayı veya <b>klasörü</b> buraya sürükle (Chrome) — ya da tıkla seç
+        <br />
+        <span className="text-[10px] opacity-70">dosya başı 20 MB · tek seferde 12 dosya · büyük dosya = klasöre kopyala + TARA</span>
+        <input
+          ref={fileRef}
+          type="file"
+          multiple
+          className="hidden"
+          onChange={(e) => {
+            if (e.target.files?.length && !busy) doUpload(e.target.files);
+            e.target.value = "";
+          }}
+        />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1.5">
+        <button type="button" className={`${btnBase} px-2.5 py-1 text-[11px]`} disabled={busy} onClick={doScan}>
+          <RefreshCw className="h-3 w-3" /> Klasörü TARA (SHA-256)
+        </button>
+        <input
+          className={`${inputCls} h-7 min-w-40 flex-1 py-1 text-[11px]`}
+          placeholder="https://… (URL yapıştır)"
+          value={urlIn}
+          onChange={(e) => setUrlIn(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !busy) doAddUrl();
+          }}
+        />
+        <button type="button" className={`${btnBase} px-2.5 py-1 text-[11px]`} disabled={busy || !urlIn.trim()} onClick={doAddUrl}>
+          <Link2 className="h-3 w-3" /> URL Ekle
+        </button>
+      </div>
+
+      {msg && (
+        <p className={`text-[10px] ${msg.ok ? "text-emerald-300" : "text-rose-300"}`}>
+          {msg.ok ? "✓ " : "✗ "}
+          {msg.text}
+        </p>
+      )}
+
+      <div className="grid gap-2 sm:grid-cols-2">
+        <div className="rounded-lg bg-black/25 p-2">
+          <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+            Klasördeki dosyalar ({live.length} · {fmtBytes(totalBytes)})
+          </div>
+          {live.length ? (
+            <ul className="max-h-28 space-y-0.5 overflow-auto text-[10px] text-slate-400">
+              {live.slice(0, 8).map((x) => (
+                <li key={x.name} className="flex justify-between gap-2">
+                  <span className="truncate">{x.name}</span>
+                  <span className="shrink-0 text-slate-600">{fmtBytes(x.size)}</span>
+                </li>
+              ))}
+              {live.length > 8 && <li className="text-slate-600">+{live.length - 8} daha…</li>}
+            </ul>
+          ) : (
+            <p className="text-[10px] text-slate-600">Henüz dosya yok — sürükle veya klasöre kopyala.</p>
+          )}
+        </div>
+        <div className="rounded-lg bg-black/25 p-2">
+          <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+            Kayıtlı ({manifest ? `${manifest.files.length} hash · ${manifest.urls.length} URL` : "manifest yok"})
+          </div>
+          {manifest && (manifest.urls.length > 0 || manifest.files.length > 0) ? (
+            <ul className="max-h-28 space-y-0.5 overflow-auto text-[10px] text-slate-400">
+              {manifest.urls.slice(0, 4).map((u: string) => (
+                <li key={u} className="truncate text-sky-400/80">
+                  {u}
+                </li>
+              ))}
+              {manifest.files.slice(-4).map((x: S) => (
+                <li key={x.rel} className="flex justify-between gap-2">
+                  <span className="truncate">{x.name}</span>
+                  <span className="shrink-0 font-mono text-slate-600">{shortHash(x.sha256)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-[10px] text-slate-600">Tara veya URL ekle — HERMES taslağına Kaynaklar bölümü düşer.</p>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

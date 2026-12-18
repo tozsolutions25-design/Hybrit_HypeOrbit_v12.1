@@ -11,7 +11,7 @@ export async function POST(req: Request, ctx: Ctx) {
   boot();
   if (!workerOk(req)) return NextResponse.json({ error: "yetkisiz" }, { status: 401 });
   const { action } = await ctx.params;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const b: any = await req.json().catch(() => ({}));
   try {
     switch (action) {

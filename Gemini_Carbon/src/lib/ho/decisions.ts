@@ -6,7 +6,7 @@ import { HoError } from "./util";
 import type { LockParams } from "./queue";
 
 /** Single entry for every owner decision. Each handler enforces actor === OZKAN. */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 export async function decide(approvalId: number, decision: string, actor: string, params?: Partial<LockParams>): Promise<any> {
   const ap = await loadApproval(approvalId);
   switch (ap.kind) {

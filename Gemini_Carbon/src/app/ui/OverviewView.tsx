@@ -23,7 +23,7 @@ import { staggerContainer, staggerItem } from "./motion";
 import { Badge, CopyHash, KpiCard, Panel, PulseDot, UnitPill, btnBase, btnPrimary } from "./primitives";
 import { ROUTE_LABEL, fmtBytes, fmtTime, shortHash, unitTheme } from "./theme";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 type S = any;
 
 export function OverviewView({

@@ -5,7 +5,7 @@ import { findSecrets } from "./secrets";
 
 export type Finding = { id: string; severity: "INFO" | "UYARI" | "CANLI_ENGEL"; msg: string };
 
-type J = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+type J = Record<string, any>;  
 
 /** Dongu adimi 0.1: statik / mantiksal tutarlilik kontrolu. */
 export function staticConsistency(): { pass: boolean; checks: { id: string; pass: boolean; msg: string }[]; findings: Finding[] } {
