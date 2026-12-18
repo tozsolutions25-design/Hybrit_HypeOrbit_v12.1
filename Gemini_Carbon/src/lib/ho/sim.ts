@@ -11,7 +11,7 @@ import { writeEvidence } from "./evidence";
 import { brokerWrite, guardedWrite, isKilled, sharedRead } from "./guard";
 import { createOrder } from "./hermes";
 import { environmentAudit, type EnvItem } from "./health";
-import { ensureTree, resetSandbox, safeResolve, SANDBOX, walk } from "./paths";
+import { ensureTree, resetSandbox, safeResolve, SANDBOX, walk, LIVE_ROOTS } from "./paths";
 import { ingestUntrusted } from "./quarantine";
 import { ageHeartbeat, claim, complete, gamerStatus, heartbeat, lockHash, reapStale, release, setMode, setOffline } from "./queue";
 import { findSecrets, scanDirForSecrets } from "./secrets";
@@ -69,6 +69,11 @@ async function orderOf(res: Awaited<ReturnType<typeof createOrder>>) {
 }
 
 async function resetAll() {
+  // V12.1 CANLI KORUMA: HYPEORBIT_LIVE_ROOTS=1 iken DB tablolari ve kopya kpiler
+  // asla silinemez -- sanal simulasyon/sifirlama yalnizca sandbox modunda.
+  if (LIVE_ROOTS) {
+    throw new Error("CANLI MOD (HYPEORBIT_LIVE_ROOTS=1): sanal sifirlama/simulasyon engellendi (DB tablolari ve kopya kpiler korunur).");
+  }
   await db.execute(
     sql`truncate table ho_orders, ho_jobs, ho_param_locks, ho_approvals, ho_audit, ho_quarantine, ho_gamer, ho_kv, ho_notes, ho_tickets restart identity`,
   );

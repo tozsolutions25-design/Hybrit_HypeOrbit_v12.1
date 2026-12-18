@@ -8,7 +8,7 @@
       "base_url": "https://integrate.api.nvidia.com/v1",
       "api_key_env": "NVIDIA_API_KEY",
       "model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
-      "model_id_status": "ONAYLI_S3",
+      "model_id_status": "ONAYLI (S3)",
       "model_name_filter": "nemotron",
       "requires_owner_approval_to_change": true
     },
@@ -28,12 +28,34 @@
     }
   },
   "routes": [
-    { "task": "daily_research", "tier": "fast_cloud" },
-    { "task": "draft_text", "tier": "fast_cloud" },
-    { "task": "architecture_review", "tier": "deep_cloud" },
-    { "task": "critical_analysis", "tier": "deep_cloud" },
-    { "task": "media_render", "tier": "local_gpu" },
-    { "task": "confidential_generation", "tier": "local_gpu" }
+    {
+      "task": "daily_research",
+      "tier": "fast_cloud"
+    },
+    {
+      "task": "draft_text",
+      "tier": "fast_cloud"
+    },
+    {
+      "task": "architecture_review",
+      "tier": "deep_cloud"
+    },
+    {
+      "task": "critical_analysis",
+      "tier": "deep_cloud"
+    },
+    {
+      "task": "media_render",
+      "tier": "local_gpu"
+    },
+    {
+      "task": "confidential_generation",
+      "tier": "local_gpu"
+    }
   ],
-  "fallback": { "fast_cloud": "local_gpu", "deep_cloud": "fast_cloud", "local_gpu": "QUEUE_WAIT" }
+  "fallback": {
+    "fast_cloud": "local_gpu",
+    "deep_cloud": "fast_cloud",
+    "local_gpu": "QUEUE_WAIT"
+  }
 }

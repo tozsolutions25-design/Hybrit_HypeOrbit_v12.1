@@ -7,6 +7,7 @@ import { environmentAudit } from "@/lib/ho/health";
 import { optimizePrompt } from "@/lib/ho/masterprompt";
 import { getVaultSnapshot, readSafeFile } from "@/lib/ho/inspect";
 import { openTicket, runSandbox } from "@/lib/ho/opencode";
+import { listNotebooks, weekendMeeting } from "@/lib/ho/notebooks";
 import { ingestUntrusted } from "@/lib/ho/quarantine";
 import { heartbeat, release, setMode, setOffline } from "@/lib/ho/queue";
 import { recoverFromStop, triggerStop } from "@/lib/ho/sentinel";
@@ -63,6 +64,8 @@ export async function GET(req: Request, ctx: Ctx) {
         if (!code) return NextResponse.json({ error: "code gerekli" }, { status: 400 });
         return NextResponse.json(getOrderSources(code));
       }
+      case "notebooks":
+        return NextResponse.json(listNotebooks(url.searchParams.get("week") ?? undefined));
       default:
         return NextResponse.json({ error: "bilinmeyen" }, { status: 404 });
     }
@@ -132,6 +135,8 @@ export async function POST(req: Request, ctx: Ctx) {
         return NextResponse.json(await addNote({ week: String(b.week ?? isoWeek(new Date())), unit: String(b.unit), tag: b.tag, title: String(b.title), content: String(b.content) }));
       case "friday":
         return NextResponse.json(await fridaySummary(String(b.week ?? isoWeek(new Date()))));
+      case "notebook_meeting":
+        return NextResponse.json(await weekendMeeting(String(b.week ?? isoWeek(new Date()))));
       case "archive":
         return NextResponse.json(await archiveWeek(String(b.week)));
       case "graphify": {

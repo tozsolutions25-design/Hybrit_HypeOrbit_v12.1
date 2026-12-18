@@ -12,6 +12,10 @@ type Tree = {
 const PROJECT = process.cwd();
 export const SETUP_DIR = path.join(/*turbopackIgnore: true*/ PROJECT, "setup");
 export const SANDBOX = process.env.HYPEORBIT_SANDBOX_ROOT || path.join(/*turbopackIgnore: true*/ PROJECT, "runtime_sandbox");
+// V12.1 CANLI MOD: HYPEORBIT_LIVE_ROOTS=1 -> gercek C:\HYPEORBIT_System / D:\HYPEORBIT_Doc
+// (GAMER'da E:\LOCAL) kpileri kullanilir. Sanal simulasyon ve "sifirla" bu modda
+// bilincli olarak KAPALIDIR (resetSandbox/resetAll korumalari devrede).
+export const LIVE_ROOTS = process.env.HYPEORBIT_LIVE_ROOTS === "1";
 
 let treeCache: Tree | null = null;
 export function loadTree(): Tree {
@@ -26,6 +30,7 @@ export function loadConfig<T = Record<string, unknown>>(name: string): T {
 }
 
 export function rootDir(root: RootKey): string {
+  if (LIVE_ROOTS) return loadTree().roots[root].windows;
   return path.join(/*turbopackIgnore: true*/ SANDBOX, loadTree().roots[root].sandbox);
 }
 
@@ -46,9 +51,12 @@ export function ensureTree(): { created: number } {
   const tree = loadTree();
   let created = 0;
   for (const r of Object.keys(tree.dirs) as RootKey[]) {
-    fs.mkdirSync(rootDir(r), { recursive: true });
+    const base = rootDir(r);
+    // Surucu yoksa o koku atla (orn. MONSTER'da E:\LOCAL) -- hata vermez, yaratmaz.
+    if (!fs.existsSync(path.parse(base).root)) continue;
+    fs.mkdirSync(base, { recursive: true });
     for (const d of tree.dirs[r]) {
-      const abs = path.join(rootDir(r), d);
+      const abs = path.join(base, d);
       if (!fs.existsSync(abs)) created++;
       fs.mkdirSync(abs, { recursive: true });
     }
@@ -76,6 +84,9 @@ function copySeed(fromRel: string, toRelSystem: string) {
 }
 
 export function resetSandbox() {
+  if (LIVE_ROOTS) {
+    throw new Error("CANLI MOD (HYPEORBIT_LIVE_ROOTS=1): simulasyon koku silinemez; sanal test icin bayragi kaldirin.");
+  }
   fs.rmSync(SANDBOX, { recursive: true, force: true });
   ensureTree();
 }

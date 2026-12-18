@@ -692,6 +692,8 @@ function OrderSources({ code, run, busy }: { code: string; run: RunFn; busy: boo
 export function ApprovalsView({ st, run, busy, onSelectUnit }: { st: S; run: RunFn; busy: boolean; onSelectUnit: (id: string) => void }) {
   const [seed, setSeed] = useState<Record<number, string>>({});
   const [kindFilter, setKindFilter] = useState("ALL");
+  // VAULT_BATCH: hangi maddeler onaydan çıkarılacak (approvalId -> item.i -> true=çıkar)
+  const [drops, setDrops] = useState<Record<number, Record<number, boolean>>>({});
 
   const decisionsFor = (kind: string): { d: string; label: string; tone: "primary" | "base" | "danger" | "success" }[] => {
     if (kind === "OUTPUT")
@@ -711,6 +713,11 @@ export function ApprovalsView({ st, run, busy, onSelectUnit }: { st: S; run: Run
         { d: "APPROVE", label: "Canlıya Al (Broker)", tone: "success" },
         { d: "REJECT", label: "Reddet", tone: "danger" },
       ];
+    if (kind === "VAULT_BATCH")
+      return [
+        { d: "APPROVE", label: "Onayla & Vault'a Yaz", tone: "success" },
+        { d: "REJECT", label: "Reddet (defterler kalır)", tone: "danger" },
+      ];
     return [
       { d: "ONAY_VAULT", label: "ONAY_VAULT", tone: "success" },
       { d: "ONAY_SKILL", label: "ONAY_SKILL", tone: "primary" },
@@ -721,7 +728,7 @@ export function ApprovalsView({ st, run, busy, onSelectUnit }: { st: S; run: Run
   };
 
   const pending = (st.pending ?? []).filter((a: S) => kindFilter === "ALL" || a.kind === kindFilter);
-  const kinds = ["ALL", "OUTPUT", "HIGHRES_PROMOTION", "VAULT", "SKILL", "OPENCODE_PROMOTION"];
+  const kinds = ["ALL", "OUTPUT", "HIGHRES_PROMOTION", "VAULT", "SKILL", "OPENCODE_PROMOTION", "VAULT_BATCH"];
 
   return (
     <div className="space-y-4">
@@ -764,7 +771,38 @@ export function ApprovalsView({ st, run, busy, onSelectUnit }: { st: S; run: Run
                 <span className="text-[11px] text-slate-500">{fmtDateTime(a.createdAt)}</span>
               </div>
               <div className="p-5">
-                {a.kind === "HIGHRES_PROMOTION" ? (
+                {a.kind === "VAULT_BATCH" ? (
+                  <div className="mb-4 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                      <span>
+                        {a.payload.week} · {a.payload.items?.length ?? 0} madde — işaretlenenler onayda Vault&apos;a yazılmaz
+                      </span>
+                      {(a.payload.dropped ?? []).length > 0 && <span className="text-rose-300">ön elemede düşen: {a.payload.dropped.length}</span>}
+                    </div>
+                    {(a.payload.items ?? []).map((it: S) => {
+                      const isDropped = !!drops[a.id]?.[it.i];
+                      return (
+                        <label key={it.i} className={`ho-subcard flex cursor-pointer items-start gap-2.5 rounded-xl px-3 py-2 text-xs ${isDropped ? "opacity-50" : ""}`}>
+                          <input
+                            type="checkbox"
+                            className="mt-0.5 accent-indigo-500"
+                            checked={!isDropped}
+                            onChange={() => setDrops({ ...drops, [a.id]: { ...drops[a.id], [it.i]: !isDropped } })}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <UnitPill unitId={it.unit} compact onClick={onSelectUnit} />
+                              <Badge value={it.kind} />
+                              <span className="truncate font-medium text-slate-100">{it.title}</span>
+                              <span className="font-mono text-[10px] text-slate-500">{it.agent}</span>
+                            </div>
+                            <pre className="mt-1 whitespace-pre-wrap break-words font-mono text-[10.5px] leading-relaxed text-slate-400">{it.content.length > 300 ? it.content.slice(0, 300) + "…" : it.content}</pre>
+                          </div>
+                        </label>
+                      );
+                    })}
+                  </div>
+                ) : a.kind === "HIGHRES_PROMOTION" ? (
                   <div className="mb-4 grid gap-4 lg:grid-cols-2">
                     <div className="rounded-xl border border-orange-500/20 bg-[#05080E] p-3.5">
                       <div className="mb-2 flex items-center justify-between text-[11px]">
@@ -817,7 +855,12 @@ export function ApprovalsView({ st, run, busy, onSelectUnit }: { st: S; run: Run
                         run(`${label} #${a.id}`, "decide", {
                           id: a.id,
                           decision: d,
-                          params: d === "REVISE_DRAFT" && seed[a.id] ? { seed: Number(seed[a.id]) } : undefined,
+                          params:
+                            d === "REVISE_DRAFT" && seed[a.id]
+                              ? { seed: Number(seed[a.id]) }
+                              : a.kind === "VAULT_BATCH" && d === "APPROVE"
+                                ? { dropItems: Object.entries(drops[a.id] ?? {}).filter(([, v]) => v).map(([k]) => Number(k)) }
+                                : undefined,
                         })
                       }
                     >
@@ -1215,32 +1258,51 @@ export function LogsView({
 }
 
 /* =========================================================================
-   [5] DEFTER & OPENCODE
+   [5] DEFTER (salt okunur) — K1b/K3: elle not formu KALDIRILDI.
+   Ajanlar deftere otomatik yazar; hafta sonu toplantısı tek VAULT_BATCH
+   kartı üretir; Vault'a yazım yalnız OZKAN onayıyla.
    ========================================================================= */
-export function WeeklyView({
+export function NotebooksView({
   st,
   run,
   busy,
-  onSelectUnit,
   onOpenFile,
+  onSelectUnit,
 }: {
   st: S;
   run: RunFn;
   busy: boolean;
-  onSelectUnit: (id: string) => void;
   onOpenFile: (root: "DOC" | "SYSTEM", rel: string) => void;
+  onSelectUnit: (id: string) => void;
 }) {
-  const [n, setN] = useState({ week: "2026-W50", unit: "BIRIM-03", tag: "VAULT_ADAY", title: "", content: "" });
-  const [t, setT] = useState({ title: "", kind: "FAULT", description: "" });
-  const [unitFilter, setUnitFilter] = useState("ALL");
+  const [data, setData] = useState<S>(null);
+  const [week, setWeek] = useState<string>("");
 
-  const notes = (st.notes ?? []).filter((x: S) => unitFilter === "ALL" || x.unit === unitFilter);
+  const refresh = useCallback(() => {
+    api(`notebooks${week ? `?week=${encodeURIComponent(week)}` : ""}`)
+      .then((d) => setData(d))
+      .catch(() => {
+        /* okuma hatası sessiz — panel durumu st üzerinden gelir */
+      });
+  }, [week]);
+
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
+  const cur = week || data?.week || "";
+  const weeks: S[] = data?.weeks ?? [];
+  const activeWeeks = weeks.filter((w: S) => !w.archived);
+  const entries: S[] = data?.entries ?? [];
+  const archived = weeks.filter((w: S) => w.archived);
+  const batchPending = (st.pending ?? []).find((a: S) => a.kind === "VAULT_BATCH" && a.payload?.week === cur);
+  const batchDone = (st.decided ?? []).find((a: S) => a.kind === "VAULT_BATCH" && a.payload?.week === cur);
 
   return (
     <div className="space-y-5">
-      {/* Friday pipeline bar */}
+      {/* Toplanti hatti */}
       <div className="ho-panel flex flex-wrap items-center justify-between gap-2 rounded-2xl px-5 py-3 text-xs">
-        {["1. Haftalık Not", "2. Cuma Ön-Özeti (HERMES)", "3. Onay Kapısı (OZKAN)", "4. Broker → 01_VAULT", "5. Arşiv & Graphify"].map((step, i) => (
+        {["1. Ajan Defterleri (otomatik)", "2. Hafta Sonu Toplantısı (CEO + B-06)", "3. Tek VAULT_BATCH Kartı", "4. OZKAN Onayı", "5. Vault Commit + Arşiv"].map((step, i) => (
           <div key={step} className="flex items-center gap-2">
             <span className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 font-medium text-slate-200">{step}</span>
             {i < 4 && <ArrowRight className="hidden h-3.5 w-3.5 text-slate-600 sm:block" />}
@@ -1248,128 +1310,210 @@ export function WeeklyView({
         ))}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <Panel icon={BookOpen} title="Haftalık Not Defteri" subtitle="00_Haftalik_Not_Defterleri\<YYYY-Www>">
-          <div className="space-y-2.5">
-            <div className="grid grid-cols-3 gap-2">
-              <input className={`${inputCls} py-1.5 text-xs font-mono`} value={n.week} onChange={(e) => setN({ ...n, week: e.target.value })} />
-              <select className={`${inputCls} py-1.5 text-xs`} value={n.unit} onChange={(e) => setN({ ...n, unit: e.target.value })}>
-                {[1, 2, 3, 4, 5, 6].map((i) => <option key={i}>BIRIM-0{i}</option>)}
-              </select>
-              <select className={`${inputCls} py-1.5 text-xs`} value={n.tag} onChange={(e) => setN({ ...n, tag: e.target.value })}>
-                <option value="NOT">NOT</option>
-                <option value="VAULT_ADAY">VAULT_ADAY</option>
-                <option value="SKILL_ADAY">SKILL_ADAY</option>
-              </select>
-            </div>
-            <input className={inputCls} placeholder="Not başlığı" value={n.title} onChange={(e) => setN({ ...n, title: e.target.value })} />
-            <textarea className={`${inputCls} h-24 resize-none`} placeholder="Kanıtlı not içeriği — [[Not Adı]] ile Graphify bağlantısı kurabilirsiniz" value={n.content} onChange={(e) => setN({ ...n, content: e.target.value })} />
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                className={btnPrimary}
-                disabled={busy || !n.title.trim() || !n.content.trim()}
-                onClick={async () => {
-                  const r = await run("Not ekle", "note", n);
-                  if (r && !r.blocked) setN({ ...n, title: "", content: "" });
-                }}
-              >
-                Not Ekle
-              </button>
-              <button type="button" className={btnBase} disabled={busy} onClick={() => run("Cuma özeti", "friday", { week: n.week })}>
-                Cuma Özeti Çıkar
-              </button>
-              <button type="button" className={btnBase} disabled={busy} onClick={() => run("Arşiv", "archive", { week: n.week })}>
-                <Archive className="h-3.5 w-3.5" /> ARŞİV&apos;e Kopyala
-              </button>
-              <button type="button" className={btnBase} disabled={busy} onClick={() => run("Graphify", "graphify")}>
-                <GitBranch className="h-3.5 w-3.5" /> Graphify
-              </button>
-            </div>
-          </div>
+      {/* Kontrol + durum */}
+      <div className="ho-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-3.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <BookOpen className="h-4 w-4 text-indigo-300" />
+          <span className="font-medium text-slate-200">Hafta:</span>
+          <select className={`${inputCls} w-40 py-1.5 text-xs font-mono`} value={cur} onChange={(e) => setWeek(e.target.value)}>
+            {activeWeeks.length ? (
+              activeWeeks.map((w: S) => (
+                <option key={w.week} value={w.week}>
+                  {w.week} ({w.count})
+                </option>
+              ))
+            ) : (
+              <option value={cur}>{cur || "…"}</option>
+            )}
+          </select>
+          <button type="button" className={btnBase} onClick={refresh} title="Yenile">
+            <RefreshCw className="h-3.5 w-3.5" />
+          </button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {batchPending ? (
+            <span className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-200">Onay Kuyruğu&apos;nda: VAULT_BATCH #{batchPending.id} bekliyor</span>
+          ) : batchDone ? (
+            <span className={`rounded-lg border px-2.5 py-1 text-[11px] ${batchDone.status === "APPROVED" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : "border-rose-500/30 bg-rose-500/10 text-rose-200"}`}>
+              #{batchDone.id} {batchDone.status} {batchDone.status === "APPROVED" ? "— defter arşivlendi" : "— defterler korundu"}
+            </span>
+          ) : (
+            <span className="text-[11px] text-slate-500">Bu hafta için toplantı kartı yok</span>
+          )}
+          <button
+            type="button"
+            className={btnPrimary}
+            disabled={busy || !cur}
+            onClick={async () => {
+              const r = await run("Hafta sonu toplantısı", "notebook_meeting", { week: cur });
+              if (r) refresh();
+            }}
+          >
+            Toplantıyı Çalıştır
+          </button>
+          <button type="button" className={btnBase} disabled={busy} onClick={() => run("Graphify", "graphify")}>
+            <GitBranch className="h-3.5 w-3.5" /> Graphify
+          </button>
+        </div>
+      </div>
 
-          <div className="mt-4 border-t border-white/[0.06] pt-3">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-[11px] font-medium text-slate-400">Kayıtlı Notlar ({notes.length})</span>
-              <select className={`${inputCls} w-32 py-1 text-[11px]`} value={unitFilter} onChange={(e) => setUnitFilter(e.target.value)}>
-                <option value="ALL">Tüm birimler</option>
-                {[1, 2, 3, 4, 5, 6].map((i) => <option key={i}>BIRIM-0{i}</option>)}
-              </select>
-            </div>
-            <div className="max-h-60 space-y-1.5 overflow-auto pr-1">
-              {notes.map((x: S) => (
-                <div key={x.id} className="ho-subcard flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <UnitPill unitId={x.unit} compact onClick={onSelectUnit} />
-                    <Badge value={x.tag} />
-                    <span className="truncate text-slate-200">{x.title}</span>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Panel icon={BookOpen} title={`Ajan Defterleri — ${cur || "…"}`} subtitle={`SYSTEM\notebooks\<ajan>\<hafta>.jsonl — salt okunur`}>
+          <div className="max-h-[520px] space-y-2 overflow-auto pr-1">
+            {entries.map((e: S, i: number) => (
+              <div key={`${e.ts}-${i}`} className="ho-subcard rounded-xl px-3.5 py-2.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    {e.unit && <UnitPill unitId={e.unit} compact onClick={onSelectUnit} />}
+                    <Badge value={e.kind} />
+                    <span className="truncate font-medium text-slate-100">{e.title || "(başlıksız)"}</span>
                   </div>
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <span className="font-mono text-[10px] text-slate-500">{x.week}</span>
-                    <Badge value={x.status} />
+                  <span className="shrink-0 font-mono text-[10px] text-slate-500">
+                    {e.agent} · {fmtDateTime(e.ts)}
+                  </span>
+                </div>
+                <pre className="mt-1.5 whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-slate-400">{e.content.length > 400 ? e.content.slice(0, 400) + "…" : e.content}</pre>
+              </div>
+            ))}
+            {!entries.length && <EmptyState icon={BookOpen} title="Kayıt yok" desc="Worker/görev deftere otomatik yazar; elle not girişi yoktur (K3)." />}
+          </div>
+        </Panel>
+
+        <div className="space-y-5">
+          <Panel icon={Archive} title="Geçmiş Haftalar Arşivi" subtitle="notebooks\.archived\<ajan>\<hafta>.jsonl">
+            <div className="max-h-[260px] space-y-1.5 overflow-auto pr-1">
+              {archived.map((w: S) => (
+                <div key={`${w.week}-${w.archived}`} className="ho-subcard flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs">
+                  <div className="flex items-center gap-2">
+                    <Badge value={w.week} />
+                    <span className="text-slate-400">
+                      {w.count} kayıt · {w.agents.length} ajan
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {w.agents.map((ag: string) => (
+                      <button
+                        key={ag}
+                        type="button"
+                        className="rounded bg-white/[0.04] px-1.5 py-0.5 text-[10px] hover:bg-white/10 cursor-pointer"
+                        onClick={() => onOpenFile("SYSTEM", `notebooks/.archived/${ag}/${w.week}.jsonl`)}
+                      >
+                        {ag}
+                      </button>
+                    ))}
                   </div>
                 </div>
               ))}
-              {!notes.length && <div className="py-6 text-center text-xs text-slate-500">Not yok.</div>}
+              {!archived.length && <div className="py-5 text-center text-xs text-slate-500">Arşivlenmiş hafta yok.</div>}
             </div>
-          </div>
-        </Panel>
+          </Panel>
 
-        <Panel icon={Wrench} title="OpenCode · İzole Müdahale" subtitle="opencode_ops\sandbox_work — canlıya alım OZKAN onaylı">
-          <div className="space-y-2.5">
-            <div className="flex gap-2">
-              <input className={inputCls} placeholder="Arıza veya yeni modül başlığı" value={t.title} onChange={(e) => setT({ ...t, title: e.target.value })} />
-              <select className={`${inputCls} w-36 text-xs`} value={t.kind} onChange={(e) => setT({ ...t, kind: e.target.value })}>
-                <option value="FAULT">FAULT</option>
-                <option value="NEW_MODULE">NEW_MODULE</option>
-              </select>
-            </div>
-            <input className={`${inputCls} text-xs`} placeholder="Kısa açıklama (opsiyonel)" value={t.description} onChange={(e) => setT({ ...t, description: e.target.value })} />
-            <button
-              type="button"
-              className={btnPrimary}
-              disabled={busy || !t.title.trim()}
-              onClick={async () => {
-                const r = await run("Bilet aç", "ticket", t);
-                if (r) setT({ title: "", kind: "FAULT", description: "" });
-              }}
-            >
-              OpenCode Bileti Aç
-            </button>
-          </div>
-
-          <div className="mt-4 space-y-2 border-t border-white/[0.06] pt-3">
-            {(st.tickets ?? []).map((k: S) => (
-              <div key={k.id} className="ho-subcard rounded-xl p-3 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-semibold text-cyan-300">{k.code}</span>
-                      <span className="text-[10px] text-slate-500">{k.kind}</span>
-                    </div>
-                    <div className="mt-0.5 truncate font-medium text-slate-100">{k.title}</div>
-                  </div>
-                  <Badge value={k.status} />
-                </div>
-                <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                  {k.status === "OPEN" && (
-                    <button type="button" className={btnBase} disabled={busy} onClick={() => run("Sandbox testi", "sandbox", { ticket: k.code })}>
-                      <Play className="h-3 w-3" /> Sandbox Testi Çalıştır
-                    </button>
-                  )}
-                  {k.proofPath && (
-                    <button type="button" className={btnBase} onClick={() => onOpenFile("SYSTEM", k.proofPath)}>
-                      Kanıtı Aç
-                    </button>
-                  )}
-                  {k.proofSha256 && <CopyHash hash={k.proofSha256} len={10} />}
-                </div>
+          <Panel icon={CheckCircle2} title="Durum Özeti" bodyClassName="p-4">
+            <div className="space-y-2 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-slate-400">Görüntülenen hafta</span>
+                <span className="font-mono text-slate-200">{cur || "—"}</span>
               </div>
-            ))}
-            {!st.tickets?.length && <EmptyState icon={Wrench} title="Açık bilet yok" />}
-          </div>
-        </Panel>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-400">Bu hafta kayıt</span>
+                <span className="font-mono text-slate-200">{entries.length}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-400">Arşiv kaydı</span>
+                <span className="font-mono text-slate-200">{archived.reduce((a: number, w: S) => a + w.count, 0)}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-400">Toplantı kartı</span>
+                <span className="font-mono text-slate-200">{batchPending ? `#${batchPending.id} BEKLİYOR` : batchDone ? `#${batchDone.id} ${batchDone.status}` : "YOK"}</span>
+              </div>
+              <p className="pt-1 text-[10.5px] leading-relaxed text-slate-500">
+                Vault&apos;a son yazım yalnız OZKAN onayıyla; onay beklerken defterler silinmez. Wipe yalnızca onaylanan haftanın dosyalarını arşive taşır — yeni haftanın notları etkilenmez (week_id izolasyonu).
+              </p>
+            </div>
+          </Panel>
+        </div>
       </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   [5b] TEKNIK DESTEK — OpenCode bilet formu (eski WeeklyView'dan tasindi)
+   ========================================================================= */
+export function SupportView({
+  st,
+  run,
+  busy,
+  onOpenFile,
+}: {
+  st: S;
+  run: RunFn;
+  busy: boolean;
+  onOpenFile: (root: "DOC" | "SYSTEM", rel: string) => void;
+}) {
+  const [t, setT] = useState({ title: "", kind: "FAULT", description: "" });
+
+  return (
+    <div className="grid gap-5 lg:grid-cols-2">
+      <Panel icon={Wrench} title="OpenCode · Bilet Aç" subtitle="opencode_ops\active_tickets — arıza veya yeni modül talebi">
+        <div className="space-y-2.5">
+          <div className="flex gap-2">
+            <input className={inputCls} placeholder="Arıza veya yeni modül başlığı" value={t.title} onChange={(e) => setT({ ...t, title: e.target.value })} />
+            <select className={`${inputCls} w-36 text-xs`} value={t.kind} onChange={(e) => setT({ ...t, kind: e.target.value })}>
+              <option value="FAULT">FAULT</option>
+              <option value="NEW_MODULE">NEW_MODULE</option>
+            </select>
+          </div>
+          <input className={`${inputCls} text-xs`} placeholder="Kısa açıklama (opsiyonel)" value={t.description} onChange={(e) => setT({ ...t, description: e.target.value })} />
+          <button
+            type="button"
+            className={btnPrimary}
+            disabled={busy || !t.title.trim()}
+            onClick={async () => {
+              const r = await run("Bilet aç", "ticket", t);
+              if (r) setT({ title: "", kind: "FAULT", description: "" });
+            }}
+          >
+            OpenCode Bileti Aç
+          </button>
+        </div>
+        <div className="mt-4 rounded-xl border border-white/[0.06] bg-[#05080E] p-3.5 text-[11px] leading-relaxed text-slate-400">
+          Akış: bilet → <b className="text-slate-200">Sandbox Testi</b> (izole <span className="font-mono">sandbox_work</span>) → kanıt dosyası → <b className="text-emerald-300">Canlıya Al</b> (OZKAN onaylı). Canlı dosyaya doğrudan dokunulmaz.
+        </div>
+      </Panel>
+
+      <Panel icon={Play} title="Biletler & Sandbox" subtitle="opencode_ops\sandbox_work · test_proofs">
+        <div className="space-y-2">
+          {(st.tickets ?? []).map((k: S) => (
+            <div key={k.id} className="ho-subcard rounded-xl p-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] font-semibold text-cyan-300">{k.code}</span>
+                    <span className="text-[10px] text-slate-400">{k.kind}</span>
+                  </div>
+                  <div className="mt-0.5 truncate font-medium text-slate-100">{k.title}</div>
+                </div>
+                <Badge value={k.status} />
+              </div>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                {k.status === "OPEN" && (
+                  <button type="button" className={btnBase} disabled={busy} onClick={() => run("Sandbox testi", "sandbox", { ticket: k.code })}>
+                    <Play className="h-3 w-3" /> Sandbox Testi Çalıştır
+                  </button>
+                )}
+                {k.proofPath && (
+                  <button type="button" className={btnBase} onClick={() => onOpenFile("SYSTEM", k.proofPath)}>
+                    Kanıtı Aç
+                  </button>
+                )}
+                {k.proofSha256 && <CopyHash hash={k.proofSha256} len={10} />}
+              </div>
+            </div>
+          ))}
+          {!st.tickets?.length && <EmptyState icon={Wrench} title="Açık bilet yok" desc="Arıza veya yeni modül talebi sol formdan açılır." />}
+        </div>
+      </Panel>
     </div>
   );
 }

@@ -14,7 +14,9 @@
       "skills_shared", "skills_shared/core_skills", "skills_shared/custom_skills",
       "models_router", "models_router/secrets_ref",
       "opencode_ops", "opencode_ops/active_tickets", "opencode_ops/sandbox_work", "opencode_ops/test_proofs",
+      "notebooks", "notebooks/.archived",
       "logs",
+      "tools",
       "backups_sys", "backups_sys/snapshots", "backups_sys/manifests"
     ],
     "DOC": [

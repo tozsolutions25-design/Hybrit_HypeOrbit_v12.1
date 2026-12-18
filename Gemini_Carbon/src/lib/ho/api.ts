@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { ensureTree } from "./paths";
+import { startScheduler } from "./scheduler";
 import { HoError } from "./util";
 
 const g = globalThis as typeof globalThis & { __hoBooted?: boolean };
@@ -8,6 +9,7 @@ const g = globalThis as typeof globalThis & { __hoBooted?: boolean };
 export function boot() {
   if (!g.__hoBooted) {
     ensureTree();
+    startScheduler();
     g.__hoBooted = true;
   }
 }
