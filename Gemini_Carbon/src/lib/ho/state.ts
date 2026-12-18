@@ -15,7 +15,7 @@ export async function dashboardState() {
     db.select().from(hoOrders).orderBy(desc(hoOrders.id)).limit(100),
     db.select().from(hoApprovals).where(eq(hoApprovals.status, "PENDING")).orderBy(desc(hoApprovals.id)),
     db.select().from(hoApprovals).where(ne(hoApprovals.status, "PENDING")).orderBy(desc(hoApprovals.id)).limit(20),
-    db.select().from(hoQuarantine).orderBy(desc(hoQuarantine.id)).limit(30),
+    db.select().from(hoQuarantine).where(eq(hoQuarantine.status, "QUARANTINED")).orderBy(desc(hoQuarantine.id)).limit(30),
     db.select().from(hoTickets).orderBy(desc(hoTickets.id)).limit(20),
     listNotes(),
     queueSnapshot(),
