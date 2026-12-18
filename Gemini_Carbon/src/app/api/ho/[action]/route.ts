@@ -5,7 +5,7 @@ import { decide } from "@/lib/ho/decisions";
 import { createOrder } from "@/lib/ho/hermes";
 import { environmentAudit } from "@/lib/ho/health";
 import { optimizePrompt } from "@/lib/ho/masterprompt";
-import { getVaultSnapshot, readSafeFile } from "@/lib/ho/inspect";
+import { getVaultSnapshot, listOutputs, readOutputRaw, readSafeFile } from "@/lib/ho/inspect";
 import { openTicket, runSandbox } from "@/lib/ho/opencode";
 import { listNotebooks, weekendMeeting } from "@/lib/ho/notebooks";
 import { decideQuarantine, ingestUntrusted } from "@/lib/ho/quarantine";
@@ -48,11 +48,18 @@ export async function GET(req: Request, ctx: Ctx) {
       case "vault":
         return NextResponse.json(getVaultSnapshot());
       case "file": {
+        if (url.searchParams.get("raw")) {
+          const r = readOutputRaw(url.searchParams.get("rel") ?? "");
+          if (!r) return NextResponse.json({ error: "Dosya bulunamadi veya erisim engellendi" }, { status: 404 });
+          return new NextResponse(new Uint8Array(r.buf), { headers: { "content-type": r.mime, "cache-control": "no-store" } });
+        }
         const root = url.searchParams.get("root") ?? "DOC";
         const rel = url.searchParams.get("rel") ?? "";
         const f = readSafeFile(root, rel);
         return f ? NextResponse.json(f) : NextResponse.json({ error: "Dosya bulunamadi veya erisim engellendi" }, { status: 404 });
       }
+      case "outputs":
+        return NextResponse.json({ files: listOutputs() });
       case "graph":
         return NextResponse.json(await verifyGraph().catch(() => ({ checked: 0, mismatches: [] })));
       case "sim":

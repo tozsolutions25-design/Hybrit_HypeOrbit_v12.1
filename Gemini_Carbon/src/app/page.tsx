@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Cpu,
   FlaskConical,
+  FileOutput,
   FolderLock,
   KeyRound,
   LayoutGrid,
@@ -25,6 +26,7 @@ import {
 import { api } from "./ui/api";
 import { SPRING_SNAPPY, backdropVariants, pageVariants } from "./ui/motion";
 import { ApprovalsView, GamerView, LogsView, NotebooksView, OrdersView, SimView, SupportView } from "./ui/OperationsViews";
+import { OutputsView } from "./ui/OutputsView";
 import { OverviewView } from "./ui/OverviewView";
 import { ConfirmModal, FileModal, PulseDot, ToastStack, btnBase, btnDanger, btnSuccess, inputCls, type Toast, type ViewedFile } from "./ui/primitives";
 import { fmtTime, unitTheme } from "./ui/theme";
@@ -39,6 +41,7 @@ type NavItem = { id: string; label: string; tag?: string; icon: any; group: "KOM
 const NAV: NavItem[] = [
   { id: "overview", label: "Genel Komuta", icon: LayoutGrid, group: "KOMUTA", desc: "6 birim canlı matrisi, topoloji ve sistem özeti" },
   { id: "vault", label: "Vault & Graph", icon: FolderLock, group: "KOMUTA", desc: "01_VAULT bütünlüğü, dosya gezgini ve Graphify haritası" },
+  { id: "outputs", label: "Çıktılar", icon: FileOutput, group: "KOMUTA", desc: "Web sayfası, sunum, rapor, görsel, video, ses — tüm çıktılar tek yerde önizlenir" },
   { id: "orders", label: "Görev / Emir", tag: "1", icon: Send, group: "OPERASYON", desc: "OZKAN → HERMES emir oluşturma ve birim dağıtımı" },
   { id: "approvals", label: "Onay Kuyruğu", tag: "2", icon: CheckSquare, group: "OPERASYON", desc: "Çıktı, DRAFT_LOWRES → FINAL_HIGHRES ve Cuma onayları" },
   { id: "gamer", label: "Gamer & Kuyruk", tag: "3", icon: Cpu, group: "OPERASYON", desc: "TOZ-GAMER (E:\\LOCAL) durumu ve iki kademeli render" },
@@ -428,6 +431,7 @@ export default function Page() {
                   {tab === "vault" && (
                     <VaultView run={run} busy={busy} onOpenFile={openFile} onSelectUnit={setSelectedUnit} onNotify={notify} />
                   )}
+                  {tab === "outputs" && <OutputsView onOpenFile={openFile} />}
                   {tab === "orders" && (
                     <OrdersView
                       st={st}

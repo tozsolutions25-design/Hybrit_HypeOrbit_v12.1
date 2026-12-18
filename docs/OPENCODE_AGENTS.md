@@ -3,6 +3,9 @@
 Bu dosya, `99_PROJE_DISI\OPENCODE` klasöründe çalışan OpenCode'un ilk kuralıdır.
 Sohbette "önce şunu oku, buna göre devam" denirse önce o dosya, sonra bu kurallar okunur.
 
+0. **Dil (ortak kural):** OZKAN ile Türkçe konuş, Türkçe yaz. İngilizce veya
+   başka dilde çıktı yalnız OZKAN açıkça isterse üretilir; varsayılan dil Türkçedir.
+
 1. **Önce oku:** Görev notunu ve istenen kaynak dosyayı oku; verilen sıraya göre devam et.
 2. **Ortak üç yere dokunma kuralı** — okuma serbest, değişiklik ONAYLI:
    - `C:\HYPEORBIT_System\skills_shared` (skill'ler)
