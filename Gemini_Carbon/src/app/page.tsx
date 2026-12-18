@@ -246,7 +246,7 @@ export default function Page() {
                     className={`relative flex items-center justify-center gap-1 rounded-lg border py-1.5 text-[10px] font-mono transition hover:brightness-125 cursor-pointer ${th.bg} ${th.border} ${th.text}`}
                   >
                     <UIcon className="h-3 w-3" />
-                    {!compact && <span>{th.code}</span>}
+                    {!compact && <span className="truncate">{u.shortName}</span>}
                     {(warn || stop) && <span className={`absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full ${stop ? "bg-rose-500" : "bg-amber-400"} ring-2 ring-[#080C15]`} />}
                   </button>
                 );

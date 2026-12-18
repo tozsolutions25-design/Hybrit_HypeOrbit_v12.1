@@ -8,7 +8,7 @@ import { optimizePrompt } from "@/lib/ho/masterprompt";
 import { getVaultSnapshot, readSafeFile } from "@/lib/ho/inspect";
 import { openTicket, runSandbox } from "@/lib/ho/opencode";
 import { listNotebooks, weekendMeeting } from "@/lib/ho/notebooks";
-import { ingestUntrusted } from "@/lib/ho/quarantine";
+import { decideQuarantine, ingestUntrusted } from "@/lib/ho/quarantine";
 import { heartbeat, release, setMode, setOffline } from "@/lib/ho/queue";
 import { recoverFromStop, triggerStop } from "@/lib/ho/sentinel";
 import { addUrls, getOrderSources, listFolders, scanFolder, uploadFiles } from "@/lib/ho/sources";
@@ -131,6 +131,8 @@ export async function POST(req: Request, ctx: Ctx) {
         return NextResponse.json(await recoverFromStop("OZKAN"));
       case "ingest":
         return NextResponse.json(await ingestUntrusted({ source: String(b.source ?? "external_file"), filename: String(b.filename ?? "girdi.txt"), content: String(b.content ?? "") }));
+      case "quarantine":
+        return NextResponse.json(await decideQuarantine(Number(b.id), String(b.action ?? "")));
       case "note":
         return NextResponse.json(await addNote({ week: String(b.week ?? isoWeek(new Date())), unit: String(b.unit), tag: b.tag, title: String(b.title), content: String(b.content) }));
       case "friday":

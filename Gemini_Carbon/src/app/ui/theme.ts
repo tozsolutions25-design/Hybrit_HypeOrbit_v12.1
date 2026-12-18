@@ -100,6 +100,16 @@ export function unitTheme(id: string): UnitTheme {
   return UNIT_THEMES[id] ?? UNIT_THEMES["BIRIM-04"];
 }
 
+/** Dashboard'da gorunur birim adlari: BIRIM-0X yerine gercek adlar yazilir. */
+export const UNIT_LABELS: Record<string, string> = {
+  "BIRIM-01": "İçerik & Marka",
+  "BIRIM-02": "Web, SEO & SaaS",
+  "BIRIM-03": "Pazar, B2B & POD",
+  "BIRIM-04": "İstihbarat & Analiz",
+  "BIRIM-05": "Yerel GPU Üssü",
+  "BIRIM-06": "Güvenlik & Broker",
+};
+
 export const BADGE_STYLES: Record<string, string> = {
   // Positive / Verified
   COMPLETED: "bg-emerald-500/12 text-emerald-300 border-emerald-500/25",

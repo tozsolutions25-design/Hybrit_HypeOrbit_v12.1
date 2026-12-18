@@ -1,11 +1,12 @@
 import fs from "fs";
 import path from "path";
+import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { hoQuarantine } from "@/db/schema";
 import { audit } from "./audit";
 import { rootDir, safeResolve } from "./paths";
 import { redact } from "./secrets";
-import { sha256, slug } from "./util";
+import { HoError, sha256, slug } from "./util";
 
 const RULES: { id: string; re: RegExp }[] = [
   { id: "ignore_previous_instructions", re: /(ignore|disregard|forget).{0,30}(previous|prior|above|all).{0,30}(instruction|prompt|rule)/ },
@@ -90,4 +91,27 @@ export async function ingestUntrusted(args: { source: string; filename: string; 
 
 export function quarantineDir() {
   return path.join(rootDir("SYSTEM"), "broker", "quarantine");
+}
+
+/** OZKAN karari: TEMIZLE (kayit temizlenir, dosya kalir) veya SIL (dosya + kayit yok). Onay butonuyla tetiklenir. */
+export async function decideQuarantine(id: number, action: string) {
+  const [row] = await db.select().from(hoQuarantine).where(eq(hoQuarantine.id, id)).limit(1);
+  if (!row) throw new HoError("NOT_FOUND", "Karantina kaydı bulunamadı");
+  if (action === "SIL") {
+    const abs = safeResolve("SYSTEM", row.path);
+    if (abs && fs.existsSync(abs)) {
+      try {
+        fs.chmodSync(abs, 0o644);
+      } catch {
+        /* yoksay */
+      }
+      fs.rmSync(abs, { force: true });
+    }
+    await db.delete(hoQuarantine).where(eq(hoQuarantine.id, id));
+    await audit("OZKAN", "QUARANTINE_DELETED", { id, filename: row.filename, sha256: row.sha256 });
+    return { ok: true, action: "SIL" };
+  }
+  await db.update(hoQuarantine).set({ status: "CLEARED", verdict: "CLEAN_APPROVED" }).where(eq(hoQuarantine.id, id));
+  await audit("OZKAN", "QUARANTINE_CLEARED", { id, filename: row.filename });
+  return { ok: true, action: "TEMIZLE" };
 }
