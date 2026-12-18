@@ -52,6 +52,7 @@ export default function Page() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [st, setSt] = useState<S>(null);
   const [authNeeded, setAuthNeeded] = useState(false);
+  const [loadErr, setLoadErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [ownerKey, setOwnerKey] = useState("");
   const [selectedUnit, setSelectedUnit] = useState<string | null>(null);
@@ -78,10 +79,14 @@ export default function Page() {
       const data = await api("state");
       setSt(data);
       setAuthNeeded(false);
+      setLoadErr(null);
     } catch (e) {
       const m = (e as Error).message;
       if (m.includes("yetkisiz") || m.includes("401")) setAuthNeeded(true);
-      else notify(false, m);
+      else {
+        setLoadErr(m);
+        notify(false, m);
+      }
     }
   }, [notify]);
 
@@ -406,6 +411,12 @@ export default function Page() {
                 <Orbit className="h-9 w-9 text-indigo-400 ho-orbit-slow" />
                 <div className="mt-3 font-display text-sm font-medium text-slate-300">HypeOrbit V11 başlatılıyor…</div>
                 <div className="mt-1 text-xs text-slate-500">PostgreSQL ve sanal kök dizinler senkronize ediliyor</div>
+                {loadErr && (
+                  <div className="mt-4 max-w-md rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-center text-xs text-rose-300">
+                    State alınamadı: {loadErr}
+                    <div className="mt-1 text-[10px] text-rose-200/70">F12 → Network sekmesinde <b>state</b> satırının durumunu da gönder</div>
+                  </div>
+                )}
               </div>
             ) : (
               <AnimatePresence mode="wait">
