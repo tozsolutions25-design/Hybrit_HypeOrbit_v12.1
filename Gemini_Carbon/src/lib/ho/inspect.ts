@@ -439,6 +439,40 @@ export function readSafeFile(rootIn: string, relIn: string) {
   };
 }
 
+const OUTPUT_ZONES = ["03_OUTBOX_AJAN", "06_MEDYA_VE_VERI"];
+const RAW_MIME: Record<string, string> = {
+  png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif", svg: "image/svg+xml",
+  mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime",
+  mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", m4a: "audio/mp4", aac: "audio/aac", flac: "audio/flac",
+  pdf: "application/pdf",
+};
+
+/** Çıktı alanı: 03_OUTBOX_AJAN + 06_MEDYA_VE_VERI altındaki tüm dosyalar (yeni → eski). */
+export function listOutputs() {
+  const out: { rel: string; name: string; size: number; mtime: string; ext: string; zone: string }[] = [];
+  for (const z of OUTPUT_ZONES) {
+    const abs = safeResolve("DOC", z);
+    if (!abs || !fs.existsSync(abs)) continue;
+    for (const f of walk(abs)) {
+      const st = fs.statSync(f);
+      const rel = path.relative(rootDir("DOC"), f).replace(/\\/g, "/");
+      out.push({ rel, name: path.basename(f), size: st.size, mtime: st.mtime.toISOString(), ext: path.extname(f).toLowerCase().slice(1), zone: z });
+    }
+  }
+  out.sort((a, b) => b.mtime.localeCompare(a.mtime));
+  return out.slice(0, 300);
+}
+
+/** Medya önizlemesi için ham okuma: yalnız çıktı bölgeleri, yalnız dosya. */
+export function readOutputRaw(relIn: string): { buf: Buffer; mime: string } | null {
+  const rel = normRel(relIn);
+  if (!OUTPUT_ZONES.some((z) => rel === z || rel.startsWith(z + "/"))) return null;
+  const abs = safeResolve("DOC", rel);
+  if (!abs || !fs.existsSync(abs) || !fs.statSync(abs).isFile()) return null;
+  const ext = path.extname(abs).toLowerCase().slice(1);
+  return { buf: fs.readFileSync(abs), mime: RAW_MIME[ext] ?? "application/octet-stream" };
+}
+
 export function buildUnitsOverview(args: {
   orders: { id: number; code: string; title: string; unit: string; kind: string; status: string; updatedAt: Date | string }[];
   pending: { id: number; orderId: number | null; kind: string; title: string; payload: unknown }[];

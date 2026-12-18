@@ -75,6 +75,10 @@ Kurallar:
   Kök yolu: D:\HYPEORBIT_Doc\HypeOrbit_Obsidian_Vault
   (folder_tree.json bu yolu gösterir; prompt, skill ve script'ler yolu buradan okur.)
   Obsidian uygulamanın adıdır, Vault açılan klasörün adıdır. İsim kilitlidir.
+- DİL KURALI (tüm ajanlar, tüm birimler, dahil ve harici): OZKAN ile konuşma
+  ve yazma dili Türkçedir; rapor, tablo ve açıklamalar da Türkçedir. OZKAN
+  İngilizce veya başka dilde prompt ya da çıktı isterse o dilde üretilir;
+  varsayılan ve iletişim dili her zaman Türkçedir.
 - Yol tek yerden, folder_tree.json üzerinden okunur. Yol promptlara, skill
   dosyalarına ve scriptlere dağınık yazılmaz.
 - İsim değişecekse sıra: Obsidian ve agentları kapat, klasörü yeniden adlandır,
