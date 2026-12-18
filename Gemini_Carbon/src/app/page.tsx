@@ -19,11 +19,12 @@ import {
   RefreshCw,
   Send,
   ShieldCheck,
+  Wrench,
   X,
 } from "lucide-react";
 import { api } from "./ui/api";
 import { SPRING_SNAPPY, backdropVariants, pageVariants } from "./ui/motion";
-import { ApprovalsView, GamerView, LogsView, OrdersView, SimView, WeeklyView } from "./ui/OperationsViews";
+import { ApprovalsView, GamerView, LogsView, NotebooksView, OrdersView, SimView, SupportView } from "./ui/OperationsViews";
 import { OverviewView } from "./ui/OverviewView";
 import { ConfirmModal, FileModal, PulseDot, ToastStack, btnBase, btnDanger, btnSuccess, inputCls, type Toast, type ViewedFile } from "./ui/primitives";
 import { fmtTime, unitTheme } from "./ui/theme";
@@ -42,7 +43,8 @@ const NAV: NavItem[] = [
   { id: "approvals", label: "Onay Kuyruğu", tag: "2", icon: CheckSquare, group: "OPERASYON", desc: "Çıktı, DRAFT_LOWRES → FINAL_HIGHRES ve Cuma onayları" },
   { id: "gamer", label: "Gamer & Kuyruk", tag: "3", icon: Cpu, group: "OPERASYON", desc: "TOZ-GAMER (E:\\LOCAL) durumu ve iki kademeli render" },
   { id: "logs", label: "Log / Kanıt", tag: "4", icon: Activity, group: "OPERASYON", desc: "audit.jsonl SHA-256 zinciri, kanıt arşivi ve karantina" },
-  { id: "weekly", label: "Defter & OpenCode", icon: BookOpen, group: "SİSTEM", desc: "Haftalık not defterleri, Cuma akışı ve izole müdahale" },
+  { id: "notebooks", label: "Defter", icon: BookOpen, group: "SİSTEM", desc: "Ajan defterleri (salt okunur), hafta sonu toplantısı ve VAULT_BATCH onayı" },
+  { id: "support", label: "Teknik Destek", icon: Wrench, group: "SİSTEM", desc: "OpenCode biletleri, sandbox testi ve izole müdahale" },
   { id: "sim", label: "Sanal Doğrulama", icon: FlaskConical, group: "SİSTEM", desc: "V-TEST-01..07, X-01..03 ve ortam denetimi" },
 ];
 
@@ -428,7 +430,8 @@ export default function Page() {
                   {tab === "approvals" && <ApprovalsView st={st} run={run} busy={busy} onSelectUnit={setSelectedUnit} />}
                   {tab === "gamer" && <GamerView st={st} run={run} busy={busy} />}
                   {tab === "logs" && <LogsView st={st} run={run} onOpenFile={openFile} onNotify={notify} />}
-                  {tab === "weekly" && <WeeklyView st={st} run={run} busy={busy} onSelectUnit={setSelectedUnit} onOpenFile={openFile} />}
+                  {tab === "notebooks" && <NotebooksView st={st} run={run} busy={busy} onSelectUnit={setSelectedUnit} onOpenFile={openFile} />}
+                  {tab === "support" && <SupportView st={st} run={run} busy={busy} onOpenFile={openFile} />}
                   {tab === "sim" && <SimView st={st} run={run} busy={busy} onAskReset={() => setResetOpen(true)} onOpenFile={openFile} />}
                 </motion.div>
               </AnimatePresence>

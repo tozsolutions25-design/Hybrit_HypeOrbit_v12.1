@@ -88,6 +88,19 @@ async function cycle() {
   const r = await post("complete", { jobCode: job.code, artifactB64: art.toString("base64"), sha256: sum, paramHash: job.paramLockHash });
   fs.copyFileSync(file, path.join(WORK, "outbox_verified", `${job.code}.txt`));
   log("tamamlandi", job.code, "sha256=" + r.sha256);
+  // B-05 otomatik defter kaydi (K1b) - basarisiz olsa da gorev sonucunu etkilemez.
+  try {
+    await post("note", {
+      agent: "BIRIM-05",
+      unit: "BIRIM-05",
+      kind: "GOREV",
+      title: `Gorev tamamlandi ${job.code}`,
+      content: `${job.code} stage=${job.stage} resolution=${job.resolution} sha256=${sum} order=${job.orderCode ?? "-"} param_lock=${job.paramLockHash ?? "-"}`,
+    });
+    log("defter kaydi ok", job.code);
+  } catch (e) {
+    log("defter kaydi atlandi", e.message);
+  }
   return true;
 }
 

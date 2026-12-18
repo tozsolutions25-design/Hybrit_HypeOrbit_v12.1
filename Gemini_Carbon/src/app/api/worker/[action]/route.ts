@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { boot, fail, workerOk } from "@/lib/ho/api";
+import { appendNotebook } from "@/lib/ho/notebooks";
 import { claim, complete, gamerStatus, heartbeat } from "@/lib/ho/queue";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +26,19 @@ export async function POST(req: Request, ctx: Ctx) {
         return NextResponse.json(await complete({ jobCode: String(b.jobCode), artifactB64: String(b.artifactB64), sha256: String(b.sha256), paramHash: b.paramHash ?? null, workerId: String(b.workerId ?? "?") }));
       case "status":
         return NextResponse.json(await gamerStatus());
+      case "note":
+        // B-05 (TOZ-GAMER) gorev sonrasi otomatik defter kaydi (K1b).
+        // week verilmezse sunucu cari ISO haftayi kullanir (worker normalde gondermez).
+        return NextResponse.json(
+          await appendNotebook({
+            agent: String(b.agent ?? "BIRIM-05"),
+            kind: String(b.kind ?? "GOREV"),
+            unit: typeof b.unit === "string" && b.unit ? b.unit : "BIRIM-05",
+            week: typeof b.week === "string" && b.week ? b.week : undefined,
+            title: String(b.title ?? "").slice(0, 200),
+            content: String(b.content ?? "").slice(0, 4000),
+          }),
+        );
       default:
         return NextResponse.json({ error: "bilinmeyen" }, { status: 404 });
     }
