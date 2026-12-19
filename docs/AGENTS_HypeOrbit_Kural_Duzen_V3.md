@@ -5,6 +5,9 @@ Hazırlayan: Agent Luna @tozecosolutions
 Sürüm: 3.0 - HypeOrbit sistemi entegrasyonlu son hal (V2 + ekler)
 
 V3 REVİZYONLARI (V2 üzerine yapılanlar):
+- Rev-6 (2026-12-19, OZKAN onayı — A2): ücretli→ücretsiz eşleme tablosu ve
+  kara liste (Postiz/Firecrawl/OpenMontage/VideoLingo/HyperFrames)
+  docs/obsidian.txt Bölüm 18'e taşındı; Bölüm 7 kuralına pointer eklendi.
 - Rev-5 (2026-12-19, OZKAN onayı — A2): Bölüm 15'e DOĞRUDAN TETİK eklendi —
   OZKAN'ın dosya + "obsidian için işle" (veya benzeri) talimatı da VOX hattını
   çalıştırır; kaynak: docs/VAULT_INTEGRASYON_STANDART_V1.txt (8 bölüm) +
@@ -258,6 +261,7 @@ adımları ile çıktı yeni araca göre yeniden yazılır ve test notu eklenir.
   Marketplace ve plugin komutları, GitHub reposu üzerinden doğrudan ve
   HermesAgent ile OpenCode uyumlu kurulumla değiştirilir.
 - Ücretli yapay zeka servisi ve ücretli API yerine yerel açık kaynak model.
+  Eşleme tablosu + kara liste: docs/obsidian.txt Bölüm 18 (Rev-6).
 - Yeni cihaz önerisi yerine mevcut donanımla çözüm.
 - Ücretli şablon ve dosya yerine ücretsiz karşılığı, yoksa sıfırdan üretim.
 
