@@ -54,6 +54,12 @@ foreach ($s in $skills) { foreach ($t in $targets) {
 
 Not: OpenCode `@` keşif yolları `.opencode\skills\`, `.claude\skills\`, `%USERPROFILE%\.config\opencode\skills\`, `~\.claude\skills\` (first-party `skill` aracı var). Hermes `/skills`: proje `.agents\skills` + `%LOCALAPPDATA%\hermes\skills`. **Hermes Desktop → Settings → Project directory = `D:\HYPEORBIT_Doc\99_PROJE_DISI\HERMES` olmalı.**
 
+**Rev-3 düzeltme (2026-12-19, OpenCode V3 raporu bulguları — gerçek dizinler):**
+- OpenCode (v2.6.4): `XDG_CONFIG_HOME=C:\HYPEORBIT_System\config` → gerçek küresel config **`C:\HYPEORBIT_System\config\opencode\skills`** (yukarıdaki 1. hedef `%USERPROFILE%\.config\opencode\skills` bu ortamda TARANMIYOR; OPENCODE dizininde `@` 3 builtin gördü).
+- Hermes: `HERMES_HOME=C:\HypeOrbit\hermes-home` → gerçek yerel skill dizini **`C:\HypeOrbit\hermes-home\skills`** (3. hedef `%LOCALAPPDATA%\hermes\skills` okunmuyor). Proje kipi ayrıca `.git` + `skills.trusted_project_dirs` ister (HERMES dizininde `.git` yok) → **yerel dizine junction bu engeli gereksiz kılar.**
+- Katalog (v12.1a) haritası: **MONSTER** = `C:\HYPEORBIT_System` + `D:\HYPEORBIT_Doc` · **TOZ-GAMER** = `E:\LOCAL` (onaylı kök) + `E:\Toz_Local` (kişisel, sistem dışı). `C:\AI`, `D:\HypeOrbit` YOK (17.12.2026 taşındı). GAMER işleri Monster'dan planlanır, üretim GAMER'da (local ComfyUI/LTX2.5/Z-Image Turbo).
+- Onay sonrası yapılacak: junction hedef listesine bu iki gerçek dizin eklenir (+2 hedef: `C:\HYPEORBIT_System\config\opencode\skills` ve `C:\HypeOrbit\hermes-home\skills`).
+
 ## D. Master Prompt — OpenCode'a (V1+V2'den sonra)
 
 ```text
