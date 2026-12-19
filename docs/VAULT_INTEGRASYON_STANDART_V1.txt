@@ -1,35 +1,43 @@
-HYPEORBIT — VAULT DOSYA ENTEGRASYON STANDARTI (V1)
-Tek dosya çalışma talimatı · Hermes (CEO) ve OpenCode (birim ajan) içindir · OZKAN onayı: 2026-12-19
-Tek doğruluk kaynağı: bu dosyadır. Kopyası veya özeti başka yerde yeniden yazılmaz.
+HYPEORBIT — VAULT DOSYA ENTEGRASYON STANDARTI (V1, Rev-2)
+Tek blok GÖREV TANIMI · HypeOfis birimi görevi · OZKAN onayı: 2026-12-19
+Bu dosya AGENTS.md'ye YAZILMAZ. Yalnız görev çağrıldığında (yılda ~3-10 kez) okunur.
+Tek doğruluk kaynağı budur; özeti veya kopyası başka yerde yeniden yazılmaz.
 
-DAYANAK DOSYALAR (şablon anahtarı — hepsi aynı klasörde):
-- AGENTS_HypeOrbit_Kural_Duzen_V3.txt  → ana kurallar (kilitli şema, Salon, 00_Ortak, dönüşüm kuralları)
-- AGENTS-HypeOrbit-Kural-Duzen-V2.txt  → arşiv (çelişki olursa V3 esastır)
-- AGENTS - HYPEORBIT VAULT  SKILL  PR.txt → hazır şablonların anahtarı (Sablon_Vault/Skill/Prompt/n8n/AlanRehberi)
+DAYANAK DOSYALAR (aynı klasörde):
+- AGENTS_HypeOrbit_Kural_Duzen_V3.txt / .md  → ANA KURAL (485/489 satır; en güncel hâli
+  repo docs/AGENTS_HypeOrbit_Kural_Duzen_V3.md'dedir — dil kuralı bloğu orada var).
+  Çelişki olursa V3 esastır. Bölüm 0 kilitli şema, Bölüm 15 Posta Kutusu → VOX hattı →
+  iki onay → yerleştirme, Bölüm 16 toplu iş.
+- AGENTS-HypeOrbit-Kural-Duzen-V2.txt → ARŞİV (eski sürüm; yeni işte açılmaz).
+- AGENTS - HYPEORBIT VAULT  SKILL  PR.txt → şablon anahtarıdır, metni V3'ün parçasıdır;
+  dosya yarım kalmıştır, tek başına dayanak yapılmaz.
 
 ================================================================
 0. KAPSAM, KAYNAK VE KILIT
 ================================================================
 - KALICI STANDARTTIR: 1 ay sonra veya 1 yıl sonra verilen PDF, DOCX, transkript veya
-  herhangi bir dosya da bu aynı 8 bölümden geçer. Kural değişmez, yalnız V3 revizyonuyla güncellenir.
-- GİRİŞ NOKTALARI: posta kutusu (02_MAILBOX_IN), drop alanı veya "dosya ekle" bölümüne
-  bırakılan her dosya.
+  herhangi bir dosya da bu aynı 8 bölümden geçer. Kural değişmez, yalnız V3 revizyonuyla
+  tarih/sürüm notuyla güncellenir; değişiklikte eski dosyalar revizyon kuyruğuna girer.
+- TETİKLEYİCİ: V3 Bölüm 15 akışı — Posta Kutusu (02_MAILBOX_IN) / drop / "dosya ekle"
+  bölümüne düşen dosya → VOX hattı → broker aktarımı → HERMES ONAYI → bu görev tanımı
+  çağrılır → uygulanır → yerleştirme (ikinci onay).
 - ÇALIŞMA ALANI: Obsidian_Vault_Graphify_ozkan klasörü ve içindeki eski / yeni düzenlenmiş /
-  düzenlenecek klasörleri. VAULT KÖK YOLU görev başında bir kez OZKAN'dan doğrulanır ve
-  başlığa yazılır. Görev bitene kadar bu alan dışına ÇIKILMAZ; hiçbir yerde dosya
-  KOPYALANMAZ. Yalnız çalışma alanı içinde taşıma (kes-yapıştır) yapılır.
-- SIRA ZORUNLUDUR: Bölüm 1 ve 2 bittikten sonra 3'e, 3 bittikten sonra 4'e ... 8'e kadar
-  sırayla geçilir. Önceki bölüm kanıtlanmadan sonraki başlamaz.
+  düzenlenecek klasörleri. VAULT KÖK YOLU görev başında bir kez OZKAN'dan doğrulanır.
+  Görev bitene kadar bu alan dışına ÇIKILMAZ; hiçbir yerde dosya KOPYALANMAZ;
+  yalnız çalışma alanı içinde taşıma yapılır.
+- SIRA ZORUNLUDUR: Bölüm 1–8 sırayla; önceki bölüm kanıtlanmadan sonraki başlamaz.
 
 ================================================================
 1. GÖREV AKIŞI — KİM NE YAPAR
 ================================================================
-- HERMES (CEO): Kutuya/drop'a düşen dosyayı okur, türünü (pdf/docx/transkript/...) ve
-  tek cümlelik özetini raporlar, işi "VAULT ENTEGRASYON" emriyle birim ajana iletir.
-  Vault içine kendisi girmez; öncelik, karar ve onay ondadır.
+- BROKER (ofis girişi): Gelen dosyayı tür (pdf/docx/transkript/...) + tek cümlelik özet
+  raporuyla Hermes'e sunar.
+- HERMES (CEO / onay): Dosyanın bu standarttan geçirilmesine ONAY verir, görevi birim
+  ajana (OpenCode) "VAULT ENTEGRASYON" emriyle iletir. Vault içine kendisi girmez;
+  öncelik, karar, ikinci onay (yerleştirme) ondadır.
 - OPENCODE (birim ajan): Aşağıdaki BÖLÜM 1–8'i sırayla uygular; her bölüm sonunda
   rapor + kontrol protokolünü işletir.
-- Belirsizlik varsa tahmin edilmez, durulur ve OZKAN'a sorulur.
+- Belirsizlikte tahmin edilmez; durulur ve OZKAN'a sorulur.
 
 ================================================================
 2. BÖLÜM SONU PROTOKOLÜ (her bölüm için zorunlu)
@@ -40,36 +48,36 @@ b) KONTROL: aynı bölüm yeniden taranır; hata var mı bakılır.
 c) HATA VARSA: hem rapora eklenir hem düzeltilir; HATASIZ OLDUĞU KANITLANINCA
    (tekrar tarama = 0 hata) sonraki bölüme geçilir. Kanıtlanmadan geçiş YOK.
 d) 2 DAKİKA BEKLEME: bölüm raporu sunulduktan sonra OZKAN'dan 2 dakika beklenir.
-   Yorum/öneri gelmezse sonraki bölüme devam edilir. Gelen yorum uygulanır;
-   gerekirse bölüm yeniden kontrol edilir ve yorum onaylanana kadar bölüm durur.
-e) Bu protokol Bölüm 8'in sonunda da geçerlidir: final raporu + 2 dakika bekleme
-   + onay gelince görev kapanır.
+   Yorum/öneri gelmezse sonraki bölüme devam edilir. Gelen yorum uygulanır; gerekirse
+   bölüm yeniden kontrol edilir ve onay gelene kadar bölüm durur.
+e) Bölüm 8'de de geçerlidir: final raporu + 2 dakika bekleme + onay → görev kapanır.
+f) Her aşama audit.jsonl'a yazılır (V3 kuralı); geri alınamaz kayıt.
 
 ================================================================
 BÖLÜM 1 — İKİZ DOSYA TEMİZLİĞİ
 ================================================================
 - Obsidian_Vault_Graphify_ozkan içindeki dosyalar EN AZ İKİ farklı biçimde içerik olarak
-  incelenir (başlık + gövde ayrı ayrı, veya iki farklı okuma yöntemi).
-- İçeriği %100 benzer veya %80 VE ÜZERİ benzer olan dosyalar belirlenir.
-- Bu dosyalar "İkiz_Gereksiz_Bos_" klasörüne TAŞINIR (silinmez; dosyaların orijinali
-  bu klasörde korunur). Her taşıma rapora tek tek yazılır.
+  incelenir (ör. başlık + gövde ayrı, veya iki farklı okuma yöntemi).
+- İçeriği %100 benzer veya %80 VE ÜZERİ benzer dosyalar belirlenir.
+- Bu dosyalar "İkiz_Gereksiz_Bos_" klasörüne TAŞINIR (silinmez). Her taşıma rapora
+  tek tek yazılır.
 
 ================================================================
 BÖLÜM 2 — GEREKSİZ / EKSİK / KIRIK DOSYA TEMİZLİĞİ
 ================================================================
 - Kapsam: İkiz_Gereksiz_Bos_ HARİCİNDEKİ tüm dosya ve klasörler.
-- Her dosya için karar sorusu: HypeOrbit sistemine faydası var mı? Yoksa şunlardan biri mi:
+- Karar sorusu: HypeOrbit'e faydası var mı? Yoksa şunlardan biri mi:
   eksik · başka/eski sisteme ait yol gösteriyor · eski çalışma bilgisi taşıyor ·
   içeriği anlaşılmaz/biçimsiz · HypeOrbit ile alakasız · yarım kalmış/parçalanmış/kırık ·
   içi boş klasör?
 - Bu sınıfa giren TÜM dosyalar ve İÇİ BOŞ tüm klasörler → "İkiz_Gereksiz_Bos_"
-  klasörüne TAŞINIR. Karar gerekçesi rapora yazılır.
+  klasörüne TAŞINIR. Gerekçe rapora yazılır.
 
 ================================================================
 BÖLÜM 3 — DİL ÇEVİRİSİ   [yalnız Bölüm 1–2 bittikten sonra]
 ================================================================
 - Kapsam: İkiz_Gereksiz_Bos_ dışındaki tüm dosyalar.
-- Dosya ADI ve İÇERİĞİ Türkçe olmayanlar Türkçeye ÇEVRİLİR. Zaten Türkçe olanlar aynen kalır.
+- Dosya ADI ve İÇERİĞİ Türkçe olmayanlar Türkçeye ÇEVRİLİR. Türkçe olanlar aynen kalır.
 
 ================================================================
 BÖLÜM 4 — TÜRKÇE KARAKTER DÜZENLEMESİ   [yalnız Bölüm 3 bittikten sonra]
@@ -77,7 +85,7 @@ BÖLÜM 4 — TÜRKÇE KARAKTER DÜZENLEMESİ   [yalnız Bölüm 3 bittikten son
 - Kapsam: İkiz_Gereksiz_Bos_ dışındaki tüm dosyalar.
 - Hem dosya adında hem içerikte:
   ü → u · ı → i · ş → s · ö → o · ğ → g · ç → c
-- Dönüşüm sonrası okunabilirlik bozulmaz; kelime bütünlüğü korunur.
+- Dönüşüm sonrası okunabilirlik ve kelime bütünlüğü korunur.
 
 ================================================================
 BÖLÜM 5 — TÜR KARARI VE SINIFLANDIRMA   [yalnız Bölüm 4 bittikten sonra]
@@ -85,7 +93,8 @@ BÖLÜM 5 — TÜR KARARI VE SINIFLANDIRMA   [yalnız Bölüm 4 bittikten sonra]
 - Kapsam: İkiz_Gereksiz_Bos_ dışındaki tüm dosyalar.
 - Önce KARAR: Bu dosya nedir?
   (a) Vault / eğitim dersi  (b) Skill  (c) Prompt  (d) n8n şablonu  (e) Tools dosyası
-  (f) başka konuda kümelenecek dosya grubu (grup halinde karar verilir)
+  (f) plugin/eklenti dosyası (şemada karşılığı yoksa tür OZKAN'a sorulur)
+  (g) başka konuda kümelenecek dosya grubu (grup halinde karar verilir)
 - Karara göre dosya ilgili ANA KLASÖRE, gerekiyorsa ana klasör altındaki KÜME/GRUP
   klasörüne TAŞINIR.
 - Hedef kilitli şema (V3 Bölüm 0):
@@ -100,17 +109,15 @@ BÖLÜM 5 — TÜR KARARI VE SINIFLANDIRMA   [yalnız Bölüm 4 bittikten sonra]
 BÖLÜM 6 — KISA AÇIKLAYICI DOSYA ADI   [yalnız Bölüm 5 bittikten sonra]
 ================================================================
 - Kapsam: İkiz_Gereksiz_Bos_ dışındaki tüm dosyalar.
-- Dosyanın amacını, hedefini, hangi konuda/konumda yardımcı olduğunu İLK GÖRÜŞTE
-  anlatan birkaç kelimelik TÜRKÇE dosya adı verilir.
-- Ad "ne olduğu + ne işe yaradığı" dengesini kurar; eski adın taşıdığı tek
-  bilgi kaybolmaz (anlam taşınır).
+- Dosyanın amacını, hedefini, hangi konuda yardımcı olduğunu İLK GÖRÜŞTE anlatan birkaç
+  kelimelik TÜRKÇE dosya adı verilir. Eski adın taşıdığı tek bilgi kaybolmaz.
 
 ================================================================
 BÖLÜM 7 — ŞABLONA GÖRE İÇERİK DÜZENLEMESİ   [yalnız Bölüm 6 bittikten sonra]
 ================================================================
 - Kapsam: İkiz_Gereksiz_Bos_ dışındaki tüm dosyalar.
-- ADIM A — Marka temizliği: dosyada BİZE AİT OLMAYAN isim, marka, kişi, iletişim ve
-  kredi bilgileri ÇIKARILIR. Yerine bizim bilgilerimiz eklenir:
+- ADIM A — Marka temizliği: BİZE AİT OLMAYAN isim, marka, kişi, iletişim ve kredi
+  bilgileri ÇIKARILIR. Yerine bizim bilgilerimiz eklenir:
     Firma: TozEcoSolutions
     Dijital marka: HypeOrbit
     Hazırlayan: Agent Luna @tozecosolutions
@@ -122,43 +129,45 @@ BÖLÜM 7 — ŞABLONA GÖRE İÇERİK DÜZENLEMESİ   [yalnız Bölüm 6 bittik
   - Başlık bloğu zorunlu (V3 Bölüm 5): Firma / Dijital marka / ALAN (birim+grup yolu) /
     Tür / Hazırlayan — yalnız ALAN ve Tür değişir.
   - Ücretli araç görürsen ücretsiz alternatife ÇEVRİLİR (V3 dönüşüm kuralı).
-  - İletişim/kartvizit bilgisi, kişisel sosyal medya bilgisi dosyada bırakılmaz.
+  - İletişim/kartvizit ve kişisel sosyal medya bilgisi dosyada bırakılmaz.
 
 ================================================================
 BÖLÜM 8 — YERLEŞTİRME, REHBER VE BAĞLANTI   [yalnız Bölüm 7 bittikten sonra]
 ================================================================
 - Kapsam: İkiz_Gereksiz_Bos_ dışındaki tüm dosyalar.
-- ADIM A — Dosyalar Bölüm 5'teki karara göre nihai yerlerine TAŞINIR:
-  HypeOrbit Obsidian yapısı · Vault · Graphify · Ortak skill / prompt / tools
-  ana klasörleri ve alt kümeleri.
-- ADIM B — İlgili alan rehberleri güncellenir: ana rehber birimin gruplarını,
-  grup rehberi o grubun dosyalarını listeler (birbirini tekrar etmez). Her dosya
-  GERÇEK bağlantıyla + tek cümle kullanım yeriyle yazılır (V3 Bölüm 4 iskeleti).
-- ADIM C — Salon.md ve 00_Ortak klasörü ilgili köklere yerleştirilir; Salon kural
-  söyler, liste taşımaz; 00_Ortak'ta alt klasör açılmaz, 6 sabit dosya durur.
+- ADIM A — Dosyalar Bölüm 5'teki karara göre nihai yerlerine TAŞINIR: HypeOrbit Obsidian
+  yapısı · Vault · Graphify · Ortak skill / prompt / tools ana klasörleri ve alt kümeleri.
+- ADIM B — İlgili alan rehberleri güncellenir: ana rehber birimin gruplarını, grup rehberi
+  o grubun dosyalarını listeler (birbirini tekrar etmez). Her dosya GERÇEK bağlantıyla +
+  tek cümle kullanım yeriyle yazılır (V3 Bölüm 4 iskeleti).
+- ADIM C — Salon.md ve 00_Ortak klasörü ilgili köklere yerleştirilir; Salon kural söyler
+  liste taşımaz; 00_Ortak'ta alt klasör açılmaz, 6 sabit dosya durur.
 - ADIM D — Graphify indeksi yeniden kurulur, bağlantı testi yapılır; kırık/tek yönlü
   bağlantı sayısı rapora yazılır.
-- ADIM E — FİNAL RAPORU: toplam işlenen dosya, taşınan, şablona uyan, kalan hata = 0
-  kanıtı, eksik/onay bekleyen maddeler. Protokol madde (d): 2 dakika bekleme → onay.
+- ADIM E — FİNAL RAPORU + HERMES İKİNCİ ONAYI: toplam işlenen dosya, taşınan, şablona
+  uyan, kalan hata = 0 kanıtı, eksik/onay bekleyen maddeler. Protokol (d): 2 dakika
+  bekleme → onay → görev kapanır.
 
 ================================================================
 3. HATA YÖNETİMİ VE DÜZEN (tüm bölümler)
 ================================================================
-- Her adımda belirsizlik, çelişki, kırık bağlantı veya "bu dosya ne?" durumu çıkarsa:
-  DURULUR, rapora yazılır, OZKAN'a sorulur. Tahmin, uydurma, abartı YASAKTIR.
-- Slop yasak: ileri sürülmüş ifade, tekrar eden cümle, süsleme kullanılmaz;
-  her bilgi tek yerde durur (V3: aynı bilgi iki belgede tekrarlanmaz).
+- Belirsizlik, çelişki, kırık bağlantı veya "bu dosya ne?" durumunda: DURULUR, rapora
+  yazılır, OZKAN'a sorulur. Tahmin, uydurma, abartı YASAKTIR.
+- Slop yasak: ileri sürülmüş ifade, tekrar eden cümle, süsleme kullanılmaz; her bilgi
+  tek yerde durur (V3: aynı bilgi iki belgede tekrarlanmaz).
 - Şifre, token, API anahtarı hiçbir dosyaya yazılmaz; yalnız değişken adı geçebilir.
 - Hata kaydı tek dosyada tutulur: bölüm · dosya · hata · düzeltme · kanıt (0 hata).
 - Görev bitene kadar başka işe başlanmaz, başka klasöre çıkılmaz, dosya kopyalanmaz.
 
 ================================================================
-4. KALICI ENTEGRASYON (sistem kuralı)
+4. GÖREV TANIMI VE ÇAĞIRMA (entegrasyon)
 ================================================================
-- Bu standart hem HERMES hem OPENCODE'un AGENTS.md kayıtlıdır; "VAULT ENTEGRASYON"
-  emri gelince bu dosya okunur ve yukarıdaki 8 bölüm uygulanır.
-- Giriş: posta kutusu / drop / dosya ekle → Hermes CEO alır → özet raporu → birim ajana
-  emir → 8 bölüm → bölüm sonu protokolü → final onayı.
-- Tek doğruluk kaynağı: repo docs/VAULT_INTEGRASYON_STANDART_V1.txt (bu dosya).
-- Değişiklik yalnız OZKAN onayıyla ve tarih/sürüm notuyla yapılır; değişiklikte eski
-  dosyalar revizyon kuyruğuna girer.
+- Bu standart HypeOrbit'te BİRİM GÖREVİ olarak tanımlıdır; AGENTS.md'ye yazılmaz,
+  her oturumda okunmaz. Yalnız tetikleyici geldiğinde çağrılır.
+- ÇAĞIRMA YOLU: Posta kutusu / drop / dosya ekle → broker raporu → Hermes onayı →
+  "VAULT ENTEGRASYON" emri → bu dosya okunur → Bölüm 1–8 → ikinci onay (yerleştirme).
+- Uygulama için skill kaydı: skills_shared\vault-dosya-entegrasyonu\SKILL.md
+  (içeriği yalnız bu dosyaya POINTER'dır; bilgi tekrarı yapılmaz) — hem OpenCode @
+  hem Hermes /skills listesinde görünür, ihtiyaç anında çağrılır.
+- Değişiklik yalnız OZKAN onayıyla; tarih/sürüm notu düşülür; eski hâl revizyon
+  kuyruğuna girer. V3 değişirse önce V3, sonra bu dosya güncellenir.
