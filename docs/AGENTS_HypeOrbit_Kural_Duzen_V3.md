@@ -5,6 +5,11 @@ Hazırlayan: Agent Luna @tozecosolutions
 Sürüm: 3.0 - HypeOrbit sistemi entegrasyonlu son hal (V2 + ekler)
 
 V3 REVİZYONLARI (V2 üzerine yapılanlar):
+- Rev-4 (2026-12-19, OZKAN onayı): kök adı gerçek vault'a sabitlendi —
+  Obsidian_Vault_Graphify_ozkan; kök yolu folder_tree.json'dan okunur ve görev
+  başında bir kez doğrulanır. Mevcut ek kökler listelendi (03_N8n_Workflow,
+  04_HYPEORBIT_Agentler … 99_Proje_Dışı): karşılığı olmayan kökler mevcut
+  adıyla korunur, yeniden numaralandırılmaz.
 - Kök yol ve yerleşim kilidi eklendi (Bölüm 0 kuralları).
 - Bölüm 15 eklendi: Sistem entegrasyonu (Posta Kutusu → VOX hattı → iki onay → yerleştirme).
 - Bölüm 16 eklendi: Toplu düzenleme görev talimatı (OpenCode / Hermes / Hermes Desktop'a verilir).
@@ -21,7 +26,7 @@ Aynı bilgi iki belgede tekrarlanmaz. Biri güncellenir öbürü eski kalırsa s
 ================================================================
 0. ANA ŞEMA - KİLİTLİ
 ================================================================
-HypeOrbit_Obsidian_Vault/
+Obsidian_Vault_Graphify_ozkan/
   Salon.md                         [sabit, kökte, tek]
   00_Ortak/                        [sabit]
     00_Ana_Klasor_Sablonu.md       [sabit]
@@ -71,10 +76,21 @@ HypeOrbit_Obsidian_Vault/
     09_Sohbet_Botu_Moderasyon/
 
 Kurallar:
-- Ana klasör adı HypeOrbit_Obsidian_Vault olur, sadece Obsidian olmaz.
-  Kök yolu: D:\HYPEORBIT_Doc\HypeOrbit_Obsidian_Vault
-  (folder_tree.json bu yolu gösterir; prompt, skill ve script'ler yolu buradan okur.)
-  Obsidian uygulamanın adıdır, Vault açılan klasörün adıdır. İsim kilitlidir.
+- Ana klasör adı Obsidian_Vault_Graphify_ozkan'dır; isim kilitlidir.
+  (Eski ad HypeOrbit_Obsidian_Vault'tu; Rev-4 ile gerçek vault adına
+  sabitlendi. Yeniden adlandırma kararı OZKAN'ındır; kararla bu dosya ve
+  VAULT_INTEGRASYON_STANDART_V1 birlikte revize edilir.)
+  Kök yolu tek yerden folder_tree.json'dan okunur; görev başında bir kez
+  OZKAN'dan doğrulanır. Prompt, skill ve script'ler yolu buradan okur.
+  Obsidian uygulamanın adıdır, Vault açılan klasörün adıdır.
+- MEVCUT KÖK LİSTESİ (2026-12-19; görev başında folder_tree.json ile teyit
+  edilir, eksik/farklılık rapora yazılır): Salon.md (kökte, tek) · 00_Ortak ·
+  01_Vault · 02_Skill · 03_Prompt · 03_N8n_Workflow · 04_HYPEORBIT_Agentler ·
+  05_HYPEORBIT_DuyguKod · 06_Visuals · 07_HYPEORBIT_Araclar ·
+  08_Technical_SaaS · 09_Proje_Fikirleri · 99_Proje_Dışı.
+  Yukarıdaki şemada karşılığı olmayan köklere ait dosyalar mevcut kökünde
+  kalır; kök/grup adı ve numarası değiştirilmez, yeniden numaralandırılmaz.
+  Numara çelişkilerinde (04_n8n ↔ 03_N8n_Workflow) gerçek vault kökü esastır.
 - DİL KURALI (tüm ajanlar, tüm birimler, dahil ve harici): OZKAN ile konuşma
   ve yazma dili Türkçedir; rapor, tablo ve açıklamalar da Türkçedir. OZKAN
   İngilizce veya başka dilde prompt ya da çıktı isterse o dilde üretilir;
