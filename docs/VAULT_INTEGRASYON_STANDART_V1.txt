@@ -5,6 +5,8 @@ V3 kök adı Rev-4 ile hizalandı (Obsidian_Vault_Graphify_ozkan).
 Rev-4 (2026-12-19, A2 onayı): doğrudan tetikleyici eklendi — OZKAN'ın dosya +
 "obsidian için işle" (veya benzeri) talimatı bu 8 bölümü çalıştırır; şablon
 docs/obsidian.txt.
+Rev-5 (2026-12-19, A2 onayı): Bölüm 2'ye DÖNÜŞTÜRÜLMÜŞ KAYNAK maddesi —
+.md'ye işlenmiş orijinal (pdf/txt/docx) İkiz_Gereksiz_Bos_'a taşınır, silinmez.
 Bu dosya AGENTS.md'ye YAZILMAZ. Yalnız görev çağrıldığında (yılda ~3-10 kez) okunur.
 Tek doğruluk kaynağı budur; özeti veya kopyası başka yerde yeniden yazılmaz.
 
@@ -83,6 +85,11 @@ BÖLÜM 2 — GEREKSİZ / EKSİK / KIRIK DOSYA TEMİZLİĞİ
   içi boş klasör?
 - Bu sınıfa giren TÜM dosyalar ve İÇİ BOŞ tüm klasörler → "İkiz_Gereksiz_Bos_"
   klasörüne TAŞINIR. Gerekçe rapora yazılır.
+- DÖNÜŞTÜRÜLMÜŞ KAYNAK (Rev-5, A2 onayı): Bir kaynağın (pdf, txt, docx, html…)
+  içeriği Bölüm 7 ile .md'ye işlenmiş ve doğrulanmışsa (0 hata kanıtı) orijinal
+  artık ilgili klasörde bir işe YARAMAZ → İkiz_Gereksiz_Bos_'a TAŞINIR
+  (silinmez; rapora gerekçe: "içeriği <yeni .md dosya adı> işlendi").
+  İstisna: OZKAN açıkça "kaynak dosyayı koru" derse kaynak yerinde kalır.
 
 ================================================================
 BÖLÜM 3 — DİL ÇEVİRİSİ   [yalnız Bölüm 1–2 bittikten sonra]
