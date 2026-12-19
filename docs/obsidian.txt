@@ -1,6 +1,7 @@
 ================================================================================
 HYPEORBIT — OBSİDYAN VAULT DÜZEN VE ÇALIŞMA SİSTEMİ (obsidian.txt)
-Tek blok ana dosya · Sürüm 1.1 · 2026-12-19 · Onay: OZKAN ✓ (A2 onayı, 2026-12-19)
+Tek blok ana dosya · Sürüm 1.2 · 2026-12-19 · Onay: OZKAN ✓ (A2 onayı, 2026-12-19)
+v1.2: Dönüştürülmüş kaynak kuralı eklendi (Bölüm 11/2 özeti + standart Rev-5).
 Firma: TozEcoSolutions · Dijital marka: HypeOrbit · Hazırlayan: Agent Luna @tozecosolutions
 ================================================================================
 
@@ -21,12 +22,14 @@ Kaynaklar ve öncelik sırası (çelişkide önceki esastır):
   2) AGENTS-HypeOrbit-Kural-Duzen-V2.txt → ARŞİV (eski sürüm, yeni işte açılmaz).
   3) AGENTS - HYPEORBIT VAULT  SKILL  PR.txt → şablon anahtarı; metni V3'ün
      parçasıdır, dosya yarım kalmıştır; tek başına dayanak yapılmaz.
-  4) VAULT_INTEGRASYON_STANDART_V1.txt (Rev-4) → entegrasyonun 8 bölümünün
+  4) VAULT_INTEGRASYON_STANDART_V1.txt (Rev-5) → entegrasyonun 8 bölümünün
      kaynağı; bu dosyanın Bölüm 11'i ile aynıdır (bilgi tekrarı olmasın diye
      burada özetlenir, uygulamada o dosya okunur). Rev-3 notu: Bölüm 5 şeması
      gerçek vault kökleriyle tamamlandı; V3 kök adı Rev-4 ile hizalandı.
      Rev-4 notu: doğrudan tetikleyici — OZKAN'ın dosya + "obsidian için işle"
      (veya benzeri) talimatı bu 8 bölümü çalıştırır (A2 onayı).
+     Rev-5 notu: dönüştürülmüş kaynak kuralı — .md'ye işlenmiş orijinal
+     (pdf/txt/docx) İkiz_Gereksiz_Bos_'a taşınır, silinmez (A2 onayı).
   5) Bu sohbetin onayları: dil kuralı, kilitli çekirdek ilkeleri, ücretli araç
      çıkarımı, skill havuzu paylaşımı, broker/onay akışı.
 
@@ -311,6 +314,10 @@ BÖLÜM 2 — GEREKSİZ/KIRIK TEMİZLİĞİ (İkiz hariç tüm dosya ve klasörl
   faydasız mı / eksik mi / eski sisteme ait yol mu / içeriği anlaşılmaz mı /
   alakasız mı / yarım-parçalanmış-kırık mı / içi boş klasör mü? → sınıfa giren
   HER ŞEY İkiz_Gereksiz_Bos_'a taşınır, gerekçe rapora yazılır.
+  DÖNÜŞTÜRÜLMÜŞ KAYNAK: kaynağın içeriği .md'ye işlenmiş ve 0 hata ile
+  doğrulanmışsa orijinal ilgili klasörde işe yaramaz → aynı klasöre taşınır
+  ("içeriği <yeni .md> işlendi" gerekçesiyle, silinmez). İstisna: OZKAN
+  açıkça "kaynak dosyayı koru" derse. (Standart Rev-5.)
 BÖLÜM 3 — DİL ÇEVİRİSİ (İkiz hariç): adı ve içeriği Türkçe olmayanlar Türkçeye
   çevrilir; Türkçe olanlar aynen kalır.
 BÖLÜM 4 — KARAKTER DÜZENLEMESİ (aynı kapsam): ü→u ı→i ş→s ö→o ğ→g ç→c
@@ -372,7 +379,7 @@ f) Her aşama audit.jsonl'a yazılır (geri alınamaz kayıt).
 15. ADIM ADIM KONTROL LİSTESİ
 ================================================================================
 A) İLK KURULUM (bir kez):
-  [ ] 1. git pull → repo docs'unda V3 (Rev-5), VAULT_INTEGRASYON_STANDART_V1 (Rev-4), bu dosya.
+  [ ] 1. git pull → repo docs'unda V3 (Rev-5), VAULT_INTEGRASYON_STANDART_V1 (Rev-5), bu dosya.
   [ ] 2. Vault kök yolu doğrula (Obsidian_Vault_Graphify_ozkan tam yolu) → Bölüm 15'e yaz.
   [ ] 3. Salon.md ve 00_Ortak 6 dosyası kökte/mevcut mu? Eksikse şablonlardan üret.
   [ ] 4. folder_tree.json kök yolunu kontrol et.
@@ -396,8 +403,8 @@ C) PERİYODİK (haftalık/olay bazlı):
 ================================================================================
 16. DURUM VE SIRADAKİLER (2026-12-19)
 ================================================================================
-- Tamamlandı: V3 (Rev-5) + protokol + entegrasyon standartları (Rev-4) repoda
-  (PR #10-#19); bu dosya OZKAN onayıyla docs/obsidian.txt oldu (Sürüm 1.1, A2);
+- Tamamlandı: V3 (Rev-5) + protokol + entegrasyon standartları (Rev-5) repoda
+  (PR #10-#20); bu dosya OZKAN onayıyla docs/obsidian.txt oldu (Sürüm 1.2, A2);
   skill havuzu V1+V2+V3 kuruldu (543 kayıt); @ ve /skills testleri GEÇTİ (541/579).
 - Doğrudan tetik aktif: dosya + "obsidian için işle" (veya benzeri) → Bölüm 11'in
   8 bölümü (docs/OPENCODE_AGENTS.md madde 8 + V3 Bölüm 15 DOĞRUDAN TETİK).
