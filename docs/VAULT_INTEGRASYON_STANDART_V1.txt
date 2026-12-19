@@ -1,5 +1,7 @@
-HYPEORBIT — VAULT DOSYA ENTEGRASYON STANDARTI (V1, Rev-2)
+HYPEORBIT — VAULT DOSYA ENTEGRASYON STANDARTI (V1, Rev-3)
 Tek blok GÖREV TANIMI · HypeOfis birimi görevi · OZKAN onayı: 2026-12-19
+Rev-3 (2026-12-19): Bölüm 5 şeması gerçek vault kökleriyle tamamlandı;
+V3 kök adı Rev-4 ile hizalandı (Obsidian_Vault_Graphify_ozkan).
 Bu dosya AGENTS.md'ye YAZILMAZ. Yalnız görev çağrıldığında (yılda ~3-10 kez) okunur.
 Tek doğruluk kaynağı budur; özeti veya kopyası başka yerde yeniden yazılmaz.
 
@@ -102,6 +104,17 @@ BÖLÜM 5 — TÜR KARARI VE SINIFLANDIRMA   [yalnız Bölüm 4 bittikten sonra]
   · 02_Skill (00_Ortak_Skills … 07_Arastirma_Prompt_Skills)
   · 03_Prompt (01_Gorsel_Promptlar, 02_YouTube_Promptlar)
   · 04_n8n (01_Guvenlik_Webhook … 09_Sohbet_Botu_Moderasyon)
+- MEVCUT GERÇEK KÖK LİSTESİ (görev başında folder_tree.json ile doğrulanır;
+  eksik/farklılık rapora yazılır): Salon.md (kökte, tek) · 00_Ortak ·
+  01_Vault · 02_Skill · 03_Prompt · 03_N8n_Workflow · 04_HYPEORBIT_Agentler ·
+  05_HYPEORBIT_DuyguKod · 06_Visuals · 07_HYPEORBIT_Araclar ·
+  08_Technical_SaaS · 09_Proje_Fikirleri · 99_Proje_Dışı
+- UYUM KURALI: V3 şemasında karşılığı olan dosya V3 şemasındaki köke taşınır.
+  Karşılığı OLMAYAN gerçek köklere (03_N8n_Workflow, 04_HYPEORBIT_Agentler …
+  99_Proje_Dışı) ait dosyalar mevcut kökünde kalır; kök/grup adı ve numarası
+  değiştirilmez, yeniden numaralandırılmaz. Numara çelişkilerinde
+  (04_n8n ↔ 03_N8n_Workflow) gerçek vault kökü esastır. Kök/grup adı
+  değişikliği ve yeni kök açma kararı yalnız OZKAN'ındır (V3 Rev-4 esası).
 - Hazır gruplar dışına UYDURMA grup açılmaz; yeni grup ancak gerçek içerik birikince,
   birim içinde numarası tekil olacak şekilde açılır.
 
