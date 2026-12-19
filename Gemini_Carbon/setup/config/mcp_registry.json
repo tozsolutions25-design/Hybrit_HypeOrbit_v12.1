@@ -1,22 +1,63 @@
 {
   "version": "V11",
-  "policy": "Yeni MCP canliya alimi yalnizca OZKAN onayiyla. Iki asama MCP 2026-12-16'da OZKAN tarafindan ONAYLANDI. Uc taraf MCP eklenmemistir.",
+  "policy": "Yeni MCP canliya alimi yalnizca OZKAN onayiyla. Iki asama MCP 2026-12-16'da OZKAN tarafindan ONAYLANDI. Uc taraf MCP eklenmemistir. 2026-12-19: composio ve desktop-commander (2 MCP) OZKAN onayiyla tescil edildi (ONAYLI-20261219); yeni MCP kurulmadi. file-organizer MCP degil SKILL olarak eklendi (core_skills/file-organizer-hypeorbit.md).",
   "servers": [
     {
       "id": "ho-readonly-shared",
       "description": "skills_shared ve mcp klasorlerini salt-okunur sunar",
       "access": "read",
-      "scopes": ["skills_shared", "mcp"],
-      "status": "ACTIVE",
-      "allowed_clients": ["HERMES", "HERMES_DESKTOP", "OPENCODE"]
+      "scopes": [
+        "skills_shared",
+        "mcp"
+      ],
+      "status": "ONAYLI-20261216",
+      "allowed_clients": [
+        "HERMES",
+        "HERMES_DESKTOP",
+        "OPENCODE"
+      ]
     },
     {
       "id": "ho-submit-mailbox",
       "description": "Harici ajanin girdi birakmasi icin tek yazma noktasi",
       "access": "write",
-      "scopes": ["02_MAILBOX_IN", "03_OUTBOX_AJAN"],
-      "status": "ACTIVE",
-      "allowed_clients": ["HERMES_DESKTOP"]
+      "scopes": [
+        "02_MAILBOX_IN",
+        "03_OUTBOX_AJAN"
+      ],
+      "status": "ONAYLI-20261216",
+      "allowed_clients": [
+        "HERMES_DESKTOP"
+      ]
+    },
+    {
+      "id": "composio",
+      "description": "Composio harici uygulama MCP (file-organizer araclari); COMPOSIO_API_KEY ortam degiskeniyle calisir, deger dosyaya yazilmaz",
+      "access": "read",
+      "scopes": [
+        "02_MAILBOX_IN"
+      ],
+      "status": "ONAYLI-20261219",
+      "allowed_clients": [
+        "HERMES",
+        "HERMES_DESKTOP",
+        "OPENCODE"
+      ]
+    },
+    {
+      "id": "desktop-commander",
+      "description": "Yerel dosya + terminal araci (@wonderwhy-er/desktop-commander, npx ile); yazma yalnizca mailbox/outbox kapsami",
+      "access": "write",
+      "scopes": [
+        "02_MAILBOX_IN",
+        "03_OUTBOX_AJAN"
+      ],
+      "status": "ONAYLI-20261219",
+      "allowed_clients": [
+        "HERMES",
+        "HERMES_DESKTOP",
+        "OPENCODE"
+      ]
     }
   ]
 }
