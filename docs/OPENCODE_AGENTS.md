@@ -20,6 +20,11 @@ Sohbette "önce şunu oku, buna göre devam" denirse önce o dosya, sonra bu kur
 6. **Skill/MCP yükleme:** `registry_skills.json` / `mcp_registry.json` değişikliği OZKAN onayı ister.
    Önce "hangi skill'ler/mcp'ler var" diye listele, onay al, sonra yükle; yüklemeden sonra test et.
 7. **Kapanış:** Özet + kullanılan araçlar + hata/çıktı; iş yarıda kaldıysa nerede kaldığını yaz.
+8. **Obsidian/vault entegrasyonu (A2 onayı):** OZKAN bir dosya + "obsidian için işle" (veya "vault için işle", "obsidian'a entegre et", benzeri) verirse
+   iş `docs/VAULT_INTEGRASYON_STANDART_V1.txt` (8 bölüm) ve `docs/obsidian.txt`
+   (şablon) okunarak uygulanır; taşıma onayları (ONAY-1/2) V3 Bölüm 15
+   akışındadır. Bu görev yılda 3-10 kez çağrılır, blok buraya kopyalanmaz —
+   yalnız bu işaret + dosyalar okunur. (OZKAN, 2026-12-19.)
 
 HypeOrbit ilkeleri: ücretsiz ve açık kaynak önceliği · yerel ve tekrarlanabilir kurulum ·
 kanıt ve test · onay kapısı · tek kaynak ve tek kopya.
