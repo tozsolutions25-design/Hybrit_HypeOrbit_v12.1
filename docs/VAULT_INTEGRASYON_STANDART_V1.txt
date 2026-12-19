@@ -7,6 +7,9 @@ Rev-4 (2026-12-19, A2 onayı): doğrudan tetikleyici eklendi — OZKAN'ın dosya
 docs/obsidian.txt.
 Rev-5 (2026-12-19, A2 onayı): Bölüm 2'ye DÖNÜŞTÜRÜLMÜŞ KAYNAK maddesi —
 .md'ye işlenmiş orijinal (pdf/txt/docx) İkiz_Gereksiz_Bos_'a taşınır, silinmez.
+Rev-6 (2026-12-19, A2 onayı): Bölüm 7'ye DÖNÜŞÜM ARAÇLARI — biçim→ücretsiz
+araç eşlemesi docs/obsidian.txt Bölüm 17'de; tek komut kurulum/doğrulama:
+kurulum/VAULT_ARAC_KUR.ps1. Araç eksikse önce kurulur; "okunamad" raporlanır.
 Bu dosya AGENTS.md'ye YAZILMAZ. Yalnız görev çağrıldığında (yılda ~3-10 kez) okunur.
 Tek doğruluk kaynağı budur; özeti veya kopyası başka yerde yeniden yazılmaz.
 
@@ -159,6 +162,10 @@ BÖLÜM 7 — ŞABLONA GÖRE İÇERİK DÜZENLEMESİ   [yalnız Bölüm 6 bittik
     Tür / Hazırlayan — yalnız ALAN ve Tür değişir.
   - Ücretli araç görürsen ücretsiz alternatife ÇEVRİLİR (V3 dönüşüm kuralı).
   - İletişim/kartvizit ve kişisel sosyal medya bilgisi dosyada bırakılmaz.
+- DÖNÜŞÜM ARAÇLARI (Rev-6): biçim→araç eşlemesi docs/obsidian.txt Bölüm 17'de
+  (PDF/DOCX→markitdown, HTML→Pandoc, video→FFmpeg+faster-whisper, görsel/taranmış
+  PDF→Tesseract OCR). Tek komut: kurulum\VAULT_ARAC_KUR.ps1 → rapor TUMU OK
+  olmadan görev başlamaz. Araçla okunamayan içerik "okunamad" yazılır, uydurma yok.
 
 ================================================================
 BÖLÜM 8 — YERLEŞTİRME, REHBER VE BAĞLANTI   [yalnız Bölüm 7 bittikten sonra]
