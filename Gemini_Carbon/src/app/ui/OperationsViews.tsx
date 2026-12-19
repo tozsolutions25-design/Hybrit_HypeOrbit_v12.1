@@ -147,6 +147,9 @@ export function OrdersView({
   const [advOpen, setAdvOpen] = useState(false);
   const [optBusy, setOptBusy] = useState(false);
   const [optNote, setOptNote] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [queued, setQueued] = useState<File[]>([]);
+  const [qNote, setQNote] = useState<{ ok: boolean; msg: string } | null>(null);
+  const qRef = useRef<HTMLInputElement>(null);
   const [folders, setFolders] = useState<string[]>([]);
   const [filterUnit, setFilterUnit] = useState("ALL");
   const [filterStatus, setFilterStatus] = useState("ALL");
@@ -204,6 +207,21 @@ export function OrdersView({
     }
   };
 
+  const enqueue = (list: FileList | File[]) => {
+    const arr = Array.from(list);
+    const big = arr.filter((x) => x.size > 20 * 1024 * 1024).length;
+    const ok = arr.filter((x) => x.size <= 20 * 1024 * 1024);
+    const merged = [...queued, ...ok];
+    const next = merged.slice(0, 12);
+    setQueued(next);
+    if (ok.length || big || merged.length > 12) {
+      setQNote({
+        ok: !big && merged.length <= 12,
+        msg: `${next.length} dosya kuyrukta${big ? ` · ${big} dosya 20 MB sınırını aştı atlandı` : ""}${merged.length > 12 ? ` · ${merged.length - 12} dosya 12 sınırı aşıldı atlandı` : ""}`,
+      });
+    }
+  };
+
   const submit = async () => {
     const params =
       f.kind === "media"
@@ -245,6 +263,16 @@ export function OrdersView({
       setKindTouched(false);
       setOptNote(null);
       setAdvOpen(false);
+      if (r.blocked) {
+        setQNote({ ok: false, msg: "Emir karantinaya alındı — ek dosyalar yüklenmedi." });
+      } else if (queued.length && r.order?.code) {
+        const files = await Promise.all(queued.map((x) => b64FromFile(x)));
+        const up = await run("Ek dosya yükle", "sources", { op: "upload", code: r.order.code, files });
+        if (up) {
+          setQueued([]);
+          setQNote({ ok: true, msg: `${files.length} dosya → 02_MAILBOX_IN/projeler/${r.order.code} yüklendi (kartın Kaynaklar alanında görünür).` });
+        }
+      }
     }
   };
 
@@ -322,10 +350,54 @@ export function OrdersView({
             </div>
           </div>
 
-          <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-3">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
-              <Paperclip className="h-3.5 w-3.5 text-sky-300" /> Kaynaklar (opsiyonel)
+          <div
+            className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-3"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (e.dataTransfer.files?.length) enqueue(e.dataTransfer.files);
+            }}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+                <Paperclip className="h-3.5 w-3.5 text-sky-300" /> Kaynaklar (opsiyonel)
+              </div>
+              <button
+                type="button"
+                onClick={() => qRef.current?.click()}
+                className="flex cursor-pointer items-center gap-1 rounded-md border border-sky-400/30 bg-sky-500/10 px-2 py-0.5 text-[10px] font-semibold text-sky-200 transition hover:bg-sky-500/20"
+              >
+                <Paperclip className="h-3 w-3" /> Dosya ekle
+              </button>
+              <input
+                ref={qRef}
+                type="file"
+                multiple
+                className="hidden"
+                onChange={(e) => {
+                  if (e.target.files?.length) enqueue(e.target.files);
+                  e.target.value = "";
+                }}
+              />
             </div>
+            {queued.length > 0 && (
+              <div className="flex flex-wrap gap-1">
+                {queued.map((x, i) => (
+                  <span key={`${x.name}-${i}`} className="flex items-center gap-1 rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] text-sky-200">
+                    {x.name}
+                    <button
+                      type="button"
+                      className="cursor-pointer text-sky-400 hover:text-rose-300"
+                      onClick={() => setQueued(queued.filter((_, j) => j !== i))}
+                      title="Kuyruktan çıkar"
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+            {qNote && <p className={`text-[10px] ${qNote.ok ? "text-emerald-300" : "text-rose-300"}`}>{qNote.ok ? "✓ " : "✗ "}{qNote.msg}</p>}
             <textarea
               className={`${inputCls} h-14 resize-none py-1.5 text-xs`}
               placeholder={"Kaynak URL — her satıra bir tane: https://…"}
@@ -341,8 +413,9 @@ export function OrdersView({
               ))}
             </select>
             <p className="text-[10px] leading-relaxed text-slate-500">
-              Dosyaları emir gönderildikten sonra kartın <b className="text-slate-400">Kaynaklar</b> alanına sürükleyebilir veya masaüstü
-              <b className="text-slate-400"> Posta Kutusu</b> kısayoluyla klasöre kopyalayıp <b className="text-slate-400">TARA</b> ile kaydedebilirsin.
+              Seçtiğin dosyalar (20 MB sınırına kadar, en fazla 12) <b className="text-slate-400">emir gönderilince otomatik yüklenir</b> →
+              02_MAILBOX_IN/projeler/&lt;emir&gt;. Ayrıca kartın <b className="text-slate-400">Kaynaklar</b> alanına sürebilir veya masaüstü
+              <b className="text-slate-400"> Posta Kutusu</b> kısayoluyla kopyalayıp <b className="text-slate-400">TARA</b> ile kaydedebilirsin.
             </p>
           </div>
 

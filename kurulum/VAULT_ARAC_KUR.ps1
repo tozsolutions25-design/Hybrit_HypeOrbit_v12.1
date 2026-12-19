@@ -1,17 +1,13 @@
 <#
- VAULT_ARAC_KUR.ps1 -- HypeOrbit vault donusum arac zinciri:
+ VAULT_ARAC_KUR.ps1 -- HypeOrbit vault donusum arac zinciri v2:
    tek seferde DOGRULA -> eksikleri INDIR/KUR -> surum kanitiyla RAPORLA.
  Kullanim (MONSTER, YONETICI penceresi):
    powershell -NoProfile -ExecutionPolicy Bypass -File .\VAULT_ARAC_KUR.ps1
- Kapsam (hepsi ucretsiz / acik kaynak, 2026-12-19 dogrulandi):
-   FFmpeg      : video -> ses (Gyan.FFmpeg, winget)
-   Pandoc      : HTML/DOCX -> Markdown (Pandoc.Pandoc, winget)
-   Tesseract   : taranmis PDF / gorsel OCR -> metin (UB-Mannheim.TesseractOCR + tur/eng)
-   Obsidian    : vault uygulamasi (Obsidian.Obsidian, winget)
-   Python+venv : C:\HYPEORBIT_System\tools\venv icine
-                 markitdown[pdf,docx,pptx,xls]  (MIT) -> PDF/DOCX/PPTX/XLSX -> MD
-                 faster-whisper                 (MIT) -> video/ses transkript -> MD
-   Graphify    : vault icinde kurulu mu TEYIT (kurulumu elle; varsayim uydurulmaz)
+ v2 (2026-12-19): bozuk py launcher tespiti (surum string'i zorunlu), winget
+   ciktisi hata raporuna yazilir, --disable-interactivity, python kurulum tekrari.
+ Kapsam (hepsi ucretsiz / acik kaynak):
+   FFmpeg / Pandoc / TesseractOCR(+tur,eng) / Obsidian / Python+venv
+   (markitdown[pdf,docx,pptx,xls] + faster-whisper) / Graphify teyit.
  Cikti : ARAC | DURUM | SURUM tablosu + C:\HYPEORBIT_System\tools\VAULT_ARAC_KUR_RAPOR.txt
  Kural : TUMU OK degilse vault entegrasyon gorevine BASLANMAZ (docs/obsidian.txt Bolum 17).
 #>
@@ -21,6 +17,7 @@ $venvDir   = Join-Path $toolsRoot 'venv'
 $report    = Join-Path $toolsRoot 'VAULT_ARAC_KUR_RAPOR.txt'
 $stamp     = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
 $rows      = New-Object System.Collections.ArrayList
+$script:wlog = @()
 
 function Add-Row([string]$name, [string]$state, [string]$ver) {
   [void]$rows.Add([pscustomobject]@{ ARAC = $name; DURUM = $state; SURUM = $ver })
@@ -38,8 +35,10 @@ function Get-FirstLine([string]$cmd, [string[]]$argList) {
 }
 function Install-WingetPkg([string]$id) {
   if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { return $false }
-  winget install --id $id -e --accept-source-agreements --accept-package-agreements --silent | Out-Null
+  $out = winget install --id $id -e --disable-interactivity --accept-source-agreements --accept-package-agreements 2>&1 | Out-String
   Refresh-Path
+  $script:wlog += ("[" + $id + "] " + (($out -replace '\s+',' ').Trim()))
+  if ($script:wlog.Count -gt 6) { $script:wlog = $script:wlog[-6..-1] }
   return ($LASTEXITCODE -eq 0)
 }
 
@@ -55,7 +54,7 @@ if (-not $wingetOk) {
 
 # ---- 1) FFmpeg (video -> ses) ----
 $ffmpeg = Get-Command ffmpeg -ErrorAction SilentlyContinue
-if (-not $ffmpeg) { if ($wingetOk) { [void](Install-WingetPkg 'Gyan.FFmpeg'); $ffmpeg = Get-Command ffmpeg -ErrorAction SilentlyContinue } }
+if (-not $ffmpeg) { if ($wingetOk) { [void](Install-WingetPkg 'Gyan.FFmpeg'); Refresh-Path; $ffmpeg = Get-Command ffmpeg -ErrorAction SilentlyContinue } }
 if ($ffmpeg) { Add-Row 'FFmpeg' 'OK' (Get-FirstLine 'ffmpeg' @('-version')) } else { Add-Row 'FFmpeg' 'EKSIK' 'winget install --id Gyan.FFmpeg -e' }
 
 # ---- 2) Pandoc (HTML/DOCX -> MD) ----
@@ -92,21 +91,31 @@ if (-not $obs -and $wingetOk) { [void](Install-WingetPkg 'Obsidian.Obsidian'); R
 if ($obs) { Add-Row 'Obsidian' 'OK' $obs } else { Add-Row 'Obsidian' 'EKSIK' 'winget install --id Obsidian.Obsidian -e' }
 
 # ---- 5) Python + venv (markitdown, faster-whisper) ----
-$py = Get-Command py -ErrorAction SilentlyContinue
-if (-not $py) { $py = Get-Command python -ErrorAction SilentlyContinue }
-if (-not $py -and $wingetOk) {
-  [void](Install-WingetPkg 'Python.Python.3.12'); Refresh-Path
-  $py = Get-Command py -ErrorAction SilentlyContinue
-  if (-not $py) { $py = Get-Command python -ErrorAction SilentlyContinue }
+# v2: surum string'i donmeyen bozuk py launcher KABUL EDILMEZ; python'a dusulur,
+# o da yoksa/bozuksa winget ile Python 3.12 kurulur ve tekrar denenir.
+function Find-Python {
+  $c1 = Get-Command py -ErrorAction SilentlyContinue
+  if ($c1) {
+    $v = Get-FirstLine $c1.Source @('-3','--version')
+    if ($v -like 'Python*') { return @{ Cmd = $c1.Source; Args = @('-3'); Ver = $v } }
+  }
+  $c2 = Get-Command python -ErrorAction SilentlyContinue
+  if ($c2) {
+    $v = Get-FirstLine $c2.Source @('--version')
+    if ($v -like 'Python*') { return @{ Cmd = $c2.Source; Args = @(); Ver = $v } }
+  }
+  return $null
 }
-if ($py) {
-  $pyName = $py.Source
-  if ((Split-Path $pyName -Leaf) -ieq 'py.exe') { $pyArgs = @('-3') } else { $pyArgs = @() }
-  Add-Row 'Python' 'OK' (Get-FirstLine $pyName ($pyArgs + @('--version')))
-
+$pyInfo = Find-Python
+if (-not $pyInfo -and $wingetOk) {
+  [void](Install-WingetPkg 'Python.Python.3.12'); Refresh-Path
+  $pyInfo = Find-Python
+}
+if ($pyInfo) {
+  Add-Row 'Python' 'OK' $pyInfo.Ver
   $venvPython = Join-Path $venvDir 'Scripts\python.exe'
   if (-not (Test-Path $venvPython)) {
-    & $pyName ($pyArgs + @('-m','venv',$venvDir)) | Out-Null
+    & $pyInfo.Cmd ($pyInfo.Args + @('-m','venv',$venvDir)) | Out-Null
   }
   if (Test-Path $venvPython) {
     $pip = Join-Path $venvDir 'Scripts\pip.exe'
@@ -117,12 +126,12 @@ if ($py) {
     if ($mdVer) { Add-Row 'markitdown (PDF/DOCX->MD)' 'OK' $mdVer } else { Add-Row 'markitdown (PDF/DOCX->MD)' 'EKSIK' 'pip install markitdown[pdf,docx,pptx,xls]' }
     if ($fwVer) { Add-Row 'faster-whisper (video->MD)' 'OK' $fwVer } else { Add-Row 'faster-whisper (video->MD)' 'EKSIK' 'pip install faster-whisper' }
   } else {
-    Add-Row 'venv' 'EKSIK' $venvDir
+    Add-Row 'venv' 'EKSIK' ($venvDir + ' | venv kurulamadi (python: ' + $pyInfo.Cmd + ')')
     Add-Row 'markitdown (PDF/DOCX->MD)' 'EKSIK' 'venv kurulamadi'
     Add-Row 'faster-whisper (video->MD)' 'EKSIK' 'venv kurulamadi'
   }
 } else {
-  Add-Row 'Python' 'EKSIK' 'winget install --id Python.Python.3.12 -e'
+  Add-Row 'Python' 'EKSIK' 'calisan python yok - winget install --id Python.Python.3.12 -e'
   Add-Row 'markitdown (PDF/DOCX->MD)' 'EKSIK' 'Python gerekli'
   Add-Row 'faster-whisper (video->MD)' 'EKSIK' 'Python gerekli'
 }
@@ -143,9 +152,9 @@ if ($vault) {
   if ((Test-Path $obsDir) -and $graphMarker) {
     Add-Row 'Vault + Graphify' 'OK' $vault
   } elseif (Test-Path $obsDir) {
-    Add-Row 'Vault + Graphify' 'ELLE' ($vault + ' | .obsidian var, Graphify isareti yok - elle teyit')
+    Add-Row 'Vault + Graphify' 'ELLE' ($vault + ' | .obsidian var, Graphify isareti yok - Obsidian icinde Graphify eklentisi acik mi bak')
   } else {
-    Add-Row 'Vault + Graphify' 'ELLE' ($vault + ' | .obsidian yok - vault acilmis mi bak')
+    Add-Row 'Vault + Graphify' 'ELLE' ($vault + ' | .obsidian YOK - Obsidian ile klasoru "Open folder as vault" ac (ilk acilista .obsidian olusur)')
   }
 } else {
   Add-Row 'Vault + Graphify' 'ELLE' 'vault yolu bulunamadi - folder_tree.json ile gorev basinda dogrula'
@@ -154,7 +163,7 @@ if ($vault) {
 # ---- RAPOR ----
 Refresh-Path
 $lines = @()
-$lines += 'VAULT_ARAC_KUR RAPORU  ' + $stamp
+$lines += 'VAULT_ARAC_KUR RAPORU (v2)  ' + $stamp
 $lines += ('-' * 72)
 foreach ($r in $rows) { $lines += ('{0,-32} {1,-7} {2}' -f $r.ARAC, $r.DURUM, $r.SURUM) }
 $lines += ('-' * 72)
@@ -164,11 +173,16 @@ if ($missing.Count -eq 0) {
 } else {
   $lines += ('SONUC: ' + $missing.Count + ' arac eksik -> komut satirlarini uygula, sonra tekrar calistir.')
 }
+if ($script:wlog.Count -gt 0) {
+  $lines += 'WINGET LOG (son denemeler):'
+  foreach ($w in $script:wlog) { $lines += ('  ' + $w) }
+}
 $lines += 'Not: faster-whisper ilk transkriptte modeli indirir (varsayilan small ~460MB).'
 $lines += 'Not: OCR metin veremezse "okunamad" yazilir; tahmin/uydurma YASAKTIR.'
 $lines | Set-Content -Path $report -Encoding UTF8
 
 Write-Host ''
 $rows | Format-Table -AutoSize | Out-String | Write-Host
+if ($script:wlog.Count -gt 0) { Write-Host 'WINGET LOG:'; $script:wlog | ForEach-Object { Write-Host ('  ' + $_) } }
 Write-Host ('RAPOR: ' + $report)
 if ($missing.Count -eq 0) { Write-Host 'SONUC: TUMU OK'; exit 0 } else { Write-Host 'SONUC: EKSIK VAR - tekrar calistir'; exit 1 }
