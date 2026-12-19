@@ -1,7 +1,9 @@
 ================================================================================
 HYPEORBIT — OBSİDYAN VAULT DÜZEN VE ÇALIŞMA SİSTEMİ (obsidian.txt)
-Tek blok ana dosya · Sürüm 1.2 · 2026-12-19 · Onay: OZKAN ✓ (A2 onayı, 2026-12-19)
+Tek blok ana dosya · Sürüm 1.3 · 2026-12-19 · Onay: OZKAN ✓ (A2 onayı, 2026-12-19)
 v1.2: Dönüştürülmüş kaynak kuralı eklendi (Bölüm 11/2 özeti + standart Rev-5).
+v1.3: Dönüşüm araç zinciri eklendi (Bölüm 17 + kurulum/VAULT_ARAC_KUR.ps1,
+      standart Rev-6) — PDF/HTML/video/görsel → .md için ücretsiz araçlar.
 Firma: TozEcoSolutions · Dijital marka: HypeOrbit · Hazırlayan: Agent Luna @tozecosolutions
 ================================================================================
 
@@ -22,7 +24,7 @@ Kaynaklar ve öncelik sırası (çelişkide önceki esastır):
   2) AGENTS-HypeOrbit-Kural-Duzen-V2.txt → ARŞİV (eski sürüm, yeni işte açılmaz).
   3) AGENTS - HYPEORBIT VAULT  SKILL  PR.txt → şablon anahtarı; metni V3'ün
      parçasıdır, dosya yarım kalmıştır; tek başına dayanak yapılmaz.
-  4) VAULT_INTEGRASYON_STANDART_V1.txt (Rev-5) → entegrasyonun 8 bölümünün
+  4) VAULT_INTEGRASYON_STANDART_V1.txt (Rev-6) → entegrasyonun 8 bölümünün
      kaynağı; bu dosyanın Bölüm 11'i ile aynıdır (bilgi tekrarı olmasın diye
      burada özetlenir, uygulamada o dosya okunur). Rev-3 notu: Bölüm 5 şeması
      gerçek vault kökleriyle tamamlandı; V3 kök adı Rev-4 ile hizalandı.
@@ -30,6 +32,8 @@ Kaynaklar ve öncelik sırası (çelişkide önceki esastır):
      (veya benzeri) talimatı bu 8 bölümü çalıştırır (A2 onayı).
      Rev-5 notu: dönüştürülmüş kaynak kuralı — .md'ye işlenmiş orijinal
      (pdf/txt/docx) İkiz_Gereksiz_Bos_'a taşınır, silinmez (A2 onayı).
+     Rev-6 notu: dönüşüm araçları — biçim→ücretsiz araç eşlemesi Bölüm 17'de,
+     tek komut kurulum/VAULT_ARAC_KUR.ps1 (A2 onayı).
   5) Bu sohbetin onayları: dil kuralı, kilitli çekirdek ilkeleri, ücretli araç
      çıkarımı, skill havuzu paylaşımı, broker/onay akışı.
 
@@ -301,7 +305,7 @@ Gelen dosya (PDF/DOCX/transkript/her) bir yere düşer:
 
 ================================================================================
 11. DOSYA ENTEGRASYONUNUN 8 BÖLÜMÜ (sıra zorunlu; kaynak:
-VAULT_INTEGRASYON_STANDART_V1.txt Rev-4 — burada özet, uygulamada o dosya okunur)
+VAULT_INTEGRASYON_STANDART_V1.txt Rev-6 — burada özet, uygulamada o dosya okunur)
 ================================================================================
 Çalışma alanı: Obsidian_Vault_Graphify_ozkan ve içindeki eski / yeni düzenlenmiş /
 düzenlenecek klasörleri. Kök yol görev başında OZKAN'dan bir kez doğrulanır.
@@ -379,7 +383,10 @@ f) Her aşama audit.jsonl'a yazılır (geri alınamaz kayıt).
 15. ADIM ADIM KONTROL LİSTESİ
 ================================================================================
 A) İLK KURULUM (bir kez):
-  [ ] 1. git pull → repo docs'unda V3 (Rev-5), VAULT_INTEGRASYON_STANDART_V1 (Rev-5), bu dosya.
+  [ ] 0. VAULT_ARAC_KUR.ps1 çalıştır (Bölüm 17) → rapor: TUMU OK
+         (FFmpeg · Pandoc · Tesseract+tur · Obsidian · Python+markitdown+
+         faster-whisper · Graphify teyidi). Eksik varsa görev başlamaz.
+  [ ] 1. git pull → repo docs'unda V3 (Rev-5), VAULT_INTEGRASYON_STANDART_V1 (Rev-6), bu dosya.
   [ ] 2. Vault kök yolu doğrula (Obsidian_Vault_Graphify_ozkan tam yolu) → Bölüm 15'e yaz.
   [ ] 3. Salon.md ve 00_Ortak 6 dosyası kökte/mevcut mu? Eksikse şablonlardan üret.
   [ ] 4. folder_tree.json kök yolunu kontrol et.
@@ -403,8 +410,9 @@ C) PERİYODİK (haftalık/olay bazlı):
 ================================================================================
 16. DURUM VE SIRADAKİLER (2026-12-19)
 ================================================================================
-- Tamamlandı: V3 (Rev-5) + protokol + entegrasyon standartları (Rev-5) repoda
-  (PR #10-#20); bu dosya OZKAN onayıyla docs/obsidian.txt oldu (Sürüm 1.2, A2);
+- Tamamlandı: V3 (Rev-5) + protokol + entegrasyon standartları (Rev-6) repoda
+  (PR #10-#21); bu dosya OZKAN onayıyla docs/obsidian.txt oldu (Sürüm 1.3, A2);
+  dönüşüm araç zinciri + tek komut kurulum (Bölüm 17, VAULT_ARAC_KUR.ps1);
   skill havuzu V1+V2+V3 kuruldu (543 kayıt); @ ve /skills testleri GEÇTİ (541/579).
 - Doğrudan tetik aktif: dosya + "obsidian için işle" (veya benzeri) → Bölüm 11'in
   8 bölümü (docs/OPENCODE_AGENTS.md madde 8 + V3 Bölüm 15 DOĞRUDAN TETİK).
@@ -412,6 +420,42 @@ C) PERİYODİK (haftalık/olay bazlı):
   GSC anahtarı · drop/attachment bug teşhisi (3 soru) · ilk gerçek dosya testi.
 - Kuyruk: GAMER 720p mockup → onay → 1080p/2K · bölüm-5 çalışma saatleri ·
   2000 dosya (Bölüm 16) · hopyuk/promo · kilitli çekirdek taslağı · GAMER kurulumu + V4.
+
+================================================================================
+17. DÖNÜŞÜM ARAÇ ZİNCİRİ (biçim → ücretsiz araç → .md; tek seferde kurulum)
+================================================================================
+Tek komut (MONSTER, yönetici penceresi; A2 onayı):
+  powershell -NoProfile -ExecutionPolicy Bypass -File kurulum\VAULT_ARAC_KUR.ps1
+→ eksikleri indirir/kurar, ARAC|DURUM|SURUM raporu yazar
+  (C:\HYPEORBIT_System\tools\VAULT_ARAC_KUR_RAPOR.txt).
+Kural: rapor TUMU OK değilse entegrasyon görevine BAŞLANMAZ.
+Araç yoksa önce kurulur; araçla okunamayan içerik "okunamad" raporlanır,
+tahmin/uydurma YASAK.
+
+Biçim → araç eşlemesi (hepsi ücretsiz/açık kaynak, 2026-12-19 doğrulandı):
+  PDF (metin katmanlı)   → markitdown 0.1.10 (MIT)        → .md
+  PDF (taranmış/görsel)  → Tesseract OCR (tur+eng dil)    → metin → .md
+  DOCX/PPTX/XLSX/CSV     → markitdown (MIT)               → .md
+  HTML                   → Pandoc -t gfm                  → .md
+  Video                  → FFmpeg (ses çıkar) + faster-whisper 1.2.1 (MIT)
+                           → zaman damgalı transkript      → .md
+  Görsel (ekran görüntüsü, foto, grafik) → Tesseract OCR (tur+eng) → metin → .md
+  TXT/MD                 → doğrudan (yalnız düzen + başlık bloğu)
+  Seste/metinde adı geçen araç → ücretsiz alternatife çevrilir (Bölüm 7).
+
+Kurulum bileşenleri (VAULT_ARAC_KUR.ps1 ne yapar):
+  winget: Gyan.FFmpeg · Pandoc.Pandoc · UB-Mannheim.TesseractOCR (+tur/eng
+  traineddata indirir) · Obsidian.Obsidian · Python.Python.3.12
+  venv  : C:\HYPEORBIT_System\tools\venv → markitdown[pdf,docx,pptx,xls] +
+          faster-whisper (pip)
+  teyit : Graphify vault içinde kurulu mu bakar (bulamazsa ELLE yazar,
+  uydurma kurulum yapmaz); vault yolu folder_tree.json ile görev başında doğrulanır.
+Notlar:
+- faster-whisper ilk transkriptte modeli indirir (varsayılan small ~460MB);
+  Türkçe isabetini artırmak istenirse medium/large-v3 OZKAN onayıyla seçilir.
+- OCR metin veremezse dosya "okunamad" notuyla rapora düşer; içerik uydurulmaz.
+- Araç sürümü değişirse önce bu dosya (Bölüm 17) güncellenir, sonra kurulum
+  scripti; değişiklikte tarih/sürüm notu (tek doğruluk kaynağı).
 
 SON — Bu dosya OZKAN incelemesinden sonra kesinleşir; değişiklik tarih/sürüm
 notuyla ve onayla yapılır. Çelişkide V3 esastır.
