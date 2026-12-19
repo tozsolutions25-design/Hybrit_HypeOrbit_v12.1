@@ -1,9 +1,11 @@
 ================================================================================
 HYPEORBIT — OBSİDYAN VAULT DÜZEN VE ÇALIŞMA SİSTEMİ (obsidian.txt)
-Tek blok ana dosya · Sürüm 1.3 · 2026-12-19 · Onay: OZKAN ✓ (A2 onayı, 2026-12-19)
+Tek blok ana dosya · Sürüm 1.4 · 2026-12-19 · Onay: OZKAN ✓ (A2 onayı, 2026-12-19)
 v1.2: Dönüştürülmüş kaynak kuralı eklendi (Bölüm 11/2 özeti + standart Rev-5).
 v1.3: Dönüşüm araç zinciri eklendi (Bölüm 17 + kurulum/VAULT_ARAC_KUR.ps1,
       standart Rev-6) — PDF/HTML/video/görsel → .md için ücretsiz araçlar.
+v1.4: Ücretli→ücretsiz eşleme tablosu + kara liste eklendi (Bölüm 18,
+      standart Rev-7, V3 Rev-6).
 Firma: TozEcoSolutions · Dijital marka: HypeOrbit · Hazırlayan: Agent Luna @tozecosolutions
 ================================================================================
 
@@ -24,7 +26,7 @@ Kaynaklar ve öncelik sırası (çelişkide önceki esastır):
   2) AGENTS-HypeOrbit-Kural-Duzen-V2.txt → ARŞİV (eski sürüm, yeni işte açılmaz).
   3) AGENTS - HYPEORBIT VAULT  SKILL  PR.txt → şablon anahtarı; metni V3'ün
      parçasıdır, dosya yarım kalmıştır; tek başına dayanak yapılmaz.
-  4) VAULT_INTEGRASYON_STANDART_V1.txt (Rev-6) → entegrasyonun 8 bölümünün
+  4) VAULT_INTEGRASYON_STANDART_V1.txt (Rev-7) → entegrasyonun 8 bölümünün
      kaynağı; bu dosyanın Bölüm 11'i ile aynıdır (bilgi tekrarı olmasın diye
      burada özetlenir, uygulamada o dosya okunur). Rev-3 notu: Bölüm 5 şeması
      gerçek vault kökleriyle tamamlandı; V3 kök adı Rev-4 ile hizalandı.
@@ -34,6 +36,8 @@ Kaynaklar ve öncelik sırası (çelişkide önceki esastır):
      (pdf/txt/docx) İkiz_Gereksiz_Bos_'a taşınır, silinmez (A2 onayı).
      Rev-6 notu: dönüşüm araçları — biçim→ücretsiz araç eşlemesi Bölüm 17'de,
      tek komut kurulum/VAULT_ARAC_KUR.ps1 (A2 onayı).
+     Rev-7 notu: ücretli→ücretsiz eşleme tablosu + kara liste Bölüm 18'de
+     (A2 onayı).
   5) Bu sohbetin onayları: dil kuralı, kilitli çekirdek ilkeleri, ücretli araç
      çıkarımı, skill havuzu paylaşımı, broker/onay akışı.
 
@@ -305,7 +309,7 @@ Gelen dosya (PDF/DOCX/transkript/her) bir yere düşer:
 
 ================================================================================
 11. DOSYA ENTEGRASYONUNUN 8 BÖLÜMÜ (sıra zorunlu; kaynak:
-VAULT_INTEGRASYON_STANDART_V1.txt Rev-6 — burada özet, uygulamada o dosya okunur)
+VAULT_INTEGRASYON_STANDART_V1.txt Rev-7 — burada özet, uygulamada o dosya okunur)
 ================================================================================
 Çalışma alanı: Obsidian_Vault_Graphify_ozkan ve içindeki eski / yeni düzenlenmiş /
 düzenlenecek klasörleri. Kök yol görev başında OZKAN'dan bir kez doğrulanır.
@@ -386,7 +390,7 @@ A) İLK KURULUM (bir kez):
   [ ] 0. VAULT_ARAC_KUR.ps1 çalıştır (Bölüm 17) → rapor: TUMU OK
          (FFmpeg · Pandoc · Tesseract+tur · Obsidian · Python+markitdown+
          faster-whisper · Graphify teyidi). Eksik varsa görev başlamaz.
-  [ ] 1. git pull → repo docs'unda V3 (Rev-5), VAULT_INTEGRASYON_STANDART_V1 (Rev-6), bu dosya.
+  [ ] 1. git pull → repo docs'unda V3 (Rev-6), VAULT_INTEGRASYON_STANDART_V1 (Rev-7), bu dosya.
   [ ] 2. Vault kök yolu doğrula (Obsidian_Vault_Graphify_ozkan tam yolu) → Bölüm 15'e yaz.
   [ ] 3. Salon.md ve 00_Ortak 6 dosyası kökte/mevcut mu? Eksikse şablonlardan üret.
   [ ] 4. folder_tree.json kök yolunu kontrol et.
@@ -406,13 +410,15 @@ C) PERİYODİK (haftalık/olay bazlı):
   [ ] Kilitli alan (Salon/00_Ortak) fark raporu: agentlar fark görürse üzerine yazmaz, raporlar.
   [ ] Sürüm satırları ve revizyon kuyruğu kontrolü.
   [ ] Panel Çıktılar'dan yeni çıktıların önizlemesi.
+  [ ] Yeni ücretli araç/öneri çıkarsa Bölüm 18 tablosuna bak; karşılık yoksa
+      araştır → OZKAN onayı → ilgili şablona (Prompt/Skill/n8n/Tools) entegre et.
 
 ================================================================================
 16. DURUM VE SIRADAKİLER (2026-12-19)
 ================================================================================
-- Tamamlandı: V3 (Rev-5) + protokol + entegrasyon standartları (Rev-6) repoda
-  (PR #10-#21); bu dosya OZKAN onayıyla docs/obsidian.txt oldu (Sürüm 1.3, A2);
-  dönüşüm araç zinciri + tek komut kurulum (Bölüm 17, VAULT_ARAC_KUR.ps1);
+- Tamamlandı: V3 (Rev-6) + protokol + entegrasyon standartları (Rev-7) repoda
+  (PR #10-#22); bu dosya OZKAN onayıyla docs/obsidian.txt oldu (Sürüm 1.4, A2);
+  dönüşüm araç zinciri (Bölüm 17) + ücretli→ücretsiz eşleme (Bölüm 18);
   skill havuzu V1+V2+V3 kuruldu (543 kayıt); @ ve /skills testleri GEÇTİ (541/579).
 - Doğrudan tetik aktif: dosya + "obsidian için işle" (veya benzeri) → Bölüm 11'in
   8 bölümü (docs/OPENCODE_AGENTS.md madde 8 + V3 Bölüm 15 DOĞRUDAN TETİK).
@@ -456,6 +462,43 @@ Notlar:
 - OCR metin veremezse dosya "okunamad" notuyla rapora düşer; içerik uydurulmaz.
 - Araç sürümü değişirse önce bu dosya (Bölüm 17) güncellenir, sonra kurulum
   scripti; değişiklikte tarih/sürüm notu (tek doğruluk kaynağı).
+
+================================================================================
+18. ÜCRETLİ SİSTEM → EN İYİ ÜCRETSİZ AÇIK KAYNAK EŞLEMESİ (2026-12-19)
+================================================================================
+KURAL: Bir dosyada, şablonda, promptta, skill'de, n8n akışında veya tools
+dosyasında adı geçen durum/araç ÜCRETLİ (ücretli API/kısıtlı katman) ise:
+  1) Önce bu tablo okunur; karşılığı varsa O kullanılır.
+  2) Yoksa araştırılır: aynı işi yapan EN BAŞARILI kaliteli ücretsiz açık kaynak
+     bulunur, OZKAN'a sunulur; onayla birlikte ilgili dosyaya işlenir.
+  3) Uydurma eşleşme YASAK; karşılık bulunamazsa "Eksikler" bölümüne yazılır.
+  4) KARA LİSTE (önceden reddedildi, kullanılmaz): Postiz · Firecrawl ·
+     OpenMontage · VideoLingo · HyperFrames — istek gelse bile OZKAN'a sorulur.
+ENTEGRASYON YERİ: prompt ise Sablon_Prompt, skill ise Sablon_Skill, n8n ise
+Sablon_n8n, tools ise birim altı araç alanı — başlık bloğu (Bölüm 6) + gerçek
+bağlantı (Bölüm 7) zorunlu; eşleşme ilgili tür dosyaya böyle yazılır.
+
+DOĞRULANMIŞ EŞLEME TABLOSU (lisans/sürüm canlı kontrol: 2026-12-19):
+  Alan (iş)              | Ücretli/kısıtlı (kullanılmaz)   | Ücretsiz açık kaynak karşılığı                | Nereye
+  -----------------------|----------------------------------|-----------------------------------------------|------------------
+  Web kazıma / arama     | Firecrawl (kara liste)           | Crawl4AI 0.9.6 (Apache-2.0)                   | Tools / Skill
+  Sosyal medya planlama  | Postiz (kara liste)              | Mixpost (AGPL, self-hosted, 4k★)              | n8n / Tools
+  Video montaj           | OpenMontage (kara liste)         | FFmpeg + MoviePy 2.2.1 (MIT)                  | Tools / GAMER
+  Altyazı + dakikalama   | VideoLingo (kara liste)          | faster-whisper 1.2.1 (MIT) + WhisperX (BSD)  | Tools / Skill
+  Video kare/efekt zinciri | HyperFrames (kara liste)       | FFmpeg + MoviePy (GAMER'da)                   | GAMER
+  Metin LLM (ücretli API)| GPT/Claude/Gemini ücretli API'leri | Ollama + yerel açık kaynak model (V3 kuralı) | Skill / Prompt
+  Görsel üretim          | Midjourney / DALL·E ücretli     | ComfyUI + Z-Image / FLUX-schnell (açık ağırlık) | GAMER (kurulu)
+  Video üretim           | Runway / Sora ücretli           | LTX2.5 (+ Wan, açık ağırlıklar)               | GAMER (kurulu)
+  Seslendirme (TTS)      | ElevenLabs ücretli              | Piper (MIT, yerel, 11k★)                      | Tools / Skill
+  SEO sıralama takibi    | ücretli takip panellereri       | SerpBear (MIT) + GSC API (ücretsiz)           | Tools
+  Analitik               | ücretli analitik katmanları     | Umami (MIT, self-hosted, 41k★)                | n8n / Tools
+  Otomasyon              | Zapier / Make ücretli           | n8n SELF-HOSTED (zaten kurulu)                | n8n (zaten)
+  Not / doküman          | Notion ücretli                  | Obsidian vault (zaten)                        | Vault (zaten)
+Notlar:
+- n8n bulut değil, self-hosted kullanılır; ücretsiz sürüm yeterlidir.
+- Tablo onayla büyür: yeni eşleşme OZKAN onayından sonra bu satırlara eklenir.
+- Ücretli görülen araç tabloda yoksa görev DURUR, araştırılır, OZKAN'a sunulur
+  (uydurma yok; Bölüm 17'deki "okunamad" kuralı gibi).
 
 SON — Bu dosya OZKAN incelemesinden sonra kesinleşir; değişiklik tarih/sürüm
 notuyla ve onayla yapılır. Çelişkide V3 esastır.
