@@ -1,7 +1,10 @@
-HYPEORBIT — VAULT DOSYA ENTEGRASYON STANDARTI (V1, Rev-3)
+HYPEORBIT — VAULT DOSYA ENTEGRASYON STANDARTI (V1, Rev-4)
 Tek blok GÖREV TANIMI · HypeOfis birimi görevi · OZKAN onayı: 2026-12-19
 Rev-3 (2026-12-19): Bölüm 5 şeması gerçek vault kökleriyle tamamlandı;
 V3 kök adı Rev-4 ile hizalandı (Obsidian_Vault_Graphify_ozkan).
+Rev-4 (2026-12-19, A2 onayı): doğrudan tetikleyici eklendi — OZKAN'ın dosya +
+"obsidian için işle" (veya benzeri) talimatı bu 8 bölümü çalıştırır; şablon
+docs/obsidian.txt.
 Bu dosya AGENTS.md'ye YAZILMAZ. Yalnız görev çağrıldığında (yılda ~3-10 kez) okunur.
 Tek doğruluk kaynağı budur; özeti veya kopyası başka yerde yeniden yazılmaz.
 
@@ -20,9 +23,15 @@ DAYANAK DOSYALAR (aynı klasörde):
 - KALICI STANDARTTIR: 1 ay sonra veya 1 yıl sonra verilen PDF, DOCX, transkript veya
   herhangi bir dosya da bu aynı 8 bölümden geçer. Kural değişmez, yalnız V3 revizyonuyla
   tarih/sürüm notuyla güncellenir; değişiklikte eski dosyalar revizyon kuyruğuna girer.
-- TETİKLEYİCİ: V3 Bölüm 15 akışı — Posta Kutusu (02_MAILBOX_IN) / drop / "dosya ekle"
-  bölümüne düşen dosya → VOX hattı → broker aktarımı → HERMES ONAYI → bu görev tanımı
-  çağrılır → uygulanır → yerleştirme (ikinci onay).
+- TETİKLEYİCİLER (ikisi de aynı 8 bölümü çalıştırır):
+  (a) V3 Bölüm 15 akışı — Posta Kutusu (02_MAILBOX_IN) / drop / "dosya ekle"
+      bölümüne düşen dosya → VOX hattı → broker aktarımı → HERMES ONAYI →
+      bu görev tanımı çağrılır → uygulanır → yerleştirme (ikinci onay).
+  (b) DOĞRUDAN OZKAN TALİMATI (A2 onayı, 2026-12-19): OZKAN bir dosya (ek
+      veya yol) verip "obsidian için işle", "vault için işle", "obsidian'a
+      entegre et" veya benzeri bir cümle eklediğinde → aynı 8 bölüm, aynı
+      protokol uygulanır. Teslim notu ipucudur, kör emir değildir; son karar
+      içeriğin ana fiiline göre verilir. ONAY-1/ONAY-2 V3 Bölüm 15'tedir.
 - ÇALIŞMA ALANI: Obsidian_Vault_Graphify_ozkan klasörü ve içindeki eski / yeni düzenlenmiş /
   düzenlenecek klasörleri. VAULT KÖK YOLU görev başında bir kez OZKAN'dan doğrulanır.
   Görev bitene kadar bu alan dışına ÇIKILMAZ; hiçbir yerde dosya KOPYALANMAZ;

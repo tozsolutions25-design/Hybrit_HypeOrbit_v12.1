@@ -1,0 +1,410 @@
+================================================================================
+HYPEORBIT — OBSİDYAN VAULT DÜZEN VE ÇALIŞMA SİSTEMİ (obsidian.txt)
+Tek blok ana dosya · Sürüm 1.1 · 2026-12-19 · Onay: OZKAN ✓ (A2 onayı, 2026-12-19)
+Firma: TozEcoSolutions · Dijital marka: HypeOrbit · Hazırlayan: Agent Luna @tozecosolutions
+================================================================================
+
+0. BU DOSYA NEDİR, KAYNAKLARI NELERDİR
+--------------------------------------------------------------------------------
+Bu dosya, HypeOrbit Obsidian Vault düzeninin TEK blok çalışma kılavuzudur: kimlik,
+kilitli şema, Salon.md ve 00_Ortak dosyalarının içerikleri, kalite kuralları,
+dosya entegrasyonunun 8 bölümü, akış/rol/yasaklar ve adım adım kontrol listesi
+hepsi burada toplanmıştır.
+
+Kaynaklar ve öncelik sırası (çelişkide önceki esastır):
+  1) AGENTS_HypeOrbit_Kural_Duzen_V3.txt / .md  → ANA KURAL (485/489 satır;
+     en güncel hâli repo docs/AGENTS_HypeOrbit_Kural_Duzen_V3.md — dil kuralı
+     bloğu yalnız orada; Rev-4 = kök adı Obsidian_Vault_Graphify_ozkan + mevcut
+     gerçek kök listesi, Rev-5 = Bölüm 15'e doğrudan tetik "obsidian için
+     işle", 2026-12-19). Bu dosya V3'ün özeti ve uygulama biçimidir; V3
+     değişirse önce V3 güncellenir, sonra bu dosya.
+  2) AGENTS-HypeOrbit-Kural-Duzen-V2.txt → ARŞİV (eski sürüm, yeni işte açılmaz).
+  3) AGENTS - HYPEORBIT VAULT  SKILL  PR.txt → şablon anahtarı; metni V3'ün
+     parçasıdır, dosya yarım kalmıştır; tek başına dayanak yapılmaz.
+  4) VAULT_INTEGRASYON_STANDART_V1.txt (Rev-4) → entegrasyonun 8 bölümünün
+     kaynağı; bu dosyanın Bölüm 11'i ile aynıdır (bilgi tekrarı olmasın diye
+     burada özetlenir, uygulamada o dosya okunur). Rev-3 notu: Bölüm 5 şeması
+     gerçek vault kökleriyle tamamlandı; V3 kök adı Rev-4 ile hizalandı.
+     Rev-4 notu: doğrudan tetikleyici — OZKAN'ın dosya + "obsidian için işle"
+     (veya benzeri) talimatı bu 8 bölümü çalıştırır (A2 onayı).
+  5) Bu sohbetin onayları: dil kuralı, kilitli çekirdek ilkeleri, ücretli araç
+     çıkarımı, skill havuzu paylaşımı, broker/onay akışı.
+
+================================================================================
+1. KİMLİK VE DİL KURALI (tüm ajanlar, tüm birimler, dahil ve harici)
+================================================================================
+- Firma: TozEcoSolutions · Dijital marka: HypeOrbit · Hazırlayan: Agent Luna @tozecosolutions
+- OZKAN ile konuşma ve yazma dili Türkçedir; rapor, tablo ve açıklamalar da
+  Türkçedir. OZKAN İngilizce veya başka dilde prompt ya da çıktı isterse o dilde
+  üretilir; varsayılan ve iletişim dili her zaman Türkçedir.
+- Görsel/video araçları (ComfyUI vb.) İngilizce prompt ile daha iyi çalışır:
+  tür Görsel/Video ise master prompt İngilizce üretilir; Kod/Araştırma/Genel
+  görevler OZKAN'ın diliyle (Türkçe) üretilir. (Katalog kuralı.)
+
+================================================================================
+2. KİLİTLİ ANA ŞEMA (V3 Bölüm 0 Rev-4 — ağaç)
+================================================================================
+Obsidian_Vault_Graphify_ozkan/
+  Salon.md                         [sabit, kökte, tek]
+  00_Ortak/                        [sabit]
+    00_Ana_Klasor_Sablonu.md       [sabit]
+    Sablon_Vault.md                [sabit]
+    Sablon_Skill.md                [sabit]
+    Sablon_AlanRehberi.md          [sabit]
+    Sablon_Prompt.md               [sabit]
+    Sablon_n8n.md                  [sabit]
+  01_Vault/
+    00_AlanRehberi_Vault.md
+    00_Ortak_Vault/                [sabit klasör]
+      00_AlanRehberi_Vault_Ortak.md
+    01_Web_Gelistirme/   02_SEO_Pazarlama/   03_Icerik_Medya/
+    04_Ticaret_Satis/    05_Yerel_Yapay_Zeka/ 06_Sistem_Ajan_Ofisi/
+    07_Arastirma_Prompt/ 08_Gorsel_Prompt_Dersleri/
+  02_Skill/
+    00_AlanRehberi_Skill.md
+    00_Ortak_Skills/               [sabit klasör]
+      00_AlanRehberi_Skill_Ortak.md
+      (içerik: Güvenlik Sentinel, Hermes Koordinasyon, Kanıtlı Not, Graphify Bağlantı skillleri)
+    01_Icerik_Medya_Marka_Skills/ 02_Altyapi_Open_Source/
+    03_OpenCode_Web_Kurulum/      04_MCP_Skill_Kutuphanesi/
+    05_Is_Akislari_Otomasyon/    06_Medya_Otonom_Video/
+    07_Arastirma_Prompt_Skills/
+  03_Prompt/
+    00_AlanRehberi_Prompt.md
+    01_Gorsel_Promptlar/  02_YouTube_Promptlar/
+  04_n8n/
+    00_AlanRehberi_n8n.md
+    01_Guvenlik_Webhook/ 02_Prompt_Yapilandirilmis_Cikti/
+    03_Icerik_Topluluk/  04_Ses_Sosyal_Yayin/
+    05_Eposta_Abonelik/  06_Finans_Tablo/
+    07_IK_Basvuru/       08_PDF_Belge_Ozgecmis/
+    09_Sohbet_Botu_Moderasyon/
+
+Şema kuralları:
+- Ana klasör adı Obsidian_Vault_Graphify_ozkan'dır; isim kilitlidir.
+  (Eski ad HypeOrbit_Obsidian_Vault'tu; V3 Rev-4 ile gerçek vault adına
+  sabitlendi —2026-12-19. Yeniden adlandırma kararı OZKAN'ındır; kararla
+  V3 ve VAULT_INTEGRASYON_STANDART_V1 birlikte revize edilir.)
+- Kök yolu tek yerden folder_tree.json üzerinden okunur, görev başında bir kez
+  OZKAN'dan doğrulanır; yol promptlara, skill dosyalarına ve scriptlere
+  dağınık yazılmaz.
+- MEVCUT GERÇEK KÖK LİSTESİ (görev başında folder_tree.json ile teyit edilir;
+  eksik/farklılık rapora yazılır): Salon.md (kökte, tek) · 00_Ortak ·
+  01_Vault · 02_Skill · 03_Prompt · 03_N8n_Workflow · 04_HYPEORBIT_Agentler ·
+  05_HYPEORBIT_DuyguKod · 06_Visuals · 07_HYPEORBIT_Araclar ·
+  08_Technical_SaaS · 09_Proje_Fikirleri · 99_Proje_Dışı
+- UYUM KURALI: V3 şemasında karşılığı olan dosya V3 şemasındaki köke taşınır.
+  Karşılığı OLMAYAN gerçek köklere (03_N8n_Workflow, 04_HYPEORBIT_Agentler …
+  99_Proje_Dışı) ait dosyalar mevcut kökünde kalır; kök/grup adı ve numarası
+  değiştirilmez, yeniden numaralandırılmaz. Numara çelişkilerinde
+  (04_n8n ↔ 03_N8n_Workflow) gerçek vault kökü esastır. Kök/grup adı
+  değişikliği ve yeni kök açma kararı yalnız OZKAN'ındır (V3 Rev-4 esası).
+- Geçici çalışma ve toplama klasörleri ana şemaya girmez; Salon'da, 00_Ortak'ta
+  ve şablonlarda adları geçmez. İş bitince kaldırılır.
+- Hazır gruplar yukarıdakilerdir, uydurma grup eklenmez. Yeni grup ancak gerçek
+  içerik birikince ve numarası birim içinde tekil olacak şekilde açılır.
+- Grup numarası birimin içinde tekildir (iki tane 01, iki tane 04 olamaz).
+- İsim değişecekse sıra: Obsidian ve agentları kapat → klasörü yeniden adlandır →
+  folder_tree.json kök yolunu güncelle → eski adı tüm dosyalarda tara → vaultu
+  yeniden aç → Graphify indeksini yeniden kur → bağlantı testi yap.
+
+Kilitli çekirdek ilkeleri (onaylı):
+- Salon anayasadır: kısa kalır, kural söyler; liste ve iskelet taşımaz.
+- 00_Ortak kalıptır: dizin standardı ve boş iskeletleri taşır, içerik taşımaz.
+- V3 agent talimatıdır: Salon ve Ortak'ı yeniden yazma yetkisi vermez, kontrol ettirir.
+- Onaylı metin tek yerde durur; agent eksik görürse onaylı metni koyar, fark
+  görürse üzerine yazmaz, farkı raporlar.
+- Değişiklik tek yönlü akar: önce onaylı metin/sürüm değişir → Salon ve Ortak
+  güncellenir → eski dosyalar revizyon listesine girer.
+- Salon ve Ortak dosyalarına sürüm satırı, bağlantı yönü kuralı (Salon → şablon
+  tek yön; şablon/Ortak geri yazılmaz) ve şablonda köşeli parantez kalırsa dosya
+  ana yapıya alınmaz kontrolü eklenir.
+
+================================================================================
+3. SALON.md — İÇERİĞİNİN BÖLÜMLERİ (kural belgesi, liste belgesi DEĞİL)
+================================================================================
+Salon'da ders adı, grup listesi ve şablon iskeleti OLMAZ. Bölümleri sırayla:
+
+3.1 Başlık satırı ve giriş: dosyanın ne işe yaradığı, iki üç cümle.
+3.2 Ana standart: beş klasörün adı (Salon, 00_Ortak, Vault, Skill, Prompt/n8n
+    grupları), tek satır.
+3.3 Genel kalite kapısı: eğitim testi, yüzde 90 benzerlik kuralı, uzun sürüm önceliği.
+3.4 Ortak dönüşüm kuralları:
+    - başlık bilgisi güncellenir (kurumsal bilgiler),
+    - iletişim/kartvizit bilgisi çıkarılır,
+    - HermesAgent ve OpenCode dönüşümü uygulanır (içerik ajan diline çevrilir),
+    - ücretli araç yerine ücretsiz alternatif yazılır,
+    - isimlendirme kuralı (kısa, açıklayıcı, Türkçe),
+    - gerçek bağlantı kuralı (uydurma/ölü link yok).
+3.5 Birim bölümleri — Ortak, Vault, Skill, Alan Rehberi, Prompt ve n8n için
+    AYNI sorular cevaplanır:
+      - hangi dosyalar bu birime girer,
+      - amacı nedir,
+      - sayılma kriterleri nelerdir,
+      - şablonu hangi dosyadır,
+      - dosya adı nasıl verilir,
+      - marka adı nasıl yazılır.
+    Şablon iskeletinin kendisi Salon'da DURMAZ; Ortak'taki şablon dosyasına
+    bağlantı verilir.
+3.6 Kapanış özeti: ana klasör adı kilidi ve Ortak kararlılığı kararlarının kısa
+    hâli; ayrıntı için 00_Ana_Klasor_Sablonu.md dosyasına yönlendirme.
+- Salon'da ALAN satırı YOKTUR. Tür: Salon Rehberi yazılır.
+
+================================================================================
+4. 00_ORTAK — ALTI SABİT DOSYA VE İÇERİKLERİ
+================================================================================
+Kurallar: Ortak'ta alt klasör yoktur, dosyalar düz durur. Liste/indeks tutulmaz
+(liste her birimin alan rehberindedir). Ortak yalnız kural değiştiğinde değişir
+(yeni alan kodu, yeni dosya türü, şablon yetersizliği, marka/ücretli araç
+politikası); o zaman tarih ve sürüm notu düşülür, eski dosyalar revizyon
+kuyruğuna girer. Yeni dosya Ortak'a uymak zorundadır, Ortak yeni dosyaya uymaz.
+
+4.1 00_Ana_Klasor_Sablonu.md — dizin standardıdır. İçeriği:
+    - ana yapı (yukarıdaki ağaç),
+    - ortak alt standart (00_Ortak_Vault, 00_Ortak_Skills; Prompt/n8n'de ortak
+      klasör YOK — önce alan ayrımı, gerekirse sonra açılır),
+    - her birimin hazır grupları (yukarıdaki numaralı listeler),
+    - isimlendirme kuralı,
+    - ana klasör adı kilidi,
+    - Ortak kararlılığı karar kayıtları (tarih + sürüm notu).
+    Kriter içermez; kriter Salon'dadır.
+
+4.2 Sablon_Vault.md — eğitim dersi boş iskeleti:
+    - Başlık bloğu (Bölüm 6'daki 5 satır),
+    - Hedef/kazanım, Ön koşul, İçerik bölümleri (ders metni), Örnek/uygulama,
+      Kontrol soruları, Kaynaklar (gerçek bağlantı), İlgili dosyalar (bağlantı).
+    Köşeli parantezli yer tutucular [böyle] silinir, yerine gerçek içerik yazılır.
+
+4.3 Sablon_Skill.md — skill boş iskeleti:
+    - frontmatter: name (kısa, Türkçe/Türkçe karaktersiz), description (tek cümle,
+      ne yapar, ne zaman çağrılır),
+    - Ne İşe Yarar · Ne Zaman Kullanılır · Gereksinimler (anahtar/paket adı,
+      değer YOK) · Adımlar (sıralı) · Çıktı/Kanıt · İlgili skill'ler (bağlantı).
+
+4.4 Sablon_AlanRehberi.md — alan rehberi boş iskeleti (Bölüm 5 iskeleti ile aynı):
+    # [Grup Adı] Rehberi
+    ## Alanın Amacı
+    ## Kapsam İçi ve Kapsam Dışı
+    ## Sıra ve Kullanım Yeri   (her dosya GERÇEK bağlantı + tek cümle kullanım yeri)
+    ## Ön Koşullar             (hangi dosya hangisinden önce)
+    ## Eksikler                (hazırlanacaklar + karşılığı bulunamayan ücretli unsurlar)
+    ## Bağlı Alanlar
+
+4.5 Sablon_Prompt.md — prompt boş iskeleti:
+    - Başlık bloğu, Amaç, Hedef araç (ücretsiz tercih), Prompt metni (İngilizce
+      ise notu), Değişkenler [yer tutucu], Örnek çıktı beklenen format,
+      Kullanım yeri ve ilgili dosyalar (bağlantı).
+
+4.6 Sablon_n8n.md — akış şablonu boş iskeleti:
+    - Başlık bloğu, Tetikleyici (webhook/zaman/anlık), Düğüm listesi (sıralı,
+      ne işe yaradığı), Giriş/Çıktı veri yapısı, Güvenlik notu (anahtar adları),
+      Kurulum adımları, İlgili dosyalar (bağlantı).
+
+Birim içi ortak klasörler (V3 Bölüm 3): Ortak klasörü her birimde sabit
+DEĞİLDİR. Vault ve Skill'de ortak içerik olduğu için 00_Ortak_Vault ve
+00_Ortak_Skills sabittir; Prompt ve n8n'de 00_Ortak_Prompt / 00_Ortak_n8n
+AÇILMAZ. 00_Ortak_Vault içine alanı belli ders konmaz; tek dosya için grup
+açılmaz, dosya en yakın gruba veya ortak klasöre gider.
+
+================================================================================
+5. ALAN REHBERİ SİSTEMİ (iki katman, tekrarsız)
+================================================================================
+- Alan rehberi dört birimde de zorunludur, her grupta da zorunludur.
+- Ana rehber birimin gruplarını listeler; grup rehberi o grubun dosyalarını
+  listeler. İki katman birbirinin listesini TEKRAR ETMEZ.
+- Rehber adı birimi de taşır (aynı grup adı iki birimde çıksa bağlantı çakışmaz):
+    Ana  : 00_AlanRehberi_Vault.md / _Skill.md / _Prompt.md / _n8n.md
+    Grup : 00_AlanRehberi_[Birim]_[GrupKısa].md
+    Örnek: 00_AlanRehberi_Vault_Web.md, 00_AlanRehberi_Prompt_Gorsel.md
+- İskelet dört birimde aynıdır (Bölüm 4.6'daki 6 başlık); yalnız listelenen
+  şey değişir: Vault'ta ders, Skill'de skill, Prompt'ta prompt, n8n'de akış.
+
+================================================================================
+6. HER .md DOSYASININ BAŞLIK BLOĞU (zorunlu, yalnız ALAN ve Tür değişir)
+================================================================================
+    Firma: TozEcoSolutions
+    Dijital marka: HypeOrbit
+    ALAN: 01_Vault/01_Web_Gelistirme     ← birim ve grup yolu
+    Tür: Eğitim Vaultu                   ← Skill'de "Skill", Prompt/n8n'de karşılığı
+    Hazırlayan: Agent Luna @tozecosolutions
+- Ortak şablonlarında ALAN: 00_Ortak, Tür: [Sablon_Vault / Sablon_Skill / ...].
+- Salon'da ALAN yok, Tür: Salon Rehberi.
+
+================================================================================
+7. KALİTE KAPISI VE DÖNÜŞÜM KURALLARI
+================================================================================
+- Eğitim testi: dosya, konusunu ilk okuyana anlatıyor mu? Anlatmıyorsa düzeltilir.
+- Benzerlik kuralı: içerik %90 ve üzeri benzerse (entegrasyon akışında %80+)
+  ikiz sayılır → İkiz_Gereksiz_Bos_'a taşınır.
+- Uzun sürüm önceliği: iki sürüm varsa uzun ve güncel olan esastır.
+- Ücretsiz dönüşüm: ücretli araç/varsa ücretsiz alternatife çevrilir; alternatif
+  bulunamazsa "Eksikler" bölümüne yazılır (uydurma yok).
+- Gerçek bağlantı: her bağlantı gerçek dosyaya gider; kırık/ölü bağlantı sayılır,
+  düzeltilir.
+- Marka temizliği: bize ait olmayan isim/marka/iletişim/kredi çıkarılır; yerine
+  Firma/Dijital marka/Hazırlayan bilgileri girer (Bölüm 6).
+- Grafik/Graphify: her taşıma ve yeniden adlandırmadan sonra Graphify indeksi
+  yeniden kurulur, bağlantı testi yapılır.
+
+================================================================================
+8. TÜR KARARI (dosya gelince önce bu soru sorulur)
+================================================================================
+Bu dosya nedir?
+  (a) Vault / eğitim dersi  → 01_Vault + ilgili grup
+  (b) Skill                 → 02_Skill + ilgili grup
+  (c) Prompt                → 03_Prompt + ilgili grup
+  (d) n8n şablonu           → 03_N8n_Workflow + ilgili grup
+                             (V3 şemasındaki adı 04_n8n; numara
+                             çelişkilerinde gerçek kök esastır — Bölüm 2)
+  (e) Tools dosyası         → ilgili birim altı araç alanı (uydurma grup yok)
+  (f) plugin/eklenti        → şemada karşılığı yoksa tür OZKAN'a sorulur
+  (g) küme (dosya grubu)    → grup halinde karar, en yakın ana klasör altı küme
+V3 şemasında karşılığı olmayan gerçek köklere (04_HYPEORBIT_Agentler …
+99_Proje_Dışı) ait dosyalar tür sorusuna girmeden mevcut kökünde kalır
+(uyum kuralı — Bölüm 2).
+Karar sonrası taşıma Bölüm 11'in 5. adımı ile yapılır. Hazır gruplar dışına
+UYDURMA grup açılmaz.
+
+================================================================================
+9. DOSYA ADLANDIRMA
+================================================================================
+- Ad "ne olduğu + ne işe yaradığı" dengesini kurar; birkaç kelime, ilk görüşte
+  anlaşılır, Türkçe.
+- Dosya adı ve içerikte Türkçe karakter düzeltmesi: ü→u ı→i ş→s ö→o ğ→g ç→c
+  (uygulama sırası: önce dil çevirisi, sonra karakter düzeltmesi — Bölüm 11).
+- Eski adın taşıdığı tek bilgi kaybolmaz; anlam taşınır.
+- Aynı adda iki dosya olmaz; çakışma varsa birim/grup eki ile ayırt edilir.
+
+================================================================================
+10. ENTEGRASYON AKIŞI — POSTA KUTUSUNDAN YERLEŞTİRMEYE (VOX hattı, V3 Bölüm 15)
+================================================================================
+Gelen dosya (PDF/DOCX/transkript/her) bir yere düşer:
+  1) Giriş: 02_MAILBOX_IN / drop / "dosya ekle" (panel).
+  2) BROKER (ofis): dosyayı alır → tür + tek cümlelik özet raporu → Hermes'e sunar.
+  3) HERMES (CEO): "VAULT ENTEGRASYON" onayı → görevi birim ajana (OpenCode) iletir.
+     Karar, öncelik, tablo, onay döngüsü Hermes'tedir; vault'a kendisi girmez.
+  4) BİRİM (OpenCode): Bölüm 11'deki 8 bölümü sırayla uygular (skill çağrısı:
+     vault-dosya-entegrasyonu → bu dosyanın Bölüm 11 kaynağına pointer).
+  5) HERMES İKİNCİ ONAYI: final raporu (hata=0 kanıtı) → yerleştirme onayı → kapanış.
+- DOĞRUDAN TETİK (A2 onayı, OZKAN 2026-12-19): OZKAN bir dosya (ek veya yol)
+  verip "obsidian için işle", "vault için işle", "obsidian'a entegre et" veya
+  benzeri bir cümle eklediğinde de bu akışın 8 bölümü uygulanır, dosya ilgili
+  alana taşınıp düzenlenip entegre edilir. Teslim notu ipucudur, kör emir
+  değildir; ONAY-1/ONAY-2 V3 Bölüm 15'tedir.
+- Bu akış yılda 3-10 kez çalışır; standart AGENTS.md'ye yazılmaz, yalnız ihtiyaç
+  anında okunur (skill + görev dosyası + docs/OPENCODE_AGENTS.md madde 8 işareti).
+- Panel Çıktılar görünümü (KOMUTA sekmesi) bu işin çıktılarını önizler
+  (03_OUTBOX_AJAN + 06_MEDYA_VE_VERI).
+
+================================================================================
+11. DOSYA ENTEGRASYONUNUN 8 BÖLÜMÜ (sıra zorunlu; kaynak:
+VAULT_INTEGRASYON_STANDART_V1.txt Rev-4 — burada özet, uygulamada o dosya okunur)
+================================================================================
+Çalışma alanı: Obsidian_Vault_Graphify_ozkan ve içindeki eski / yeni düzenlenmiş /
+düzenlenecek klasörleri. Kök yol görev başında OZKAN'dan bir kez doğrulanır.
+Görev bitene kadar alandan ÇIKILMAZ, dosya KOPYALANMAZ; yalnız içeride taşınır.
+
+BÖLÜM 1 — İKİZ TEMİZLİĞİ: dosyalar en az iki farklı biçimde içerik olarak
+  incelenir; %100 veya %80+ benzer dosyalar İkiz_Gereksiz_Bos_'a TAŞINIR (silinmez);
+  her taşıma rapora tek tek yazılır.
+BÖLÜM 2 — GEREKSİZ/KIRIK TEMİZLİĞİ (İkiz hariç tüm dosya ve klasörler):
+  faydasız mı / eksik mi / eski sisteme ait yol mu / içeriği anlaşılmaz mı /
+  alakasız mı / yarım-parçalanmış-kırık mı / içi boş klasör mü? → sınıfa giren
+  HER ŞEY İkiz_Gereksiz_Bos_'a taşınır, gerekçe rapora yazılır.
+BÖLÜM 3 — DİL ÇEVİRİSİ (İkiz hariç): adı ve içeriği Türkçe olmayanlar Türkçeye
+  çevrilir; Türkçe olanlar aynen kalır.
+BÖLÜM 4 — KARAKTER DÜZENLEMESİ (aynı kapsam): ü→u ı→i ş→s ö→o ğ→g ç→c
+  (hem ad hem içerik); okunabilirlik korunur.
+BÖLÜM 5 — TÜR KARARI VE SINIFLANDIRMA (aynı kapsam): Bölüm 8'deki soru →
+  karara göre ana klasöre/grup klasörüne TAŞIMA; şema Bölüm 2'deki kilitli
+  ağaç + gerçek kök listesi + uyum kuralı (karşılığı olmayan kökler korunur).
+BÖLÜM 6 — KISA AÇIKLAYICI AD (aynı kapsam): ilk görüşte amacı anlatan birkaç
+  kelimelik Türkçe ad.
+BÖLÜM 7 — ŞABLONA GÖRE İÇERİK (aynı kapsam): (A) marka temizliği + bizim
+  bilgiler; (B) tür şablonuna BİREBİR düzenleme (00_Ortak'taki 5 şablon),
+  yer tutucular silinir, başlık bloğu (Bölüm 6) zorunlu, ücretli→ücretsiz,
+  iletişim bilgisi bırakılmaz.
+BÖLÜM 8 — YERLEŞTİRME VE BAĞLANTI (aynı kapsam): (A) nihai yerine taşıma;
+  (B) alan rehberleri güncellenir (iki katman, gerçek bağlantı); (C) Salon.md +
+  00_Ortak köklere yerleştirilir; (D) Graphify indeksi yeniden + bağlantı testi;
+  (E) FİNAL RAPORU + Hermes ikinci onayı.
+
+================================================================================
+12. BÖLÜM SONU PROTOKOLÜ (her bölüm için zorunlu)
+================================================================================
+a) RAPOR: ne yapıldı, taşınan/düzenlenen dosya sayısı, karar listesi, hatalar.
+b) KONTROL: aynı bölüm yeniden taranır, hata var mı bakılır.
+c) HATA: hem rapora eklenir hem düzeltilir; TEKRAR TARAMA = 0 HATA kanıtlanınca
+   sonraki bölüme geçilir. Kanıtlanmadan geçiş YOK.
+d) 2 DAKİKA BEKLEME: rapordan sonra OZKAN'dan 2 dakika; yorum yoksa devam,
+   yorum varsa uygula + bölümü yeniden kontrol et + onay gelene kadar durdur.
+e) Bölüm 8'de de geçerli: final raporu + 2 dakika + onay → görev kapanır.
+f) Her aşama audit.jsonl'a yazılır (geri alınamaz kayıt).
+
+================================================================================
+13. ROLLER
+================================================================================
+- OZKAN: son karar; her işlem için ayrı onay; kilitli alanlara (Salon, 00_Ortak)
+  kendisi dışında dokunan yok.
+- HERMES (CEO/Desktop): koordinasyon, karar, tablo, Onay-1/Onay-2, broker'dan
+  görevi alıp birime iletme, final onayı. Türkçe rapor.
+- OPENCODE: kod, betik, kurulum, dosya taşıma, 8 bölümü uygulama; kanıt dosyası
+  (99_PROJE_DISI\OPENCODE\Is_Tarihi_...); yalnız izinli alanlarda yazar.
+- BROKER (ofis girişi): gelen dosyanın tür+özet raporu.
+- Panel: emir akışı ve Çıktılar önizlemesi (192.168.1.13:8710).
+- GAMER (TOZ-GAMER, ayrı makine): ağır üretim (ComfyUI/LTX2.5/Z-Image) E:\LOCAL'de;
+  işleri Monster'dan planlanır; skill havuzu aynı planlarla GAMER'da da kurulur.
+
+================================================================================
+14. YASAKLAR
+================================================================================
+- Onaysız işlem yok (her işlem ayrı onay; registry/vault/proje alanı hep onaylı).
+- Slop yok: ileri sürülmüş ifade, tekrar eden cümle, süsleme, abartı, tahmin,
+  uydurma YASAK; test edilmemiş iş tamamlandı sayılmaz.
+- Aynı bilgi iki belgede tekrarlanmaz (tek doğruluk kaynağı).
+- Şifre/token/API anahtarı hiçbir dosyaya yazılmaz; yalnız değişken adı geçer.
+- Görev süresince çalışma alanı dışına çıkılmaz, dosya kopyalanmaz.
+- Uydurma grup yok, hazır gruplar dışına yeni grup yok (numara tekil).
+- Standart dosyaları (bu dosya, V3, şablonlar) yalnız OZKAN onayıyla değişir;
+  değişiklikte tarih/sürüm notu + eski hâl revizyon kuyruğuna.
+
+================================================================================
+15. ADIM ADIM KONTROL LİSTESİ
+================================================================================
+A) İLK KURULUM (bir kez):
+  [ ] 1. git pull → repo docs'unda V3 (Rev-5), VAULT_INTEGRASYON_STANDART_V1 (Rev-4), bu dosya.
+  [ ] 2. Vault kök yolu doğrula (Obsidian_Vault_Graphify_ozkan tam yolu) → Bölüm 15'e yaz.
+  [ ] 3. Salon.md ve 00_Ortak 6 dosyası kökte/mevcut mu? Eksikse şablonlardan üret.
+  [ ] 4. folder_tree.json kök yolunu kontrol et.
+  [ ] 5. Skill kaydı: skills_shared\vault-dosya-entegrasyonu\SKILL.md (pointer) + registry.
+  [ ] 6. Graphify indeksini yeniden kur + bağlantı testi.
+
+B) İLK DOSYA AKIŞI (her yeni dosyada):
+  [ ] 1. Dosya → 02_MAILBOX_IN / drop / dosya ekle VEYA doğrudan OZKAN talimatı
+         (dosya + "obsidian için işle" / benzeri — Bölüm 10, A2 onayı).
+  [ ] 2. Broker: tür + tek cümle özet → Hermes'e.
+  [ ] 3. Hermes onayı → "VAULT ENTEGRASYON" → birime emir.
+  [ ] 4. Birim: Bölüm 11'i Bölüm 12 protokolüyle uygula (8 bölüm × rapor/kontrol/2 dk).
+  [ ] 5. Final raporu → Hermes ikinci onayı → kapanış; audit.jsonl kaydı.
+
+C) PERİYODİK (haftalık/olay bazlı):
+  [ ] İkiz/Gereksiz kuyruğu → Bölüm 11 uygulaması.
+  [ ] Kilitli alan (Salon/00_Ortak) fark raporu: agentlar fark görürse üzerine yazmaz, raporlar.
+  [ ] Sürüm satırları ve revizyon kuyruğu kontrolü.
+  [ ] Panel Çıktılar'dan yeni çıktıların önizlemesi.
+
+================================================================================
+16. DURUM VE SIRADAKİLER (2026-12-19)
+================================================================================
+- Tamamlandı: V3 (Rev-5) + protokol + entegrasyon standartları (Rev-4) repoda
+  (PR #10-#19); bu dosya OZKAN onayıyla docs/obsidian.txt oldu (Sürüm 1.1, A2);
+  skill havuzu V1+V2+V3 kuruldu (543 kayıt); @ ve /skills testleri GEÇTİ (541/579).
+- Doğrudan tetik aktif: dosya + "obsidian için işle" (veya benzeri) → Bölüm 11'in
+  8 bölümü (docs/OPENCODE_AGENTS.md madde 8 + V3 Bölüm 15 DOĞRUDAN TETİK).
+- Bekliyor: FFmpeg (onaylı) · Hermes GUI proje dizini + /skills GUI doğrulaması ·
+  GSC anahtarı · drop/attachment bug teşhisi (3 soru) · ilk gerçek dosya testi.
+- Kuyruk: GAMER 720p mockup → onay → 1080p/2K · bölüm-5 çalışma saatleri ·
+  2000 dosya (Bölüm 16) · hopyuk/promo · kilitli çekirdek taslağı · GAMER kurulumu + V4.
+
+SON — Bu dosya OZKAN incelemesinden sonra kesinleşir; değişiklik tarih/sürüm
+notuyla ve onayla yapılır. Çelişkide V3 esastır.

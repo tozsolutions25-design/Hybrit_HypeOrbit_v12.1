@@ -5,6 +5,10 @@ Hazırlayan: Agent Luna @tozecosolutions
 Sürüm: 3.0 - HypeOrbit sistemi entegrasyonlu son hal (V2 + ekler)
 
 V3 REVİZYONLARI (V2 üzerine yapılanlar):
+- Rev-5 (2026-12-19, OZKAN onayı — A2): Bölüm 15'e DOĞRUDAN TETİK eklendi —
+  OZKAN'ın dosya + "obsidian için işle" (veya benzeri) talimatı da VOX hattını
+  çalıştırır; kaynak: docs/VAULT_INTEGRASYON_STANDART_V1.txt (8 bölüm) +
+  docs/obsidian.txt (şablon).
 - Rev-4 (2026-12-19, OZKAN onayı): kök adı gerçek vault'a sabitlendi —
   Obsidian_Vault_Graphify_ozkan; kök yolu folder_tree.json'dan okunur ve görev
   başında bir kez doğrulanır. Mevcut ek kökler listelendi (03_N8n_Workflow,
@@ -459,6 +463,13 @@ Hazırlayan: Agent Luna @tozecosolutions
 ================================================================
 Dosya/URL nereden gelirse gelsin (panel sürükle-bırak, URL, TARA veya masaüstü
 Posta Kutusu kısayolu = 02_MAILBOX_IN/projeler) hattın adımları aynıdır:
+
+DOĞRUDAN TETİK (OZKAN talimatı — A2 onayı, 2026-12-19): OZKAN bir dosya (ek
+veya yol) verip "obsidian için işle", "vault için işle", "obsidian'a entegre et"
+veya benzeri bir cümle eklediğinde de hat aynıdır: aynı 6 adım, aynı
+ONAY-1/ONAY-2. Teslim notu (adım 1) gibi bu cümle de ipucudur; kör emir
+değildir, son karar içeriğin ana fiiline göre verilir. Uygulanacak şablon ve
+8 bölüm: docs/VAULT_INTEGRASYON_STANDART_V1.txt + docs/obsidian.txt.
 
 1. OKUMA + TÜR KARARI: Dosya okunur, Bölüm 8'e göre tür (Vault/Skill/Prompt/n8n)
    ve Bölüm 9'a göre yeni ad önerilir. Teslim notu varsa (ör. "skill olarak al")
