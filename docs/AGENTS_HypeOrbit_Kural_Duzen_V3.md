@@ -1,6 +1,15 @@
 AGENTS - HYPEORBIT VAULT / SKILL / PROMPT / N8N KURAL VE DÜZEN DOSYASI
 Firma: TozEcoSolutions
 Dijital marka: HypeOrbit
+## KESİN DİZİN KURALI (2026-12-20 · OZKAN · MUTLAK)
+
+Monster üzerinde HypeOrbit projesine ait hiçbir dosya/klasör yalnızca `C:\HYPEORBIT_System\`
+ve `D:\HYPEORBIT_Doc\` köklerinin altında bulunur. Bu köklerin dışında proje dosyası
+bulundurulamaz. İstisna = dokunma sınıfı: Program Files 3. taraf araçları, `.ssh`, Windows
+sistem dosyaları. İhlalde: (1) doğru köke taşı, (2) olmuyorsa sil + güncel komutla yeniden kur.
+Denetim: `kurulum/POLITIKA_TARAMA.ps1` → hedef VIOLATION=0. Bu kural diğer tüm kuralların
+üzerindedir; hiçbir görev bu kuralı ihlal edecek komut üretmez.
+
 Hazırlayan: Agent Luna @tozecosolutions
 Sürüm: 3.0 - HypeOrbit sistemi entegrasyonlu son hal (V2 + ekler)
 
