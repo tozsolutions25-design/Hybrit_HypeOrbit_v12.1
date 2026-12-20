@@ -223,3 +223,64 @@ H8 Obsidian AppData'da (politik disi gorunuyor): tasima otomatik guncelleme
 - AGENTS.md'ye entegrasyon yazilmez; tanimlama = skill pointer + gorev dosyasi
   + docs/OPENCODE_AGENTS.md madde 8
 - Dil: OZKAN ile Turkce; .ps1 ve skill dosyalari ASCII; uydurma YASAK
+
+======================================================================
+EK-A. POLITIKA DENETIMI - MONSTER (2026-12-20, kalan islere gecmeden once)
+======================================================================
+KAPSAM: C:\HYPEORBIT_System ve D:\HYPEORBIT_Doc DISINDA her sey arastirildi
+(kaynak: v4 raporu, SKILL_KURULUM_SIRA_V3 Rev-3, PRECHECK bolum 14, repo taramasi,
+graphify readme). Cihaz uzerinde tam sayim icin TARAMA SCRIPTI hazir (asagida).
+
+A) DÜZELTILMIS / TEMIZLANMIS (kanitli) ................................ OK
+   A1 Python AppData -> C:\HYPEORBIT_System\tools\Python (v3 tasma, v4 raporu
+      [POLITIK UYUMLU])  |  A2 FFmpeg/Pandoc/Tesseract -> tools alti (v4 OK)
+   A3 C:\Python315 silindi (v3)  |  A4 LOCALAPPDATA\VAULT_ARAC_KUR.ps1 silindi
+   A5 pip cache yonlendirmesi PIP_CACHE_DIR=tools\pip-cache (v3/v4 env)
+   A6 C:\AI ve D:\HypeOrbit 17.12.2026'da tasinmis (Rev-3 kaydi, PRECHECK YOK)
+
+B) AKTIF IHLALLER (henüz düzeltilmedi) ..................................
+   B1 C:\HypeOrbit\hermes-home  [VIOLATION]  HERMES_HOME burada (Rev-3 gercek
+      dizin). KARAR: C:\HYPEORBIT_System\hermes-home'a TASI + HERMES_HOME +
+      skills junction hedef listesi guncelle -> RISKLI/KATMANLI = OZKAN ONAYI
+   B2 C:\Program Files\GitHub CLI + %LOCALAPPDATA%\gh  [VIOLATION]
+      KARAR (kesin): SIL - gh gerekmez, git show origin/main:<yol> dogrulandi
+   B3 C:\Program Files\Tesseract-OCR orijinal  [VIOLATION]
+      KARAR (kesin): SIL - tools kopyasi calisiyor (v4), elle Remove-Item
+   B4 HF_HOME tanimsiz  [ONLEYICI IHLAL] - ilk whisper model indirmesi
+      %USERPROFILE%\.cache\huggingface olusturur. KARAR (kesin): user env
+      HF_HOME=C:\HYPEORBIT_System\tools\hf-cache ONCEDEN ayarla
+   B5 Eski pip cache %LocalAppData%\pip (v2 donemi)  [VIOLATION]
+      KARAR (kesin): SIL (yeni yonlendirme zaten var)
+   B6 npm cache varsayilani %LocalAppData%\npm-cache  [VIOLATION]
+      KARAR (kesin): npm config set cache C:\HYPEORBIT_System\tools\npm-cache
+   B7 opencode CLI konumu BILINMIYOR  [TARAMA] - npm global ise AppData'ya
+      dusmus olur; tarayici tespit edecek -> prefix tools\npm-global'a tasinir
+   B8 Masaustu Obsidian_Vault_Graphify_ozkan  [KARAR]
+      OZKAN: gecici arsiv, is bitince sisteme -> tasinacak (kayit altinda)
+   B9 Obsidian %LocalAppData%\Programs\Obsidian  [KARAR]
+      iki secenek: (a) tools'a tasin (Squirrel guncelleme riski olabilir),
+      (b) istisna say + gerekce. ONERIM: once (a) denenecek, olmazsa (b)
+   B10 Masaustu Posta Kutusu .lnk  [KARAR/KUCUK] - klasor degil dosya (kural
+      metni klasor diyor); hedef D:/izinli ise KISAYOL KALABILIR
+
+C) ISTISNALAR (Windows zorunlu) .........................................
+   C1 C:\ProgramData\...\Start Menu (InstallAllUsers kisayollari)
+   C2 %TEMP% indirmeleri | WindowsApps | Common Files | WinGet altyapisi
+   C3 PATH-MACHINE ucuncu taraf girdileri (git/node vb.) -> KARAR sinifi
+
+D) ONCEDEN VAR / PROJE ILE ILGISIZ (PRECHECK bolum 14 listesi; silme bizden
+   degil, karar OZKAN'in): C:\Users\agents, C:\Users\hobroker,
+   Documents\{apk,ChatGPT,Codex,Ozel Office Sablonlari,PowerShell},
+   C:\Program Files (x86)\MSBuild, C:\Program Files\Perplexity
+
+E) TAM SAYIM KOMUTU (Monster, salt okunur - hicbir sey silmez):
+   git -C D:\HYPEORBIT_Doc\07_PROJELER\Hybrit_HypeOrbit_v12.1 pull
+   git -C D:\HYPEORBIT_Doc\07_PROJELER\Hybrit_HypeOrbit_v12.1 show origin/main:kurulum/POLITIKA_TARAMA.ps1 | Out-File -Encoding utf8 C:\HYPEORBIT_System\tools\POLITIKA_TARAMA.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File C:\HYPEORBIT_System\tools\POLITIKA_TARAMA.ps1
+   -> RAPOR: C:\HYPEORBIT_System\tools\POLITIKA_TARAMA_RAPORU.txt
+   (arac konumlari, Program Files, AppData, USERPROFILE, masaustu klasorleri,
+    D:\ koku, ENV+PATH, artiklar; VIOLATION/KARAR/ISTISNA siniflariyla)
+
+F) KARAR OZETI: B2 B3 B4 B5 B6 = KESIN UYGULANACAK (net kanit, risk yok).
+   B1 B8 B9 B10 + D grubu = OZKAN ONAYI/TERCIHI. Tarama raporu gelince
+   uygulama adimlari siralanir; ardindan Kalan Isler (Bolum 7) GECER.
