@@ -23,3 +23,6 @@ olusturma, degistirme, okuma-yazma dahil). ihlalde: islem durdurulur, OZKAN'a bi
 gerekiyorsa geri alinir.
 Vaka (2026-12-20): Desktop'tan 129.139 dosya izinsiz tasindi -> geri alma komutu verildi
 -> kural mutlak hale getirildi.
+
+Ortam bulgulari (kurulum bicimi, yollar, surumler) CANLI kayda yazilir:
+`docs/ORTAM_ENVANTERI.md` — unutma onlemi; her onemli bulgu aninda PR ile guncellenir.
