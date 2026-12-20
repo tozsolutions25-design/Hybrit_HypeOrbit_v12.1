@@ -1,45 +1,112 @@
 {
   "_comment": "Tek dogruluk kaynagi: hem sanal motor hem Windows PowerShell kurulum betikleri bu dosyayi okur. ASCII standart.",
   "roots": {
-    "SYSTEM": { "device": "MONSTER", "windows": "C:\\HYPEORBIT_System", "sandbox": "HYPEORBIT_System" },
-    "DOC": { "device": "MONSTER", "windows": "D:\\HYPEORBIT_Doc", "sandbox": "HYPEORBIT_Doc" },
-    "LOCAL": { "device": "TOZ-GAMER", "windows": "E:\\LOCAL", "sandbox": "LOCAL" }
+    "SYSTEM": {
+      "device": "MONSTER",
+      "windows": "C:\\HYPEORBIT_System",
+      "sandbox": "HYPEORBIT_System"
+    },
+    "DOC": {
+      "device": "MONSTER",
+      "windows": "D:\\HYPEORBIT_Doc",
+      "sandbox": "HYPEORBIT_Doc"
+    },
+    "LOCAL": {
+      "device": "TOZ-GAMER",
+      "windows": "E:\\LOCAL",
+      "sandbox": "LOCAL"
+    }
   },
   "dirs": {
     "SYSTEM": [
-      "core", "core/hermes_orchestrator", "core/queue_manager", "core/webui_dashboard",
-      "broker", "broker/broker_service", "broker/quarantine", "broker/approvals_state", "broker/param_locks",
-      "sentinel", "sentinel/health_checks", "sentinel/kill_switch", "sentinel/alerts",
-      "mcp", "mcp/servers",
-      "skills_shared", "skills_shared/core_skills", "skills_shared/custom_skills",
-      "models_router", "models_router/secrets_ref",
-      "opencode_ops", "opencode_ops/active_tickets", "opencode_ops/sandbox_work", "opencode_ops/test_proofs",
-      "notebooks", "notebooks/.archived",
+      "core",
+      "core/hermes_orchestrator",
+      "core/queue_manager",
+      "core/webui_dashboard",
+      "broker",
+      "broker/broker_service",
+      "broker/quarantine",
+      "broker/approvals_state",
+      "broker/param_locks",
+      "sentinel",
+      "sentinel/health_checks",
+      "sentinel/kill_switch",
+      "sentinel/alerts",
+      "mcp",
+      "mcp/servers",
+      "skills_shared",
+      "skills_shared/core_skills",
+      "skills_shared/custom_skills",
+      "models_router",
+      "models_router/secrets_ref",
+      "opencode_ops",
+      "opencode_ops/active_tickets",
+      "opencode_ops/sandbox_work",
+      "opencode_ops/test_proofs",
+      "notebooks",
+      "notebooks/.archived",
       "logs",
       "tools",
-      "backups_sys", "backups_sys/snapshots", "backups_sys/manifests"
+      "backups_sys",
+      "backups_sys/snapshots",
+      "backups_sys/manifests"
     ],
     "DOC": [
-      "01_VAULT", "01_VAULT/00_Haftalik_Not_Defterleri", "01_VAULT/00_Haftalik_Not_Defterleri/ARSIV",
-      "01_VAULT/01_Icerik_Medya_Marka", "01_VAULT/02_Web_SEO_GEO_SaaS", "01_VAULT/03_Pazar_B2B_Eticaret_POD",
-      "01_VAULT/04_Istihbarat_Trend_Analiz", "01_VAULT/05_Yerel_GPU_Medya_Uretimi",
-      "01_VAULT/06_Guvenlik_KPI_Sistem", "01_VAULT/90_EGITIM",
-      "02_MAILBOX_IN", "02_MAILBOX_IN/projeler", "02_MAILBOX_IN/firmalar", "02_MAILBOX_IN/egitim", "02_MAILBOX_IN/kararsiz",
-      "03_OUTBOX_AJAN", "04_INBOX_ONAY", "05_GRAPH",
-      "06_MEDYA_VE_VERI", "06_MEDYA_VE_VERI/ham_karantina", "06_MEDYA_VE_VERI/taslak_lowres",
-      "06_MEDYA_VE_VERI/final_highres", "06_MEDYA_VE_VERI/transkript_analiz",
-      "07_PROJELER", "08_ARSIV_KANIT"
+      "01_VAULT",
+      "01_VAULT/00_Haftalik_Not_Defterleri",
+      "01_VAULT/00_Haftalik_Not_Defterleri/ARSIV",
+      "01_VAULT/01_Icerik_Medya_Marka",
+      "01_VAULT/02_Web_SEO_GEO_SaaS",
+      "01_VAULT/03_Pazar_B2B_Eticaret_POD",
+      "01_VAULT/04_Istihbarat_Trend_Analiz",
+      "01_VAULT/05_Yerel_GPU_Medya_Uretimi",
+      "01_VAULT/06_Guvenlik_KPI_Sistem",
+      "01_VAULT/90_EGITIM",
+      "02_MAILBOX_IN",
+      "02_MAILBOX_IN/projeler",
+      "02_MAILBOX_IN/firmalar",
+      "02_MAILBOX_IN/egitim",
+      "02_MAILBOX_IN/kararsiz",
+      "03_OUTBOX_AJAN",
+      "04_INBOX_ONAY",
+      "05_GRAPH",
+      "06_MEDYA_VE_VERI",
+      "06_MEDYA_VE_VERI/ham_karantina",
+      "06_MEDYA_VE_VERI/taslak_lowres",
+      "06_MEDYA_VE_VERI/final_highres",
+      "06_MEDYA_VE_VERI/transkript_analiz",
+      "07_PROJELER",
+      "08_ARSIV_KANIT",
+      "99_PROJE_DISI",
+      "99_PROJE_DISI/HERMES",
+      "99_PROJE_DISI/OPENCODE"
     ],
     "LOCAL": [
-      "worker_agent", "ollama", "comfyui", "comfyui/app", "comfyui/workflows_locked", "comfyui/models_checkpoints",
-      "gpu_models", "gpu_work", "gpu_work/incoming_jobs", "gpu_work/stage1_lowres", "gpu_work/stage2_highres",
-      "gpu_work/outbox_verified", "logs_local"
+      "worker_agent",
+      "ollama",
+      "comfyui",
+      "comfyui/app",
+      "comfyui/workflows_locked",
+      "comfyui/models_checkpoints",
+      "gpu_models",
+      "gpu_work",
+      "gpu_work/incoming_jobs",
+      "gpu_work/stage1_lowres",
+      "gpu_work/stage2_highres",
+      "gpu_work/outbox_verified",
+      "logs_local"
     ]
   },
   "files": {
     "SYSTEM": [
-      "core/config_master.json", "mcp/mcp_registry.json", "skills_shared/registry_skills.json",
-      "models_router/router_config.json", "logs/audit.jsonl", "logs/anchors.txt", "logs/gamer_sync.log", "logs/error.log"
+      "core/config_master.json",
+      "mcp/mcp_registry.json",
+      "skills_shared/registry_skills.json",
+      "models_router/router_config.json",
+      "logs/audit.jsonl",
+      "logs/anchors.txt",
+      "logs/gamer_sync.log",
+      "logs/error.log"
     ],
     "DOC": [],
     "LOCAL": []
