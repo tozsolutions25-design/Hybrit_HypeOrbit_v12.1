@@ -315,7 +315,7 @@ async function vtest06(t: T): Promise<void> {
   t.check("Vault notu kunye icerir (onay_id, onaylayan=OZKAN, icerik_sha256 dogru)", vt.includes("onaylayan: OZKAN") && vt.includes(`icerik_sha256: ${sha256("Rakip fiyat bantlari ve B2B kanal bulgulari.")}`));
   const regTxt = fs.readFileSync(rd("skills_shared/registry_skills.json", "SYSTEM"), "utf8");
   const regJson = JSON.parse(regTxt) as { skills: { id: string; status: string }[] };
-  t.check("ONAY_SKILL: custom_skills'e yazildi, registry guncel ve gecerli JSON, cekirdek skiller korundu", regJson.skills.length === 4 && regJson.skills.some((s) => s.status === "CUSTOM_APPROVED") && r3.written.length === 2 && exists(r3.written[0].rel, "SYSTEM"));
+      t.check("ONAY_SKILL: custom_skills'e yazildi, registry guncel ve gecerli JSON, cekirdek skiller korundu", regJson.skills.length === 5 && regJson.skills.some((s) => s.status === "CUSTOM_APPROVED") && r3.written.length === 2 && exists(r3.written[0].rel, "SYSTEM"));
   t.check("RED: 'Zayif Fikir' vault'a GIRMEDI", walk(rd("01_VAULT/01_Icerik_Medya_Marka")).length === 0);
   const ar = await archiveWeek(week);
   const srcN = walk(rd(`01_VAULT/00_Haftalik_Not_Defterleri/${week}`)).length;

@@ -1,74 +1,74 @@
 ---
 name: file-organizer-hypeorbit
-description: Dağınık dosya ve klasörleri HypeOrbit kurallarıyla analiz eder, güvenli düzenleme planı sunar ve yalnız onayla taşır; silme yok, ücretli araç yok, korunan alanlara dokunulmaz.
+description: Daginik dosya ve klasorleri HypeOrbit kurallariyla analiz eder, guvenli duzenleme plani sunar ve yalniz onayla tasir; silme yok, ucretli arac yok, korunan alanlara dokunulmaz.
 ---
 
-# File Organizer — HypeOrbit Güvenli Uyarlaması
+# File Organizer - HypeOrbit Guvenli Uyarlamasi
 
-İlham kaynağı: ComposioHQ/awesome-claude-skills → file-organizer. Bu sürüm
-HypeOrbit için bağımsız yeniden yazımdır; harici MCP/servis kullanmaz.
+Ilham kaynagi: ComposioHQ/awesome-claude-skills -> file-organizer. Bu surum
+HypeOrbit icin bagimsiz yeniden yazimdir; harici MCP/servis kullanmaz.
 
-## Ne İşe Yarar
+## Ne Ise Yarar
 
-- Hedef dizindeki dosyaları tür, boyut, tarih ve içerik benzerliğine göre analiz eder.
-- Mantıklı gruplama önerisi ve tekrar (duplicate) listesi üretir.
-- Değişikliği ÖNCE plan olarak sunar; ONAY sonrası taşıma/yeniden adlandırmayı uygular.
-- Sonucu kanıt dosyasına yazar; "göründüğü gibi" kuralı geçerlidir.
+- Hedef dizindeki dosyalari tur, boyut, tarih ve icerik benzerligine gore analiz eder.
+- Mantikli gruplama onerisi ve tekrar (duplicate) listesi uretir.
+- Degisikligi ONCE plan olarak sunar; ONAY sonrasi tasima/yeniden adlandirmayi uygular.
+- Sonucu kanit dosyasina yazar; "gorundugu gibi" kurali gecerlidir.
 
-## Ne Zaman Kullanılır
+## Ne Zaman Kullanilir
 
-- "şu klasörü düzenle", "tekrarları bul", "indirilenleri toparla" benzeri taleplerde.
-- Vault İÇİ dosya entegrasyonu için DEĞİL — o iş `vault-dosya-entegrasyonu`
-  skill'inindir (kaynak: docs/obsidian.txt Bölüm 11, standart Rev-7).
-- Panel drop/posta kutusu akışı için de değil (V3 Bölüm 15).
+- "su klasoru duzenle", "tekrarlari bul", "indirilenleri toparla" benzeri taleplerde.
+- Vault ICI dosya entegrasyonu icin DEGIL - o is `vault-dosya-entegrasyonu`
+  skill'inindir (kaynak: docs/obsidian.txt Bolum 11, standart Rev-7).
+- Panel drop/posta kutusu akisi icin de degil (V3 Bolum 15).
 
 ## Gereksinimler
 
 - Windows PowerShell 5.1+ (Get-ChildItem, Get-FileHash, Measure-Object).
-- Anahtar / API anahtarı / ücretli servis: YOK (eşleme: obsidian.txt Bölüm 18).
+- Anahtar / API anahtari / ucretli servis: YOK (esleme: obsidian.txt Bolum 18).
 
-## Adımlar (sıralı)
+## Adimlar (sirali)
 
-1. **KAPSAM NETLEŞTİR** (en fazla 3 soru): hangi dizin · ne kadar agresif
-   (öneri/taşıma) · dokunulmayacaklar (aktif proje, gizli, arşiv).
-2. **TARA (salt okunur):** dosya sayısı, tür dağılımı, boyut, tarih aralığı,
-   açık sorunlar. Örnek:
+1. **KAPSAM NETLESTIR** (en fazla 3 soru): hangi dizin - ne kadar agresif
+   (oneri/tasima) - dokunulmayacaklar (aktif proje, gizli, arsiv).
+2. **TARA (salt okunur):** dosya sayisi, tur dagilimi, boyut, tarih araligi,
+   acik sorunlar. Ornek:
    `Get-ChildItem -Path <dizin> -Recurse -File | Group-Object Extension | Sort-Object Count -Descending`
-3. **TEKRARLARI BUL:** aynı SHA256 = kesin tekrar:
+3. **TEKRARLARI BUL:** ayni SHA256 = kesin tekrar:
    `Get-ChildItem -Path <dizin> -Recurse -File | Get-FileHash -Algorithm SHA256 |
     Group-Object Hash | Where-Object Count -gt 1`
-   Benzer boyut+isim adayları rapora "aday" olarak yazılır, kesin sayılmaz.
-4. **PLAN SUN** (markdown tablo): mevcut durum → önerilen yapı → taşınacaklar
-   (eski ad, yeni yer, gerekçe) → karar bekleyenler. Henüz hiçbir dosya taşınmaz.
-5. **ONAY-1 (liste onayı):** plan tabloyla OZKAN'a sunulur; onay gelmeden
-   uygulama başlamaz. Taşıma onayı liste onayı DEĞİLDİR.
-6. **UYGULA:** onaylı plana göre taşı/yeniden adlandır. SİLME YOK:
-   - tekrar/gereksiz sınıfı → "İkiz_Gereksiz_Bos_" klasörüne TAŞINIR (silinmez),
-   - kararsız dosya → yerinde bırakılır ve rapora düşülür.
-   - Korunan alanlara (Salon, 00_Ortak, V3 dosyaları, registry, mcp,
+   Benzer boyut+isim adaylari rapora "aday" olarak yazilir, kesin sayilmaz.
+4. **PLAN SUN** (markdown tablo): mevcut durum -> onerilen yapi -> tasinacaklar
+   (eski ad, yeni yer, gerekce) -> karar bekleyenler. Henuz hicbir dosya tasinmaz.
+5. **ONAY-1 (liste onayi):** plan tabloyla OZKAN'a sunulur; onay gelmeden
+   uygulama baslamaz. Tasima onayi liste onayi DEGILDIR.
+6. **UYGULA:** onayli plana gore tasi/yeniden adlandir. SILME YOK:
+   - tekrar/gereksiz sinifi -> "Ikiz_Gereksiz_Bos_" klasorune TASINIR (silinmez),
+   - kararsiz dosya -> yerinde birakilir ve rapora dusulur.
+   - Korunan alanlara (Salon, 00_Ortak, V3 dosyalari, registry, mcp,
      credentials) yazma/silme YOK.
-7. **ONAY-2 + DOĞRULAMA + KANIT:** uygulama sonu onayı ayrı alınır; aynı
-   dizin yeniden taranır = 0 hata kanıtlanır; kanıt dosyası:
+7. **ONAY-2 + DOGRULAMA + KANIT:** uygulama sonu onayi ayri alinir; ayni
+   dizin yeniden taranir = 0 hata kanitlanir; kanit dosyasi:
    `99_PROJE_DISI\OPENCODE\Is_Tarihi_Kisa_Aciklama.txt`.
 
-## Güvenlik kuralları (HypeOrbit kilitleri)
+## Guvenlik kurallari (HypeOrbit kilitleri)
 
-- Her taşıma rapora tek tek yazılır; geri alınamaz adım (silme) yoktur.
-- Vault içinde çalışılırsa entegrasyonun 8 bölümü ve Bölüm 12 protokolü
-  (rapor / kontrol / 0 hata / 2 dk bekleme) bu skill'in yerine geçer.
-- Şifre, token, API anahtarı okunsa bile yazılmaz; yalnız değişken adı geçer.
-- Ücretli araç kullanılmaz; karşılık Bölüm 18 tablosundan bulunur, yoksa
-  görev durur ve OZKAN'a sorulur.
-- Dil: OZKAN ile Türkçe. Test edilmemiş işlem tamamlandı sayılmaz.
-- Uydurma yok: bilinmeyen "okunamad"/"karar bekliyor" olarak raporlanır.
+- Her tasima rapora tek tek yazilir; geri alinamaz adim (silme) yoktur.
+- Vault icinde calisilirsa entegrasyonun 8 bolumu ve Bolum 12 protokolu
+  (rapor / kontrol / 0 hata / 2 dk bekleme) bu skill'in yerine gecer.
+- Sifre, token, API anahtari okunsa bile yazilmaz; yalniz degisken adi gecer.
+- Ucretli arac kullanilmaz; karsilik Bolum 18 tablosundan bulunur, yoksa
+  gorev durur ve OZKAN'a sorulur.
+- Dil: OZKAN ile Turkce. Test edilmemis islem tamamlandi sayilmaz.
+- Uydurma yok: bilinmeyen "okunamad"/"karar bekliyor" olarak raporlanir.
 
-## Çıktı / Kanıt
+## Cikti / Kanit
 
-- Plan tablosu (önce → sonra, gerekçe %), uygulama raporu (taşıma sayısı,
-  karar listesi, hatalar), kanıt dosyası, gerekirse audit.jsonl notu.
+- Plan tablosu (once -> sonra, gerekce %), uygulama raporu (tasima sayisi,
+  karar listesi, hatalar), kanit dosyasi, gerekirse audit.jsonl notu.
 
-## İlgili skill'ler
+## Ilgili skill'ler
 
-- `vault-dosya-entegrasyonu` — vault içi 8 bölümlük entegrasyon (docs/obsidian.txt)
-- `quarantine-scan` — karantina taraması (core_skills/quarantine-scan.md)
-- `param-lock` — parametre kilidi (core_skills/param-lock.md)
+- `vault-dosya-entegrasyonu` - vault ici 8 bolumluk entegrasyon (docs/obsidian.txt)
+- `quarantine-scan` - karantina taramasi (core_skills/quarantine-scan.md)
+- `param-lock` - parametre kilidi (core_skills/param-lock.md)
