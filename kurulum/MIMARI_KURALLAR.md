@@ -118,3 +118,14 @@ Bu iki kökün dışında (C:\ veya D:\ herhangi bir yerde) proje dosyası bulun
 İstisna (proje dosyası değildir = dokunma sınıfı): Program Files 3. taraf araçları (Adobe, Google, WinRAR, VSCode, resmi Tailscale kurulumu vb.), kişisel altyapı `.ssh`, Windows sistem dosyaları.
 Yakalanan ihlal sırası: (1) doğru köke taşı, (2) taşınmıyorsa sil + güncel komutla yeniden kur.
 Denetim: `kurulum/POLITIKA_TARAMA.ps1` → hedef **VIOLATION=0**.
+
+### 7.1 SINIR - mutlak (2026-12-20 · OZKAN · tekrar teyit)
+
+`C:\HYPEORBIT_System` ve `D:\HYPEORBIT_Doc` disinda -- bir daha asla, hicbir zaman --
+yalnizca OZKAN'in verdigi net gorevler disinda HICBIR islem yapilmaz (tasima, silme,
+olusturma, degistirme, okuma-yazma dahil). Kural hem dosyanin yeri hem agent'in islemi
+icin gecerlidir. ihlalde: islem durdurulur, OZKAN'a bildirilir, gerekiyorsa geri alinir.
+
+Vaka kaydi (2026-12-20): Desktop'tan 129.139 dosya (Obsidian_Vault_Graphify_ozkan =
+129.130 + HO_PreClean_Audit = 9) izinsiz tasindi -> OZKAN kesin talimati -> geri alma
+komutu verildi (Desktop'a iade + D: kopyasi silinir) -> kural 7.1 ile mutlak hale getirildi.
