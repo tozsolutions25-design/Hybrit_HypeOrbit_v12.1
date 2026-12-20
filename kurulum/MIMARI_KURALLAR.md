@@ -106,3 +106,15 @@ Açık soru (kurulum öncesi onay): HERMES'in proje-dışı çalışma kabuğu (
 2. Proje-dışı CLI iskeleti (ortak context: vault yolu, skill keşfi, MCP config)
 3. Tools: n8n (`workflow_executor`) + OpenCode CLI — `C:\HYPEORBIT_System\tools`
 4. Test senaryosu: proje-dışı vault okuma + mailbox'a tek yazma + §5.2 eşiği 1 provası
+
+## 7. KESİN DİZİN KURALI (2026-12-20 · OZKAN · MUTLAK)
+
+Monster üzerinde HypeOrbit projesine ait **hiçbir** dosya/klasör yalnızca şunların **altında** bulunur:
+
+- `C:\HYPEORBIT_System\` ve alt klasörleri
+- `D:\HYPEORBIT_Doc\` ve alt klasörleri
+
+Bu iki kökün dışında (C:\ veya D:\ herhangi bir yerde) proje dosyası bulundurulamaz.
+İstisna (proje dosyası değildir = dokunma sınıfı): Program Files 3. taraf araçları (Adobe, Google, WinRAR, VSCode, resmi Tailscale kurulumu vb.), kişisel altyapı `.ssh`, Windows sistem dosyaları.
+Yakalanan ihlal sırası: (1) doğru köke taşı, (2) taşınmıyorsa sil + güncel komutla yeniden kur.
+Denetim: `kurulum/POLITIKA_TARAMA.ps1` → hedef **VIOLATION=0**.

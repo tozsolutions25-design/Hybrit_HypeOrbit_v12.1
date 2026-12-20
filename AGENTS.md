@@ -1,0 +1,16 @@
+# AGENTS.md — HypeOrbit (tozsolutions25-design)
+
+## KESİN DİZİN KURALI (2026-12-20 · OZKAN · MUTLAK — asla unutulmaz)
+
+Monster üzerinde HypeOrbit projesine ait hiçbir dosya/klasör yalnızca şunların altında bulunur:
+
+- `C:\HYPEORBIT_System\` (ve alt klasörleri)
+- `D:\HYPEORBIT_Doc\` (ve alt klasörleri)
+
+Bu iki kökün dışında (C:\ veya D:\ herhangi bir yerde) proje dosyası bulundurulamaz.
+İstisna (proje dosyası değildir = dokunma sınıfı): Program Files 3. taraf araçları (Adobe,
+Google, WinRAR, VSCode, resmi Tailscale kurulumu vb.), kişisel altyapı `.ssh`, Windows sistem
+dosyaları. İhlalde sıra: (1) doğru köke taşı, (2) taşınmıyorsa sil + güncel komutla yeniden kur.
+Denetim: `kurulum/POLITIKA_TARAMA.ps1` → hedef **VIOLATION=0**.
+
+Ayrıntı: `kurulum/MIMARI_KURALLAR.md` §7 · `docs/AGENTS_HypeOrbit_Kural_Duzen_V3.md`.
