@@ -10,6 +10,15 @@ sistem dosyaları. İhlalde: (1) doğru köke taşı, (2) olmuyorsa sil + günce
 Denetim: `kurulum/POLITIKA_TARAMA.ps1` → hedef VIOLATION=0. Bu kural diğer tüm kuralların
 üzerindedir; hiçbir görev bu kuralı ihlal edecek komut üretmez.
 
+## SINIR - mutlak (2026-12-20 · OZKAN · tekrar teyit)
+
+`C:\HYPEORBIT_System` ve `D:\HYPEORBIT_Doc` disinda -- bir daha asla, hicbir zaman --
+yalnizca OZKAN'in verdigi net gorevler disinda HICBIR islem yapilmaz (tasima, silme,
+olusturma, degistirme, okuma-yazma dahil). ihlalde: islem durdurulur, OZKAN'a bildirilir,
+gerekiyorsa geri alinir.
+Vaka (2026-12-20): Desktop'tan 129.139 dosya izinsiz tasindi -> geri alma komutu verildi
+-> kural mutlak hale getirildi.
+
 Hazırlayan: Agent Luna @tozecosolutions
 Sürüm: 3.0 - HypeOrbit sistemi entegrasyonlu son hal (V2 + ekler)
 
