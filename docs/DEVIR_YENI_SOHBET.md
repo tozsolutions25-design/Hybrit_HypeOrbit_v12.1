@@ -18,7 +18,7 @@
 
 - **Repo (PRIVATE):** `tozsolutions25-design/Hybrit_HypeOrbit_v12.1`
 - **Branch:** `arena/5cf2531f-hybrit-hypeorbit-v12-1` → **main'e PR ile** (asla push main'e).
-- **Son PR:** **#42 merged** (A11 envanter) · **#43 merged** (bu dalın önceki ucu) · **#44 AÇIK** (A9-2 kapatış envanteri — merge onayı OZKAN'da). Working tree temiz (untracked `docs/AGONS_TMP` = **DOKUNMA**).
+- **Son PR:** #42–#44 **merged** (A11 · devir · A9-2) · **#45 AÇIK** (A9-FIX kapanışı — merge onayı OZKAN'da). Working tree temiz (untracked `docs/AGONS_TMP` = **DOKUNMA**).
 - **PR geçmişi bugün:** #38 (AI paketi + Adli Kontrol II) · #39 (şablon v2 ASCII) · #40 (docx + iki adımlı akış) · #41 (AI paketi tek dosya: EK-C+EK-D gömülü) · #42 (A11 envanter).
 - **Tarih:** bugün 2026-12-21.
 
