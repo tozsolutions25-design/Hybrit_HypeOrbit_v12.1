@@ -18,7 +18,7 @@
 
 - **Repo (PRIVATE):** `tozsolutions25-design/Hybrit_HypeOrbit_v12.1`
 - **Branch:** `arena/5cf2531f-hybrit-hypeorbit-v12-1` → **main'e PR ile** (asla push main'e).
-- **Son PR:** **#42 merged** (A11 envanter) · **#43 merged** (bu dalın önceki ucu) · **#44 AÇIK** (A9-2 kapatış envanteri — merge onayı OZKAN'da). Working tree temiz (untracked `docs/AGONS_TMP` = **DOKUNMA**).
+- **Son PR:** #42–#44 **merged** (A11 · devir · A9-2) · **#45 AÇIK** (A9-FIX kapanışı — merge onayı OZKAN'da). Working tree temiz (untracked `docs/AGONS_TMP` = **DOKUNMA**).
 - **PR geçmişi bugün:** #38 (AI paketi + Adli Kontrol II) · #39 (şablon v2 ASCII) · #40 (docx + iki adımlı akış) · #41 (AI paketi tek dosya: EK-C+EK-D gömülü) · #42 (A11 envanter).
 - **Tarih:** bugün 2026-12-21.
 
@@ -30,7 +30,7 @@
 - **A5 KAPANDI:** `tools\.venv` (markitdown + faster-whisper, IMPORT OK).
 - **A6-probe:** canlı `01_VAULT` 12 üst = 8 bölüm + 00_Haftalik + 00_Ortak_Vault + 99_SABLONLAR + ARSIV + .obsidian; **V3 birim katmanı YOK**; Salon.md kökte YOK → **Beklet (tek dosya entegrasyonu).**
 - **A8 (kök neden KANITLI, karar bekliyor):** HO-Broker Disabled → action `C:\HypeOrbit\tools\config\starter.ps1` (C:\HypeOrbit silindi; LastRun 11.12; LastResult 267014) · HO-InitKey Disabled → `D:\HypeOrbit\ops\initkey.ps1` (17.12 taşındı; LastResult 2) · broker CANLI (broker_gate.py, approval_6 21.12 00:34, BROKER_WRITE) → **görevler eski mimari artığı.**
-- **A9 KAPANDI (A9-2, 21.12 22:46):** kök neden kanıtlı — action `-File "D:\HypeOrbit\ops\sentinel.ps1"`, **D:\HypeOrbit = YOK**; PT1H saatlik tetik dönüyor ama betik yok → LastResult 4294770688 (0xFFFD0000 = −196608, -File dosya yok imzası); state 15.12 + alerts 18.12 donuk; **kill_switch\toggle_stop.ps1 7 gündür ölü (canlı tehdit, STOP/RECOVER çalışmıyor)**; python pid 14128 = deduplicate_vault-v2.py. **A9-fix (yol kararı) OZKAN onayı bekliyor.** Log: `A9_2_PROBE_v2_20261221.log`.
+- **A9 KAPANDI (A9-2, 21.12 22:46):** kök neden kanıtlı — action `-File "D:\HypeOrbit\ops\sentinel.ps1"`, **D:\HypeOrbit = YOK**; PT1H saatlik tetik dönüyor ama betik yok → LastResult 4294770688 (0xFFFD0000 = −196608, -File dosya yok imzası); state 15.12 + alerts 18.12 donuk; **kill_switch\toggle_stop.ps1 7 gündür ölü (canlı tehdit, STOP/RECOVER çalışmıyor)**; python pid 14128 = deduplicate_vault-v2.py. **A9-FIX UYGULANDI (21.12 23:37, OZKAN onaylı):** A9-3 (23:02) = betik hiçbir yerde yok (0 eşleşme) → yeni betik `C:\HYPEORBIT_System\sentinel\sentinel.ps1` (2973 B) + action yeni yola (SYSTEM/PT1H korundu) → **LastTaskResult=0**, state 20:37:27Z taze, 3/3 OK; yedek+log `_TASIMA_YEDEK\20261221_A9FIX`. **A9 tam kapandı.** Loglar: `A9_2_PROBE_v2_20261221.log` · `A9_3_ARAMA_20261221.log`.
 - **A10 (fix hazır, onay bekliyor):** panel `HypeOrbitPanel.bat` içinde `192.168.1.13` + .vbs + görev HypeOrbitDashboard (Ready) + dinleyici 192.168.1.13:8710 pid 14368. FIX = bat'ta `-H 0.0.0.0` + restart.
 - **Şablon paketi v2 KAPANDI (PR #39/#40):** `kurulum/vault_sablonlari/` — 18/18 dosya **ASCII Türkçe** (ş→s ö→o ç→c ı→i ü→u ğ→g; grep temiz) · Bolum 8 dosya `Sablon_`→`SABLON_` öneki · Tur×5 "Dosya adı kuralı (v2)" (Salon v1.4 adları) · yeni `Sistem/SABLON_Silinecekler.md` · **iki adımlı akış:** önce txt/md/html/docx şablona çevrilip ilgili klasörlere yerleştirilir → **geriye kalan** her şey `Silinecekler/`'e taşınır (rapor→tek onay→taşı; **silme yok**) · README v2 (isim kriterleri + tür belirleme: **Akit→Çalıştır→Kopyala→Öğret** + Silinecekler akışı + 00_Ortak ilişkisi).
 - **AI paketi v1.2 KAPANDI (PR #41):** `docs/AI_PAKET_VAULT_DUZENLEME_V1.md` = **1018 satır TEK dosya, kendine yeter**: §1 görev (7 adım) · §2 emniyet (Silinecekler dâhil) · §3 hedef 8 bölüm · §4 v1.5 ek kural (4 madde) · §5 envanter 18:46 · §6 rapor formatı (ÖZET + Silinecekler: N) · EK-A Salon.md v1.4 (değiştirilmez) · EK-B Tur×5 · EK-C Bolum×8 · EK-D Sistem×5. **18/18 kaynakla birebir doğrulandı (hata 0).**
@@ -40,7 +40,7 @@
 
 | # | İş | Ne bekliyor | Senin (yeni ajan) çıkaran işin |
 |---|---|---|---|
-| **1** | **A9-2 probe TAMAM (21.12 22:46)** — kök neden kanıtlı (§2 A9 satırı) | — | **A9-fix:** A9-3 arama çıktısı → OZKAN yol kararı → betik taşı/yeniden yaz + görev action'ı güncelle → 1 saatte state tazeliyor mu doğrula → envantere PR |
+| **1** | **A9 TAMAM (21.12 23:37)** — A9-2 kök neden + A9-3 (betik yok) + **fix uygulandı** (LastResult=0, state taze, 3/3 OK) | — | Kapanış PR'ı (açıldı) → sıradaki: **#2 A8** |
 | **2** | **A8 uygulaması** — ölü görevleri kalıcı kapat + belgele | OZKAN **"evet"** kararı | Kapatma talimatı hazırla (log'lu, geri alınabilir) → o çalıştır → sen kaydet |
 | **3** | **A10 fix** — bat'ta `-H 0.0.0.0` + panel restart | OZKAN **onayı** | Düzeltme + restart talimatı → kanıt → kapanış |
 | **4** | **A6-B** — OZKAN'ın yarınki paketi gelince | Paket + 2 onay | AI paketi (§6) ile sınıflandırma raporu → ONAY → çevir-yerleştir + Silinecekler → doğrulama raporu |
@@ -82,6 +82,8 @@
 - A1g eşitlik satırı = ekleme SONRASI taze tarama.
 - A9 probe'unu eksik yazdık → A9-2 gerekli; bu sefer betiği **tam** oku.
 - A9-2 v1'de `.exe` adayı binary dökümü yapıp ekranı taşıdı → **probe adayları yalnız metin uzantısı; büyük çıktıyı loga yaz, konsola sınırlı özet; kopyalanabilir çıktı = kısa konsol.**
+- Chat'ten uzun PS satırları kopyalanınca satır ortasından bölünüyor (else/parser hatası → **sahte FARK**) → **PS bloklarında satır kısa tut (~90 kr); çıktıyı logdan doğrula.**
+- Metin dosyası md5'si satır sonuna göre değişir: aynı `folder_tree.json` Linux klonu **41d045c4** = Windows klonu **7848CC02** (LF vs CRLF) → **md5 karşılaştırmasında satır sonunu normalize et.**
 - Engelli ağlar: gyan.dev/apt/huggingface YOK; izinli: github(codeload/api), registry.npmjs, pypi, files.pythonhosted, python.org.
 
 ## §7 KABUL KRİTERLERİ
