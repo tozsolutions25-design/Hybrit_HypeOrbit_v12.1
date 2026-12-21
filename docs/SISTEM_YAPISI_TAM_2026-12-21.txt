@@ -1,0 +1,170 @@
+================================================================================
+HYPEORBIT SISTEM YAPISI - TAM HALI (C: ve D: dahil proje butunu)
+Tarih: 2026-12-21 | Kaynak: adli kontrol A-I + repo kanitlari (PR #36)
+Kisaltmalar: C = C:\HYPEORBIT_System | D = D:\HYPEORBIT_Doc
+[K] = kanitli (adli kontrol/cikti) | [T] = tasarim (repo dokumani) | [E] = EKSIK
+Esas detay: docs/DEVIR_DOSYASI_2026-12-21.txt (4 blok + EK A + EK B)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. C:\HYPEORBIT_System - PROGRAM + SISTEM VERISI (ajanlarin okudugu yer)
+--------------------------------------------------------------------------------
+C:\HYPEORBIT_System\
+|
+|-- skills_shared\                    [K] ANA KASA - tek gercek skill kaynagi (582 oge)
+|   |-- 00_Ortak_Skills\              [K] ortak skill (herkes bunu okur)
+|   |-- 01_Icerik_Medya_Marka_Skills\ [K]
+|   |-- 02_Web_SEO_GEO_SaaS_Skills\   [K]
+|   |-- 03_Pazar_Ticaret_Buyume_Skills\ [K]
+|   |-- 04_Istihbarat_Arastirma_Skills\ [K]
+|   |-- 05_Yerel_AI_GPU_Skills\       [K]
+|   |-- 06_Guvenlik_Sentinel_Skills\  [K]
+|   |-- <yuzlerce skill klasoru>\SKILL.md  [K]
+|   |-- _TOOLS\ _SEO\ _VIDEO\         [K] arac rehberleri
+|   |-- registry_skills.json          [K] skill kayit listesi
+|   \-- (vault-dosya-entegrasyonu\   [T] STANDART satir 213 - olusturulacak)
+|
+|-- hermes-home\                      [K] HERMES PROFILI (HERMES_HOME)
+|   |-- skills\                       [X] 559 GERCEK KOPYA (20.12 20:20) -> A1 ile
+|   |                                   JUNCTION'a cevrilecek: <ad> -> skills_shared\<ad>
+|   |-- plugins\obsidian\skills\      [K] 7 obsidian skill (obsidian-cli/headless/...)
+|   |-- .hub\ .locks\                 [K] Hermes ilk acilis izi (20.19)
+|   \-- (config, modeller vs.)        [K] hermes-home toplam 21243 oge
+|
+|-- config\
+|   |-- opencode\
+|   |   |-- skills\                   [K] 1640 JUNCTION -> skills_shared (SAGLIKLI)
+|   |   \-- opencode.json             [E] DOSYA YOK (OPENCODE_CONFIG hedefi bos) -> A3
+|   |-- folder_tree.json              [E] DOSYA YOK -> A4 (beklenen icerik:
+|   |                                   skills_shared/core_skills, custom_skills,
+|   |                                   registry_skills.json, 01_VAULT referansi)
+|   |-- config_master.json            [T] birimler + keywords (classify() bunu okur)
+|   \-- (Deep_seek/Gemini_Carbon ayarlari) [K] folder_tree/mcp_registry referanslari
+|
+|-- mcp\
+|   \-- mcp_registry.json             [K] 3 kayit: ho-readonly-shared (HERMES,
+|       |                               HERMES_DESKTOP, OPENCODE), ho-submit-mailbox
+|       |                               (yalniz HERMES_DESKTOP), mcp-gsc (ANAHTAR BEKLIYOR)
+|
+|-- core\                             [T] cekirdek sistem dosyalari (PRECHECK)
+|-- broker\                           [K] YAZMA KAPISI
+|   |-- approvals_state\              [K] approval_1 (17.12), approval_5 (20.12),
+|   |                                   approval_6 (21.12 00:34) + approvals_schema.json
+|   |-- quarantine\ param_locks\ broker_service\  [T]
+|
+|-- sentinel\                         [K] IZLEME
+|   |-- alerts\alerts.log             [K] son yazim 18.12 02:08 -> A9 (tazelik)
+|   |-- health_checks\sentinel_state.json [K] 15.12
+|   \-- kill_switch\                  [T]
+|
+|-- logs\                             [K]
+|   |-- audit.jsonl                   [K] hash'li zincir, seq 268 (21.12) - SAGLIKLI
+|   |-- gamer_sync.log                [K] TOZ-GAMER 15 sn heartbeat, auto_pull
+|   |-- anchors.txt error.log monster.log  [K]
+|
+|-- tools\
+|   |-- Python\                       [K] python 3.14.9 + Scripts\graphify.exe (PATH)
+|   |-- npm-global\                   [K] opencode.ps1/.cmd (PATH)
+|   \-- .venv\                        [E] YOK -> A5 yeniden kur (ensurepip+markitdown+
+|                                           faster_whisper)
+|
+|-- opencode_ops\                     [T] OpenCode yazma alani (guardedWrite hedefi,
+|                                       active_tickets)
+|-- _TASIMA_YEDEK\20261220_201759\   [K] UserProfile\.config (574), .local (38),
+|                                           .agents (1) - YEDEK, silinmez (test donemi)
+|-- (sentinel\broker\panel betikleri) [T]
+|
+ZAMANLANMIS GOREVLER (17 adet) [K]:
+  Ready: HO-Backup, HO-GCollect, HO-GitGc, HO-GraphIndex, HO-GTest, HO-Intake,
+         HO-Sentinel, HO-SentinelDaily, HO-VaultGitDaily, HypeOrbitDashboard
+  Disabled: HO-Broker, HO-InitKey  -> A8 (neden kapali + aktif et)
+
+PANEL [K]:
+  Kaynak: D:\HYPEORBIT_Doc\07_PROJELER\Hybrit_HypeOrbit_v12.1 (bu repo klonu) -> Gemini_Carbon\
+  Calisma: next start -H 192.168.1.13 -p 8710  (masaustu: HypeOrbit Panel.lnk -> wscript.exe)
+  Durum: ACIK, health 200 {"ok":true}; sadece LAN IP - 127.0.0.1 RED -> A10
+  API: GET health, ho/{state,audit,vault,outputs,graph,sim,evidence,sources,notebooks}
+       POST ho/{order,decide,mode,gamer,stop,recover,ingest,quarantine,note,friday,...}
+       worker/{heartbeat,claim,complete,status,note}
+
+--------------------------------------------------------------------------------
+2. D:\HYPEORBIT_Doc - DOKUMAN + OBSIDIAN VAULT (insanin yazdigi yer)
+--------------------------------------------------------------------------------
+D:\HYPEORBIT_Doc\
+|
+|-- 01_VAULT\                         [K] OBSIDIAN VAULT (12 ust seviye, 30 .md/3 sev)
+|   |-- .obsidian\                    [K]
+|   |-- 00_Haftalik_Not_Defterleri\   [K]
+|   |-- 00_Ortak_Vault\               [K] insan ortak bilgisi
+|   |   (NOT: 00_Ortak_Skills KLASORU YOK -> A6 OZKAN KARARI:
+|   |    (i) vault'a 00_Ortak_Skills ac (V3) ya da (ii) metinleri 00_Ortak_Vault ile hizala)
+|   |-- 01_Icerik_Medya_Marka\        [K]
+|   |-- 02_Web_SEO_GEO_SaaS\          [K]
+|   |-- 03_Pazar_B2B_Eticaret_POD\    [K]
+|   |-- 04_Istihbarat_Trend_Analiz\   [K]
+|   |-- 05_Yerel_GPU_Medya_Uretimi\   [K]
+|   |-- 06_Guvenlik_KPI_Sistem\       [K]
+|   |-- 90_EGITIM\                    [K] egitim vaultlari
+|   |-- 99_SABLONLAR\                 [X] Tur/Bolum/Sistem YOK -> C1 SABLON KUR v2
+|   |                                   (PR #34 sablonlari hazir: Tur5+Bolum8+Sistem4)
+|   \-- ARSIV\                        [K]
+|
+|   VAULT ICERIK BEKLENTISI (OZKAN, 21.12): skill vault dosyalari, n8n semalari,
+|   prompt dosyalari HENUZ YOK - OZKAN sistem tamamlandiginda iletecek.
+|   CALISMA MODELI: mimari icerikten bagimsiz kurulur; dosyalar gelince
+|   01_VAULT'a konur + onayla skills_shared'e islenir (B13 oncesi engel degil).
+|
+|-- 02_MAILBOX_IN\                    [T] gelen kutusu (PROTOKOL) - harici girdi
+|-- 03_OUTBOX_AJAN\                   [T] ajan taslaklari (panel Ciktilar gosterir)
+|-- 06_MEDYA_VE_VERI\                 [K] transkript_analiz\JOB-MXX5EAD1-HYW7.txt
+|                                           (SIMULATED_RENDER kaniti - B12 gercek
+|                                           render baglaninca kaldirilacak)
+|-- 08_ARSIV_KANIT\                   [K] EMIR-*_GPU_KANIT.txt + .sha256
+|                                           (BROKER_WRITE, audit seq 267-268)
+|
+|-- 07_PROJELER\
+|   \-- Hybrit_HypeOrbit_v12.1\        [K] BU REPO (branch arena/5cf2531f-...)
+|       |-- docs\                      [K] DEVIR, ORTAM_ENVANTERI, MIMARI_KURALLAR,
+|       |                               PROTOKOL, KATALOG, SKILL_KURULUM V1/V2/V3,
+|       |                               SISTEM_YAPISI (bu dosya), VAULT_STANDART
+|       |-- kurulum\                   [K] POLITIKA_TARAMA/UGULA, VAULT_ARAC_KUR,
+|       |                               PRECHECK, FAZ3, OPENCODE_KUR, GAMER_KUR
+|       \-- Gemini_Carbon\             [K] PANEL KAYNAGI (src/app/api/ho/...)
+|
+|-- 99_PROJE_DISI\
+|   |-- HERMES\                       [K] (5 oge) .agents\ (602 oge; skills\ 601
+|   |     GERCEK KOPYA -> A2 _shared junction), AGENTS.md, HERMES_TEST_RAPORU,
+|   |     KANIT_PROJE_DISI_TEST7, opencode.md
+|   \-- OPENCODE\                     [K] (13 oge) AGENTS.md + Is_* kanit dosyalari
+|
+GENEL KURAL (MIMARI 6.1/7.1): C disina islem YASAK; D yazma her zaman OZKAN onayi;
+her onemli bulgu docs/ORTAM_ENVANTERI.md'ye PR ile.
+
+--------------------------------------------------------------------------------
+3. KOPRU HARITASI (junction = herkes ayni raftan okusun)
+--------------------------------------------------------------------------------
+[K] CALISIR:  config\opencode\skills\<ad>  --> skills_shared\<ad>      (1640 adet)
+[E] YAPILACAK: hermes-home\skills\<ad>      --> skills_shared\<ad>      (A1 - 559 adet)
+[E] YAPILACAK: D:\...\HERMES\.agents\skills\_shared --> skills_shared  (A2 - V1 satir 40)
+[K] VAULT (insan): D:\01_VAULT (gercek dosyalar) - graphify bunu indeksler
+[K] OKUMA UCU: OPENCODE_CAGIR = 01_VAULT + skills_shared + graph.json (ucu birlikte)
+
+--------------------------------------------------------------------------------
+4. AJAN / SUREC HARITASI (21.12 anlik)
+--------------------------------------------------------------------------------
+Surec                | Durum     | Kanit
+---------------------+-----------+----------------------------------
+Panel (node x2)      | ACIK      | health 200, 192.168.1.13:8710
+Hermes (CEO) MSIX    | KURULU    | AppxPackage 2026.8478.2506.0
+  -> proje modu      | KAPALI    | surec YOK; B1: panel acilinca
+                     |           |   otomatik baslatici KURULACAK
+  -> kisisel mod     | KAPALI    | sen acinca; sinirsiz internet (B2)
+OpenCode             | KURULU    | PATH ok; surec YOK; config EKSİK (A3)
+TOZ-GAMER            | CANLI     | heartbeat 15 sn, auto_pull
+  -> gercek render   | YOK       | SIMULATED_RENDER (B12)
+Sentinel/broker      | GOREVLER  | 10 Ready; HO-Broker Disabled (A8)
+Rutin ajanlar        | GOREVLER  | günlük/haftalık görevler Ready (B7 dogrulama)
+Issiz ajanlar        | KAPALI    | model: gorev gelince baslar (B6 lifecycle)
+
+B13 KABUL TESTINE GECMEDEN ONCE TAMAMLANACAK: A1..A11 + B1..B12
+(her madde = kanitli cikti; kapanis = kanitli test, "unuttum" ile kapanmaz)
