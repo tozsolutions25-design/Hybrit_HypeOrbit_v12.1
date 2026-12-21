@@ -18,12 +18,16 @@
 ## §1 GÖREV (sıralı ve bağlayıcı)
 
 1. Bu paketin tamamını oku. Kuralları (§2, §4, EK-A) görev boyunca uygula.
-2. Sana verilen dosyaları (tek dosya entegrasyonu veya gelen kutusu) **sınıflandır**:
-   türü ne, konusu hangi bölüm, hedef yolu ne → **ÖNCE RAPOR VER** (§6 formatı).
+2. Sana verilen dosyaları (tek dosya entegrasyonu veya gelen kutusu) — **txt, md,
+   html, docx** uzantılı dosyalar dâhil — **sınıflandır**: türü ne, konusu hangi
+   bölüm, hedef yolu ne → **ÖNCE RAPOR VER** (§6 formatı).
 3. **ONAY BEKLE.** OZKAN onaylamadan **hiçbir dosyayı taşıma, yeniden adlandırma,
    silme, içeriği değiştirme.** Onay = "evet/uygun" net cevabı.
-4. Onay sonrası uygula: **önce yedek al** (taşıma öncesi kopya) → taşı/yeniden
-   adlandır → **doğrula** (hedefte var mı, kaynakta kalmadı mı) → raporla.
+4. Onay sonrası uygula: **önce yedek al** (taşıma öncesi kopya) → **geçerli
+   txt/md/html/docx içeriğini şablona çevir + ilgili klasöre yerleştir** → taşı /
+   yeniden adlandır → **doğrula** (hedefte var mı, kaynakta kalmadı mı) → raporla.
+   **Yerleştirilmeyen — geriye kalan** txt/md/html/docx artıkları ve diğer artıklar
+   §2 Silinecekler kuralına girer.
 5. Yeni dosya oluşturman gerekiyorsa **EK-B tür şablonunu** kullan; her dosya
    **Tür şablonu + Bölüm şablonu** kontrolünden geçer (§3).
 6. Gelen yeni dosyalar önce **`D:\HYPEORBIT_Doc\02_MAILBOX_IN\`** altına
@@ -45,12 +49,13 @@
 - **İsimlendirme:** ASCII Türkçe; boşluk yerine alt çizgi; çift alt çizgi yok;
   80 karakterden uzun ad yok; yeni/son/final/sürüm/tarih eki yok; dosya adı
   sistemde benzersiz.
-- **Silinecekler (v2):** işe yaramayan dosyalar — vault/skill/prompt/n8n şablonu
-  olmayan gereksiz/ikiz/yarım/kırık/eksik dosyalar (txt/md/html dahil), eski projelere
-  yol gösteren dosyalar, eski proje kurulum/sistem dosyaları, mp3/mp4/jpg medya,
-  içi boş klasörler, projede Obsidian'a ait olmayan ve sadece şu anki çalışma
-  klasöründe bulunan her şey — **silinmez, çalışma kökündeki `Silinecekler/`
-  klasörüne taşınır** (rapor → tek onay → taşı → doğrula).
+- **Silinecekler (v2):** önce **txt/md/html/docx** dosyaları şablona uygun çevrilip
+  ilgili klasörlere yerleştirilir; **geriye kalan her şey** silinmez, çalışma
+  kökündeki `Silinecekler/` klasörüne taşınır (rapor → tek onay → taşı → doğrula):
+  şablona uymayan gereksiz/ikiz/yarım/kırık/eksik dosyalar (**txt/md/html/docx**
+  dahil), eski projelere yol gösteren dosyalar, eski proje kurulum/sistem dosyaları,
+  mp3/mp4/jpg medya, içi boş klasörler, projede Obsidian'a ait olmayan ve sadece
+  şu anki çalışma klasöründe bulunan her şey.
 - **Geri alınabilirlik:** her taşımadan önce yedek; işlem raporda yazılır.
 - **Dil:** rapor ve dosya içeriği Türkçe.
 
