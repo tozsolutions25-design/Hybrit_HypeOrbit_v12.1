@@ -7,24 +7,28 @@ tarih: {{date}}
 durum: Taslak
 ---
 
-> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tür:** Skill · **Hazırlayan:** Agent Luna @tozecosolutions
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Skill · **Hazirlayan:** Agent Luna @tozecosolutions
 
-# [Skill adı]
+# [Skill adi]
 
 ## Tetik
-[Ne gelince bu skill çağrılır]
+[Ne gelince bu skill cagrilir]
 
 ## Girdi
 [ ]
 
-## Adımlar
+## Adimlar
 1. [ ]
 
-## Çıktı
+## Cikti
 [ ]
 
-## Sınırlar / Yasaklar
+## Sinirlar / Yasaklar
 [ ]
 
-## İlgili Dosyalar
+## Ilgili Dosyalar
 - [[]]
+## Dosya adi kurali (v2)
+- Hedef ad: `Konu_Eylem_SKILL/` klasoru + icinde `skill.md`
+- Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
+  80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.

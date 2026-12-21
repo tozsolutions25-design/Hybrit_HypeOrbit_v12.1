@@ -1,17 +1,17 @@
 ---
 firma: TozEcoSolutions
 marka: HypeOrbit
-tur: Haftalık Not (00_Haftalik_Not_Defterleri)
+tur: Haftalik Not (00_Haftalik_Not_Defterleri)
 hazirlayan: Agent Luna @tozecosolutions
 tarih: {{date}}
 durum: Taslak
 ---
 
-> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tür:** Haftalık Not (00_Haftalik_Not_Defterleri) · **Hazırlayan:** Agent Luna @tozecosolutions
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Haftalik Not (00_Haftalik_Not_Defterleri) · **Hazirlayan:** Agent Luna @tozecosolutions
 
 # Hafta {{date:GGGG-[W]WW}}
 
-## Öne Çıkanlar
+## One Cikanlar
 - [ ]
 
 ## Kararlar
@@ -20,5 +20,5 @@ durum: Taslak
 ## Bekleyenler
 - [ ]
 
-## İlgili Dosyalar
+## Ilgili Dosyalar
 - [[]]

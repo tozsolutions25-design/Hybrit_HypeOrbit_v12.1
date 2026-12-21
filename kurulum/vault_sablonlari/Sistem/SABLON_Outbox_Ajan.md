@@ -1,23 +1,23 @@
 ---
 firma: TozEcoSolutions
 marka: HypeOrbit
-tur: Ajan Çıkışı (03_OUTBOX_AJAN)
+tur: Ajan Cikisi (03_OUTBOX_AJAN)
 hazirlayan: Agent Luna @tozecosolutions
 tarih: {{date}}
 durum: Taslak
 ---
 
-> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tür:** Ajan Çıkışı (03_OUTBOX_AJAN) · **Hazırlayan:** Agent Luna @tozecosolutions
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Ajan Cikisi (03_OUTBOX_AJAN) · **Hazirlayan:** Agent Luna @tozecosolutions
 
-# [Görev adı]
+# [Gorev adi]
 
-| Alan | Değer |
+| Alan | Deger |
 |---|---|
-| Görev | [ ] |
-| Ajan | [opencode / diğer] |
-| Çıktı dosyası | [[]] |
+| Gorev | [ ] |
+| Ajan | [opencode / diger] |
+| Cikti dosyasi | [[]] |
 | Durum | Taslak → Teslim |
 | Teslim tarihi | {{date}} |
 
-## Sonuç
+## Sonuc
 [ ]
