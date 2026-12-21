@@ -84,6 +84,7 @@
 - A9-2 v1'de `.exe` adayı binary dökümü yapıp ekranı taşıdı → **probe adayları yalnız metin uzantısı; büyük çıktıyı loga yaz, konsola sınırlı özet; kopyalanabilir çıktı = kısa konsol.**
 - Chat'ten uzun PS satırları kopyalanınca satır ortasından bölünüyor (else/parser hatası → **sahte FARK**) → **PS bloklarında satır kısa tut (~90 kr); çıktıyı logdan doğrula.**
 - Metin dosyası md5'si satır sonuna göre değişir: aynı `folder_tree.json` Linux klonu **41d045c4** = Windows klonu **7848CC02** (LF vs CRLF) → **md5 karşılaştırmasında satır sonunu normalize et.**
+- **Pano (clipboard) yanlış içerik getirebilir** (başka pencere/eski kopya; 21.12: dizin listesi parçaları yapıştı, blok hiç çalışmadı) → **yapıştırınca ilk satır kontrolü:** bloğun kendi baş işareti görünmeli (ör. `=== KOMUT ... BASLADI ===`); farklı satır gelirse `Ctrl+C` + bloktan **taze kopya**. Sağ tık yapıştırma PS konsolunda en güvenlisi.
 - Engelli ağlar: gyan.dev/apt/huggingface YOK; izinli: github(codeload/api), registry.npmjs, pypi, files.pythonhosted, python.org.
 
 ## §7 KABUL KRİTERLERİ
