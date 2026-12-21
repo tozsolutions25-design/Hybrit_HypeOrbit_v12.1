@@ -30,7 +30,7 @@
 - **A5 KAPANDI:** `tools\.venv` (markitdown + faster-whisper, IMPORT OK).
 - **A6-probe:** canlı `01_VAULT` 12 üst = 8 bölüm + 00_Haftalik + 00_Ortak_Vault + 99_SABLONLAR + ARSIV + .obsidian; **V3 birim katmanı YOK**; Salon.md kökte YOK → **Beklet (tek dosya entegrasyonu).**
 - **A8 (kök neden KANITLI, karar bekliyor):** HO-Broker Disabled → action `C:\HypeOrbit\tools\config\starter.ps1` (C:\HypeOrbit silindi; LastRun 11.12; LastResult 267014) · HO-InitKey Disabled → `D:\HypeOrbit\ops\initkey.ps1` (17.12 taşındı; LastResult 2) · broker CANLI (broker_gate.py, approval_6 21.12 00:34, BROKER_WRITE) → **görevler eski mimari artığı.**
-- **A9 (eksik A9-2):** HO-Sentinel Ready, LastRun 21.12 18:00, **LastResult=4294770688 (0xFFFD0000)**; sentinel_state.json 12.15'te donmuş; alerts.log 12.18 → görev dönüyor ama state tazelemiyor.
+- **A9 KAPANDI (A9-2, 21.12 22:46):** kök neden kanıtlı — action `-File "D:\HypeOrbit\ops\sentinel.ps1"`, **D:\HypeOrbit = YOK**; PT1H saatlik tetik dönüyor ama betik yok → LastResult 4294770688 (0xFFFD0000 = −196608, -File dosya yok imzası); state 15.12 + alerts 18.12 donuk; **kill_switch\toggle_stop.ps1 7 gündür ölü (canlı tehdit, STOP/RECOVER çalışmıyor)**; python pid 14128 = deduplicate_vault-v2.py. **A9-fix (yol kararı) OZKAN onayı bekliyor.** Log: `A9_2_PROBE_v2_20261221.log`.
 - **A10 (fix hazır, onay bekliyor):** panel `HypeOrbitPanel.bat` içinde `192.168.1.13` + .vbs + görev HypeOrbitDashboard (Ready) + dinleyici 192.168.1.13:8710 pid 14368. FIX = bat'ta `-H 0.0.0.0` + restart.
 - **Şablon paketi v2 KAPANDI (PR #39/#40):** `kurulum/vault_sablonlari/` — 18/18 dosya **ASCII Türkçe** (ş→s ö→o ç→c ı→i ü→u ğ→g; grep temiz) · Bolum 8 dosya `Sablon_`→`SABLON_` öneki · Tur×5 "Dosya adı kuralı (v2)" (Salon v1.4 adları) · yeni `Sistem/SABLON_Silinecekler.md` · **iki adımlı akış:** önce txt/md/html/docx şablona çevrilip ilgili klasörlere yerleştirilir → **geriye kalan** her şey `Silinecekler/`'e taşınır (rapor→tek onay→taşı; **silme yok**) · README v2 (isim kriterleri + tür belirleme: **Akit→Çalıştır→Kopyala→Öğret** + Silinecekler akışı + 00_Ortak ilişkisi).
 - **AI paketi v1.2 KAPANDI (PR #41):** `docs/AI_PAKET_VAULT_DUZENLEME_V1.md` = **1018 satır TEK dosya, kendine yeter**: §1 görev (7 adım) · §2 emniyet (Silinecekler dâhil) · §3 hedef 8 bölüm · §4 v1.5 ek kural (4 madde) · §5 envanter 18:46 · §6 rapor formatı (ÖZET + Silinecekler: N) · EK-A Salon.md v1.4 (değiştirilmez) · EK-B Tur×5 · EK-C Bolum×8 · EK-D Sistem×5. **18/18 kaynakla birebir doğrulandı (hata 0).**
@@ -40,7 +40,7 @@
 
 | # | İş | Ne bekliyor | Senin (yeni ajan) çıkaran işin |
 |---|---|---|---|
-| **1** | **A9-2 probe** — HO-Sentinel action betiği okunacak (neden state tazelemiyor, 0xFFFD0000 nedir) | OZKAN çalıştırır | Hazır PS komutu ver → çıktıyı analiz et → A9 kapat → envantere PR |
+| **1** | **A9-2 probe TAMAM (21.12 22:46)** — kök neden kanıtlı (§2 A9 satırı) | — | **A9-fix:** A9-3 arama çıktısı → OZKAN yol kararı → betik taşı/yeniden yaz + görev action'ı güncelle → 1 saatte state tazeliyor mu doğrula → envantere PR |
 | **2** | **A8 uygulaması** — ölü görevleri kalıcı kapat + belgele | OZKAN **"evet"** kararı | Kapatma talimatı hazırla (log'lu, geri alınabilir) → o çalıştır → sen kaydet |
 | **3** | **A10 fix** — bat'ta `-H 0.0.0.0` + panel restart | OZKAN **onayı** | Düzeltme + restart talimatı → kanıt → kapanış |
 | **4** | **A6-B** — OZKAN'ın yarınki paketi gelince | Paket + 2 onay | AI paketi (§6) ile sınıflandırma raporu → ONAY → çevir-yerleştir + Silinecekler → doğrulama raporu |
@@ -81,6 +81,7 @@
 - **Gömülü kopya senkronu:** EK-B'de "- - Hedef ad" hatası yaşadık → **her gömmeden sonra kaynakla birebir eşitlik doğrulaması yap.**
 - A1g eşitlik satırı = ekleme SONRASI taze tarama.
 - A9 probe'unu eksik yazdık → A9-2 gerekli; bu sefer betiği **tam** oku.
+- A9-2 v1'de `.exe` adayı binary dökümü yapıp ekranı taşıdı → **probe adayları yalnız metin uzantısı; büyük çıktıyı loga yaz, konsola sınırlı özet; kopyalanabilir çıktı = kısa konsol.**
 - Engelli ağlar: gyan.dev/apt/huggingface YOK; izinli: github(codeload/api), registry.npmjs, pypi, files.pythonhosted, python.org.
 
 ## §7 KABUL KRİTERLERİ
