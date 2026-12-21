@@ -248,9 +248,8 @@ Hazırlayan: Agent Luna @tozecosolutions
 
 ## EK-B — TÜR ŞABLONLARI (kaynak: `kurulum/vault_sablonlari/Tur/` · görev kopyası)
 
-> Bölüm şablonları (`Bolum/SABLON_Bolum_00..90`) ve sistem şablonları
-> (`Sistem/SABLON_Posta_Kutusu · Outbox_Ajan · Onay · Haftalik_Not_Defteri ·
-> Silinecekler`) ayrıca verilir; Bölüm şablonunun `alan:` alanı hedef yolu söyler.
+> Bölüm şablonları **EK-C'de**, sistem şablonları **EK-D'dedir** (bu dosya
+> kendine yeterlidir); Bölüm şablonunun `alan:` alanı hedef yolu söyler.
 > Tüm paket ASCII Türkçedir (özel harfler düz harfle: s/o/c/i/u/g) — v2 · 2026-12-21.
 
 ### B.1 SABLON_Vault.md
@@ -290,7 +289,7 @@ durum: Taslak
 ## Ilgili Dosyalar
 - [[]]
 ## Dosya adi kurali (v2)
-- - Hedef ad: `Konu_Eylem_veya_Sonuc.md` (tur eki almaz)
+- Hedef ad: `Konu_Eylem_veya_Sonuc.md` (tur eki almaz)
 - Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
   80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.
 ```
@@ -329,7 +328,7 @@ durum: Taslak
 ## Ilgili Dosyalar
 - [[]]
 ## Dosya adi kurali (v2)
-- - Hedef ad: `Konu_Eylem_SKILL/` klasoru + icinde `skill.md`
+- Hedef ad: `Konu_Eylem_SKILL/` klasoru + icinde `skill.md`
 - Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
   80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.
 ```
@@ -374,7 +373,7 @@ durum: Taslak
 ## Ilgili Dosyalar
 - [[]]
 ## Dosya adi kurali (v2)
-- - Hedef ad: `Konu_Cikti_Prompt.md` (prompt basina klasor acilmaz)
+- Hedef ad: `Konu_Cikti_Prompt.md` (prompt basina klasor acilmaz)
 - Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
   80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.
 ```
@@ -413,7 +412,7 @@ durum: Taslak
 ## Ilgili Dosyalar
 - [[]]
 ## Dosya adi kurali (v2)
-- - Hedef ad: `Tetikleyici_Is.md` + ayni adli `.json` (akisa basina klasor acilmaz)
+- Hedef ad: `Tetikleyici_Is.md` + ayni adli `.json` (akisa basina klasor acilmaz)
 - Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
   80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.
 ```
@@ -443,13 +442,576 @@ durum: Taslak
 ## Guncelleme
 - Son: {{date}} · Hazirlayan: Agent Luna @tozecosolutions
 ## Dosya adi kurali (v2)
-- - Hedef ad: `00_AlanRehberi_Birim.md` / grup `00_AlanRehberi_Birim_GrupKisa.md`
+- Hedef ad: `00_AlanRehberi_Birim.md` / grup `00_AlanRehberi_Birim_GrupKisa.md`
 - Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
   80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.
+```
+
+
+## EK-C — BÖLÜM ŞABLONLARI (kaynak: `kurulum/vault_sablonlari/Bolum/` · görev kopyası)
+
+> Her Bolum sablonu 8 bolumun birine aittir; `alan:` alanı hedef yolu verir.
+
+### C.1 SABLON_Bolum_00_Haftalik_Not_Defterleri.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+alan: 01_VAULT/00_Haftalik_Not_Defterleri
+tur: Vault dersi | Skill | Prompt | n8n | Alan rehberi | Not
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+# 00_Haftalik_Not_Defterleri — [KISA ACIKLAYICI AD — Bolum 6]
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit
+> **ALAN:** 01_VAULT/00_Haftalik_Not_Defterleri · **Tur:** [tur sec] · **Hazirlayan:** Agent Luna @tozecosolutions
+
+## Amac
+[Bu dosya ne ise yarar — ilk goruste anlasilsin]
+
+## Icerik
+[Gercek icerik buraya — koseli parantezli yer tutucular silinir (Bolum 7)]
+
+## Bolum Alanlari
+| Alan | Deger |
+|---|---|
+| Hafta | [YYYY-Www] |
+| One cikanlar | [3-5 madde] |
+| Kararlar | [alinan kararlar] |
+| Bekleyenler | [acik isler] |
+
+## Kaynak (Bolum 2 — DONUSTURULMUS KAYNAK)
+- Kaynak: [pdf/txt/docx adi] → islenmis: [yeni .md adi] · 0 hata kaniti: [evet/hayir]
+- (Kaynak Ikiz_Gereksiz_Bos_'a tasindiysa yazin; istisna: "kaynak dosyayi koru")
+
+## Kullanim Yeri (tek cumle)
+[Bu dosya nerede / ne zaman kullanilir]
+
+## Ilgili Dosyalar (gercek baglanti)
+- [[]]
+
+## Durum & Onay
+- [ ] Tur sablonu kontrolu (99_SABLONLAR/Tur)
+- [ ] Bolum sablonu kontrolu (bu dosya)
+- [ ] Yerlestirme onayi (ONAY-2 / V3 Bolum 15)
+- [ ] Alan rehberine eklendi (Bolum 8 ADIM B)
+```
+
+### C.2 SABLON_Bolum_01_Icerik_Medya_Marka.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+alan: 01_VAULT/01_Icerik_Medya_Marka
+tur: Vault dersi | Skill | Prompt | n8n | Alan rehberi | Not
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+# 01_Icerik_Medya_Marka — [KISA ACIKLAYICI AD — Bolum 6]
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit
+> **ALAN:** 01_VAULT/01_Icerik_Medya_Marka · **Tur:** [tur sec] · **Hazirlayan:** Agent Luna @tozecosolutions
+
+## Amac
+[Bu dosya ne ise yarar — ilk goruste anlasilsin]
+
+## Icerik
+[Gercek icerik buraya — koseli parantezli yer tutucular silinir (Bolum 7)]
+
+## Bolum Alanlari
+| Alan | Deger |
+|---|---|
+| Icerik turu | [post/video/gorsel/blog] |
+| Kanal/Platform | [Instagram/YouTube/web...] |
+| Marka sesi | [HypeOrbit tonu] |
+| CTA | [eylem cagrisi] |
+
+## Kaynak (Bolum 2 — DONUSTURULMUS KAYNAK)
+- Kaynak: [pdf/txt/docx adi] → islenmis: [yeni .md adi] · 0 hata kaniti: [evet/hayir]
+- (Kaynak Ikiz_Gereksiz_Bos_'a tasindiysa yazin; istisna: "kaynak dosyayi koru")
+
+## Kullanim Yeri (tek cumle)
+[Bu dosya nerede / ne zaman kullanilir]
+
+## Ilgili Dosyalar (gercek baglanti)
+- [[]]
+
+## Durum & Onay
+- [ ] Tur sablonu kontrolu (99_SABLONLAR/Tur)
+- [ ] Bolum sablonu kontrolu (bu dosya)
+- [ ] Yerlestirme onayi (ONAY-2 / V3 Bolum 15)
+- [ ] Alan rehberine eklendi (Bolum 8 ADIM B)
+```
+
+### C.3 SABLON_Bolum_02_Web_SEO_GEO_SaaS.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+alan: 01_VAULT/02_Web_SEO_GEO_SaaS
+tur: Vault dersi | Skill | Prompt | n8n | Alan rehberi | Not
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+# 02_Web_SEO_GEO_SaaS — [KISA ACIKLAYICI AD — Bolum 6]
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit
+> **ALAN:** 01_VAULT/02_Web_SEO_GEO_SaaS · **Tur:** [tur sec] · **Hazirlayan:** Agent Luna @tozecosolutions
+
+## Amac
+[Bu dosya ne ise yarar — ilk goruste anlasilsin]
+
+## Icerik
+[Gercek icerik buraya — koseli parantezli yer tutucular silinir (Bolum 7)]
+
+## Bolum Alanlari
+| Alan | Deger |
+|---|---|
+| URL | [https://...] |
+| Hedef anahtar kelimeler | [kelime listesi] |
+| SEO/GEO notu | [meta/sema/ai-ozet] |
+| SaaS arac | [ucretsiz eslesen arac] |
+
+## Kaynak (Bolum 2 — DONUSTURULMUS KAYNAK)
+- Kaynak: [pdf/txt/docx adi] → islenmis: [yeni .md adi] · 0 hata kaniti: [evet/hayir]
+- (Kaynak Ikiz_Gereksiz_Bos_'a tasindiysa yazin; istisna: "kaynak dosyayi koru")
+
+## Kullanim Yeri (tek cumle)
+[Bu dosya nerede / ne zaman kullanilir]
+
+## Ilgili Dosyalar (gercek baglanti)
+- [[]]
+
+## Durum & Onay
+- [ ] Tur sablonu kontrolu (99_SABLONLAR/Tur)
+- [ ] Bolum sablonu kontrolu (bu dosya)
+- [ ] Yerlestirme onayi (ONAY-2 / V3 Bolum 15)
+- [ ] Alan rehberine eklendi (Bolum 8 ADIM B)
+```
+
+### C.4 SABLON_Bolum_03_Pazar_B2B_Eticaret_POD.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+alan: 01_VAULT/03_Pazar_B2B_Eticaret_POD
+tur: Vault dersi | Skill | Prompt | n8n | Alan rehberi | Not
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+# 03_Pazar_B2B_Eticaret_POD — [KISA ACIKLAYICI AD — Bolum 6]
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit
+> **ALAN:** 01_VAULT/03_Pazar_B2B_Eticaret_POD · **Tur:** [tur sec] · **Hazirlayan:** Agent Luna @tozecosolutions
+
+## Amac
+[Bu dosya ne ise yarar — ilk goruste anlasilsin]
+
+## Icerik
+[Gercek icerik buraya — koseli parantezli yer tutucular silinir (Bolum 7)]
+
+## Bolum Alanlari
+| Alan | Deger |
+|---|---|
+| Urun/Nis | [urun veya nis] |
+| Hedef kitle | [kim] |
+| Fiyat/not | [fiyat araligi / POD notu] |
+| Rakip | [rakip 1-2] |
+
+## Kaynak (Bolum 2 — DONUSTURULMUS KAYNAK)
+- Kaynak: [pdf/txt/docx adi] → islenmis: [yeni .md adi] · 0 hata kaniti: [evet/hayir]
+- (Kaynak Ikiz_Gereksiz_Bos_'a tasindiysa yazin; istisna: "kaynak dosyayi koru")
+
+## Kullanim Yeri (tek cumle)
+[Bu dosya nerede / ne zaman kullanilir]
+
+## Ilgili Dosyalar (gercek baglanti)
+- [[]]
+
+## Durum & Onay
+- [ ] Tur sablonu kontrolu (99_SABLONLAR/Tur)
+- [ ] Bolum sablonu kontrolu (bu dosya)
+- [ ] Yerlestirme onayi (ONAY-2 / V3 Bolum 15)
+- [ ] Alan rehberine eklendi (Bolum 8 ADIM B)
+```
+
+### C.5 SABLON_Bolum_04_Istihbarat_Trend_Analiz.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+alan: 01_VAULT/04_Istihbarat_Trend_Analiz
+tur: Vault dersi | Skill | Prompt | n8n | Alan rehberi | Not
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+# 04_Istihbarat_Trend_Analiz — [KISA ACIKLAYICI AD — Bolum 6]
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit
+> **ALAN:** 01_VAULT/04_Istihbarat_Trend_Analiz · **Tur:** [tur sec] · **Hazirlayan:** Agent Luna @tozecosolutions
+
+## Amac
+[Bu dosya ne ise yarar — ilk goruste anlasilsin]
+
+## Icerik
+[Gercek icerik buraya — koseli parantezli yer tutucular silinir (Bolum 7)]
+
+## Bolum Alanlari
+| Alan | Deger |
+|---|---|
+| Kaynak | [site/rapor] |
+| Tarih | [YYYY-MM-DD] |
+| Trend ozeti | [1-2 cumle] |
+| Guven skoru | [yuksek/orta/dusuk + gerekce] |
+
+## Kaynak (Bolum 2 — DONUSTURULMUS KAYNAK)
+- Kaynak: [pdf/txt/docx adi] → islenmis: [yeni .md adi] · 0 hata kaniti: [evet/hayir]
+- (Kaynak Ikiz_Gereksiz_Bos_'a tasindiysa yazin; istisna: "kaynak dosyayi koru")
+
+## Kullanim Yeri (tek cumle)
+[Bu dosya nerede / ne zaman kullanilir]
+
+## Ilgili Dosyalar (gercek baglanti)
+- [[]]
+
+## Durum & Onay
+- [ ] Tur sablonu kontrolu (99_SABLONLAR/Tur)
+- [ ] Bolum sablonu kontrolu (bu dosya)
+- [ ] Yerlestirme onayi (ONAY-2 / V3 Bolum 15)
+- [ ] Alan rehberine eklendi (Bolum 8 ADIM B)
+```
+
+### C.6 SABLON_Bolum_05_Yerel_GPU_Medya_Uretimi.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+alan: 01_VAULT/05_Yerel_GPU_Medya_Uretimi
+tur: Vault dersi | Skill | Prompt | n8n | Alan rehberi | Not
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+# 05_Yerel_GPU_Medya_Uretimi — [KISA ACIKLAYICI AD — Bolum 6]
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit
+> **ALAN:** 01_VAULT/05_Yerel_GPU_Medya_Uretimi · **Tur:** [tur sec] · **Hazirlayan:** Agent Luna @tozecosolutions
+
+## Amac
+[Bu dosya ne ise yarar — ilk goruste anlasilsin]
+
+## Icerik
+[Gercek icerik buraya — koseli parantezli yer tutucular silinir (Bolum 7)]
+
+## Bolum Alanlari
+| Alan | Deger |
+|---|---|
+| Model/Preset | [model adi + preset] |
+| Parametreler | [adim/cozunurluk/seed - param_lock] |
+| Cikti yolu | [06_MEDYA_VE_VERI/...] |
+| Donanim | [GPU] |
+
+## Kaynak (Bolum 2 — DONUSTURULMUS KAYNAK)
+- Kaynak: [pdf/txt/docx adi] → islenmis: [yeni .md adi] · 0 hata kaniti: [evet/hayir]
+- (Kaynak Ikiz_Gereksiz_Bos_'a tasindiysa yazin; istisna: "kaynak dosyayi koru")
+
+## Kullanim Yeri (tek cumle)
+[Bu dosya nerede / ne zaman kullanilir]
+
+## Ilgili Dosyalar (gercek baglanti)
+- [[]]
+
+## Durum & Onay
+- [ ] Tur sablonu kontrolu (99_SABLONLAR/Tur)
+- [ ] Bolum sablonu kontrolu (bu dosya)
+- [ ] Yerlestirme onayi (ONAY-2 / V3 Bolum 15)
+- [ ] Alan rehberine eklendi (Bolum 8 ADIM B)
+```
+
+### C.7 SABLON_Bolum_06_Guvenlik_KPI_Sistem.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+alan: 01_VAULT/06_Guvenlik_KPI_Sistem
+tur: Vault dersi | Skill | Prompt | n8n | Alan rehberi | Not
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+# 06_Guvenlik_KPI_Sistem — [KISA ACIKLAYICI AD — Bolum 6]
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit
+> **ALAN:** 01_VAULT/06_Guvenlik_KPI_Sistem · **Tur:** [tur sec] · **Hazirlayan:** Agent Luna @tozecosolutions
+
+## Amac
+[Bu dosya ne ise yarar — ilk goruste anlasilsin]
+
+## Icerik
+[Gercek icerik buraya — koseli parantezli yer tutucular silinir (Bolum 7)]
+
+## Bolum Alanlari
+| Alan | Deger |
+|---|---|
+| KPI/Metrik | [olculen deger] |
+| Esik | [hedef/sinir] |
+| Kaynak veri | [nereden] |
+| Alarm | [asilirsa ne olur] |
+
+## Kaynak (Bolum 2 — DONUSTURULMUS KAYNAK)
+- Kaynak: [pdf/txt/docx adi] → islenmis: [yeni .md adi] · 0 hata kaniti: [evet/hayir]
+- (Kaynak Ikiz_Gereksiz_Bos_'a tasindiysa yazin; istisna: "kaynak dosyayi koru")
+
+## Kullanim Yeri (tek cumle)
+[Bu dosya nerede / ne zaman kullanilir]
+
+## Ilgili Dosyalar (gercek baglanti)
+- [[]]
+
+## Durum & Onay
+- [ ] Tur sablonu kontrolu (99_SABLONLAR/Tur)
+- [ ] Bolum sablonu kontrolu (bu dosya)
+- [ ] Yerlestirme onayi (ONAY-2 / V3 Bolum 15)
+- [ ] Alan rehberine eklendi (Bolum 8 ADIM B)
+```
+
+### C.8 SABLON_Bolum_90_EGITIM.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+alan: 01_VAULT/90_EGITIM
+tur: Vault dersi | Skill | Prompt | n8n | Alan rehberi | Not
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+# 90_EGITIM — [KISA ACIKLAYICI AD — Bolum 6]
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit
+> **ALAN:** 01_VAULT/90_EGITIM · **Tur:** [tur sec] · **Hazirlayan:** Agent Luna @tozecosolutions
+
+## Amac
+[Bu dosya ne ise yarar — ilk goruste anlasilsin]
+
+## Icerik
+[Gercek icerik buraya — koseli parantezli yer tutucular silinir (Bolum 7)]
+
+## Bolum Alanlari
+| Alan | Deger |
+|---|---|
+| Ders seviyesi | [baslangic/orta/ileri] |
+| Hedef kazanim | [ne ogrenilecek] |
+| Sure | [dakika] |
+| Odev | [uygulama] |
+
+## Kaynak (Bolum 2 — DONUSTURULMUS KAYNAK)
+- Kaynak: [pdf/txt/docx adi] → islenmis: [yeni .md adi] · 0 hata kaniti: [evet/hayir]
+- (Kaynak Ikiz_Gereksiz_Bos_'a tasindiysa yazin; istisna: "kaynak dosyayi koru")
+
+## Kullanim Yeri (tek cumle)
+[Bu dosya nerede / ne zaman kullanilir]
+
+## Ilgili Dosyalar (gercek baglanti)
+- [[]]
+
+## Durum & Onay
+- [ ] Tur sablonu kontrolu (99_SABLONLAR/Tur)
+- [ ] Bolum sablonu kontrolu (bu dosya)
+- [ ] Yerlestirme onayi (ONAY-2 / V3 Bolum 15)
+- [ ] Alan rehberine eklendi (Bolum 8 ADIM B)
+```
+
+---
+
+## EK-D — SİSTEM ŞABLONLARI (kaynak: `kurulum/vault_sablonlari/Sistem/` · görev kopyası)
+
+> 02/03/04/00 akışları bu şablonlarla kayıt tutar; **Silinecekler** tasıma raporudur (silme yok).
+
+### D.1 SABLON_Posta_Kutusu.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+tur: Posta Kutusu kaydi (02_MAILBOX_IN)
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Posta Kutusu kaydi (02_MAILBOX_IN) · **Hazirlayan:** Agent Luna @tozecosolutions
+
+# [Gelen dosya adi]
+
+| Alan | Deger |
+|---|---|
+| Dosya | [ad + uzanti] |
+| Tur | [pdf/docx/transkript/gorsel/...] |
+| Kaynak | [nereden geldi] |
+| Tek cumlelik ozet | [ ] |
+| Hedef bolum tahmini | [01_.. 06_.. / 90_..] |
+| Durum | Yeni → Isleniyor → Bitti |
+| ONAY-1 (Hermes) | [ ] |
+
+## Notlar
+[ ]
+```
+
+### D.2 SABLON_Outbox_Ajan.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+tur: Ajan Cikisi (03_OUTBOX_AJAN)
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Ajan Cikisi (03_OUTBOX_AJAN) · **Hazirlayan:** Agent Luna @tozecosolutions
+
+# [Gorev adi]
+
+| Alan | Deger |
+|---|---|
+| Gorev | [ ] |
+| Ajan | [opencode / diger] |
+| Cikti dosyasi | [[]] |
+| Durum | Taslak → Teslim |
+| Teslim tarihi | {{date}} |
+
+## Sonuc
+[ ]
+```
+
+### D.3 SABLON_Onay.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+tur: Onay Kaydi (04_INBOX_ONAY)
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Onay Kaydi (04_INBOX_ONAY) · **Hazirlayan:** Agent Luna @tozecosolutions
+
+# [Onay konusu]
+
+| Alan | Deger |
+|---|---|
+| Isteyen | [broker/ajan] |
+| Onay veren | Hermes / OZKAN |
+| Onay turu | ONAY-1 (gecis) / ONAY-2 (yerlestirme) |
+| Karar | Onaylandi / Reddedildi / Revizyon |
+| Tarih | {{date}} |
+
+## Gerekce
+[ ]
+```
+
+### D.4 SABLON_Haftalik_Not_Defteri.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+tur: Haftalik Not (00_Haftalik_Not_Defterleri)
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Haftalik Not (00_Haftalik_Not_Defterleri) · **Hazirlayan:** Agent Luna @tozecosolutions
+
+# Hafta {{date:GGGG-[W]WW}}
+
+## One Cikanlar
+- [ ]
+
+## Kararlar
+- [ ]
+
+## Bekleyenler
+- [ ]
+
+## Ilgili Dosyalar
+- [[]]
+```
+
+### D.5 SABLON_Silinecekler.md
+
+```markdown
+---
+firma: TozEcoSolutions
+marka: HypeOrbit
+tur: Silinecekler kaydi
+hazirlayan: Agent Luna @tozecosolutions
+tarih: {{date}}
+durum: Taslak
+---
+
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Silinecekler kaydi · **Hazirlayan:** Agent Luna @tozecosolutions
+
+# Silinecekler — tasinan dosyalar [tarih]
+
+## Kural (v2)
+
+Once **txt / md / html / docx** dosyalari incelenir; icerik gecerli **vault / skill /
+prompt / n8n sablonuna uygun cevrilir** ve **ilgili klaseflere yerlestirilir**
+(Tur + Bolum sablonlariyla). **Geriye kalan** her sey **silinmez**; calisma
+klasefinin kokundeki **`Silinecekler/`** klasefine **TASINIR** (geri alinabilir).
+Kapsam (geriye kalanlar): sablona uymayan gereksiz / ikiz / yarim / kirik / eksik
+dosyalar (**txt / md / html / docx** dahil), eski projelere yol gosteren dosyalar,
+eski proje kurulum/sistem dosyalari, mp3 benzeri ses, mp4 ve benzeri video, jpg ve
+benzeri gorsel, isimize yaramayan tum dosyalar, ici bos klasefler, projede Obsidian'a
+ait olmayan ve sadece su anki calisma klasefinda bulunan her sey.
+
+Sira: **cevir-yerlestir → envanter → bu rapor → OZKAN tek onay → tasi → dogrula.**
+Silme yok. Hedef yoksa olusturulur.
+
+## Tasinanlar
+
+| # | Dosya | Tur | Gerekce | Kaynak yol | Hedef (Silinecekler/) | Onay |
+|---|-------|-----|---------|------------|----------------------|------|
+| 1 |  |  |  |  |  |  |
+
+## Ozet
+
+- Toplam tasinan: N
+- Ici bos klasor: N
+- Medya (mp3/mp4/jpg): N
+- Onay: [ ] OZKAN · tarih: [ ]
 ```
 
 ---
 
 *Hazırlayan: Arena AI (OZKAN görevi) · 2026-12-21 · Kaynaklar: Salon.md v1.4 ·
 `kurulum/vault_sablonlari/` (PR #34; **v2 ASCII + Silinecekler · 2026-12-21**) ·
-folder_tree.json (panel) · A6-PROBE 18:46. · v1.1: Silinecekler kuralı (§2/§6) + EK-B ASCII kaynakla eşitlendi.*
+folder_tree.json (panel) · A6-PROBE 18:46. · v1.1: Silinecekler kuralı (§2/§6) + EK-B ASCII kaynakla eşitlendi. · v1.2: EK-C (8 Bölüm) + EK-D (5 Sistem) gömüldü — **tek dosya kendine yeter.***
