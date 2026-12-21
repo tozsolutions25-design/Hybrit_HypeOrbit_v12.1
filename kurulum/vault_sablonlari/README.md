@@ -50,19 +50,25 @@
 2. **Gecerli icerik mi?** Turk karari dosya adina veya geldigi klasefe gore degil,
    **icerigin ana fiiline gore** ve su sirayla verilir: **Akit → Calistir → Kopyala → Ogret**.
    Sayma kriterleri Salon.md'de (ders / skill / prompt / n8n / alan rehberi).
-   → Tur sablonu (`Tur/`) + bolum sablonu (`Bolum/`) ile yerlestirilir (ONAY-2).
+   → **sablona uygun cevrilir** ve Tur (`Tur/`) + Bolum (`Bolum/`) sablonlariyla
+   **ilgili klasefe yerlestirilir** (ONAY-2); cevrilemeyen/artan kisim Silinecekler'e gecer.
 3. **Yeni gelen dosya** → once `02_MAILBOX_IN` altina `SABLON_Posta_Kutusu` kaydi
    (ONAY-1) → islenir → yerine konur (ONAY-2).
 4. **Asagidakilerden biri** → **SILINECEKLER akisi** (asagi).
 
 ## SILINECEKLER AKISI (v2 — zorunlu)
 
-Tasima oncesi raporun **"Silinecekler"** bolumune yazilir; **OZKAN'in tek onayiyla**
-calisma klasorunun kokindeki **`Silinecekler/`** klasefine **TASINIR — silinmez**
-(geri alinabilir). Kapsam:
+**Adim 1 — once cevir-yerlestir:** calisma klasefindaki **txt / md / html / docx**
+dosyalari incelenir; icerik gecerli **vault / skill / prompt / n8n sablonuna uygun
+cevrilir** (Tur + Bolum sablonlariyla) ve **ilgili klaseflere yerlestirilir** (ONAY-2).
+**Adim 2 — sonra tasima:** geriye kalan her sey asagidaki kapsamdir.
 
-- **vault / skill / prompt / n8n sablonu OLMAYAN** gereksiz, **ikiz**, **yarim**,
-  **kirik**, **eksik** dosyalar (txt/md/html uzantilari dahil)
+Tasima raporun **"Silinecekler"** bolumune yazilir; **OZKAN'in tek onayiyla**
+calisma klasorunun kokundeki **`Silinecekler/`** klasefine **TASINIR — silinmez**
+(geri alinabilir). Kapsam (geriye kalanlar):
+
+- **vault / skill / prompt / n8n sablonuna cevrilemeyen / uymayan** gereksiz,
+  **ikiz**, **yarim**, **kirik**, **eksik** dosyalar (**txt / md / html / docx** dahil)
 - **eski projelere yol gosteren** dosyalar
 - **eski projelerin kurulum ve sistem dosyalari**
 - **mp3** gibi ses, **mp4** ve benzeri video, **jpg** ve benzeri gorsel dosyalar
