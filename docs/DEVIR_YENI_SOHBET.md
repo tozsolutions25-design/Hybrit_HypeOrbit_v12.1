@@ -73,6 +73,7 @@
 - `docs/SISTEM_YAPISI_TAM.md` · `docs/DEVIR DOSYASI 2026-12-21…` → eski devirler (geçmiş).
 - Salon.md v1.4 → AI paketi **EK-A**'da tam metin (kaynak: OZKAN uploads kopyası; canlı vault kökünde YOK).
 - Log: `_KOPRU_20261221.log`. Canlı kanıt: `folder_tree.json` (7848CC02) · `opencode.json` (1371 bayt) · panel `tools\hypeorbit\HypeOrbitPanel.bat`.
+- `C:\HYPEORBIT_System\core\MOD_KILIT_20261222.md` → **mod kilit kaydı (22.12, OZKAN onaylı, +R):** proje-içi = panel + CEO Hermes (tek orkestrator) + sınırlı internet; kişisel/proje-dışı = **okuma serbest** (skills_shared, 01_VAULT, mcp, tools, n8n şablonları, Obsidian Graphify), **bu kaynaklara yazma = onaysız YOK**, kendi alanı 99_PROJE_DISI serbest; `opencode.json` `model=opencode/hy4-flash-free` +R.
 
 ## §6 HATALAR/DERSLER (tekrarlanmasın)
 
@@ -85,6 +86,7 @@
 - Chat'ten uzun PS satırları kopyalanınca satır ortasından bölünüyor (else/parser hatası → **sahte FARK**) → **PS bloklarında satır kısa tut (~90 kr); çıktıyı logdan doğrula.**
 - Metin dosyası md5'si satır sonuna göre değişir: aynı `folder_tree.json` Linux klonu **41d045c4** = Windows klonu **7848CC02** (LF vs CRLF) → **md5 karşılaştırmasında satır sonunu normalize et.**
 - **Pano (clipboard) yanlış içerik getirebilir** (başka pencere/eski kopya; 21.12: dizin listesi parçaları yapıştı, blok hiç çalışmadı) → **yapıştırınca ilk satır kontrolü:** bloğun kendi baş işareti görünmeli (ör. `=== KOMUT ... BASLADI ===`); farklı satır gelirse `Ctrl+C` + bloktan **taze kopya**. Sağ tık yapıştırma PS konsolunda en güvenlisi.
+- **Konsol bloklarında `}` ile `else`/`elseif` ASLA ayrı satır olmamalı → `}else{` satır içi** (`.ps1` dosyasında serbest, konsol yapıştırmada "else tanınmadı" — 22.12, 2 hata, zararsız: hata yollarıydı) · **panel health testi = LAN IP** (`192.168.1.13:8710`; `127.0.0.1` değil — bat `-H` bind, A10).
 - Engelli ağlar: gyan.dev/apt/huggingface YOK; izinli: github(codeload/api), registry.npmjs, pypi, files.pythonhosted, python.org.
 
 ## §7 KABUL KRİTERLERİ
