@@ -57,7 +57,7 @@
 3. **%100 kanıt, tahmin yok;** bilinmeyen açıkça söylenir. Her iddia yol + sayı. ÖZ-BÜÇÜM yasak; basit anlatım; sahte/simülasyon itirafı.
 4. **ASCII TÜRKÇE (şablon paketi):** içerik ve adlarda ö/ç/ı/ü/ğ/ş YOK → o/c/i/u/g/s. **EK-A Salon.md alıntıları DEĞİŞTİRİLMEZ** (Türkçe orijinal).
 5. **Silinecekler akışı:** önce txt/md/html/docx **çevir-yerleştir** → geriye kalan (ikiz/yarım/kırık/eksik, eski proje yol/kurulum/sistem, mp3/mp4/jpg, boş klasör, Obsidian dışı her şey) → `Silinecekler/`'e **taşınır; silinmez** (rapor→tek onay→taşı→doğrula).
-6. **Mutlak sınır (PR #32 §7.1):** `C:\HYPEORBIT_System` / `D:\HYPEORBIT_Doc` dışı yalnız OZKAN görevi; ihlalde dur + bildir + geri al.
+6. **Mutlak sınır (PR #32 §7.1 + OZKAN 21.12 kesinleştirme):** çalışma alanı **yalnız** `C:\HYPEORBIT_System` / `D:\HYPEORBIT_Doc` ve ALTlari. Bu ikisi dışında dosya/klasör/konumla ilgili ajanın **hiçbir işi, taraması, sorusu, raporu YOK** (masaüstü dahil — ör. masaüstü Obsidian vault'u kesin kapsam dışı, konusu bile açılmaz). Dışarı çıkmak = dur + bildir; dışarıdaki her şey OZKAN'ın kendi alanıdir.
 7. **Kilitli alanlar:** Salon.md · 00_Ortak (varsa) · 99_SABLONLAR/ · .obsidian/ · kilitli şablonlar → fark görürsen **üzerine yazma, raporla**.
 8. **A6/İsim:** `00_ortak` adında dosya AÇILMAZ (çakışma); yeni isim öner, karar OZKAN'da; `00_Ortak_Skills` adı kalır, yeri `02_Skill/` altı.
 9. **B1 modeli ONAYLI ("kabulümdür"):** panel açılınca otomatik proje-modu + görevli ajanlar + sentinel/broker + OpenCode; kişisel mod = sınırsız internet OZKAN açınca. **B13 öncesi A+B tamamla.**
