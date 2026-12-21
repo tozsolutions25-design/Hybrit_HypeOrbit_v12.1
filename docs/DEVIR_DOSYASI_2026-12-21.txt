@@ -1,0 +1,352 @@
+================================================================================
+HYPEORBIT DEVIR DOSYASI - 2026-12-21 (v1)
+Bu dosya GitHub repo'dadir: docs/DEVIR_DOSYASI_2026-12-21.txt
+Monster'daki klon: D:\HYPEORBIT_Doc\07_PROJELER\Hybrit_HypeOrbit_v12.1 (git pull ile guncellenir)
+Yeni sohbet acilista bu dosya OKUNUR, kanit sayilir. Tahmin yok, kanit var.
+Kisaltmalar: C = C:\HYPEORBIT_System, D = D:\HYPEORBIT_Doc
+================================================================================
+
+
+================================================================================
+BLOK 1 - GUNCEL SISTEM MIMARISI (KANITLI, 21.12.2026)
+================================================================================
+
+1.1 KOK BOLME (kural: MIMARI_KURALLAR 6.1 + 7.1)
+- C:\HYPEORBIT_System  = calistirilabilir program + sistem verisi (ajanlarin okudugu yer)
+- D:\HYPEORBIT_Doc     = dokuman + Obsidian vault (insanin yazdigi yer)
+- Disari cikmak YASAK (7.1, mutlak): yalniz OZKAN gorevleri harici HICBIR islem.
+
+1.2 TEK KAYNAK (6.1) - Skills
+- Ana kasa (GERCEK): C:\HYPEORBIT_System\skills_shared
+  Kanit (C2): 582 oge, olusturma 15.12.2026, son yazim 20.12.2026 00:10
+  Icinde: 00_Ortak_Skills + 01..06 bolum skills + yuzlerce skill + registry_skills.json + _TOOLS + _SEO + _VIDEO
+- OpenCode kosesi (KOPRU - DOGRU): C:\HYPEORBIT_System\config\opencode\skills
+  Kanit (B): 1640 JUNCTION, hepsi -> skills_shared\... (ikinci kopya DEGIL)
+- Hermes kosesi (KOPYA - HATALI, duzeltilmeli): C:\HYPEORBIT_System\hermes-home\skills
+  Kanit (C2/D2/E): GERCEK KOPYA - 559 skill dizini, 4276 oge, olusturma 20.12.2026 20:20
+  Isimler skills_shared ile ortusuyor (00..06, academy-guide, ...). JUNCTION DEGIL.
+  Olusum ani: 20.12.2017-20:20 yedek/tasima oturumu ile ayni dakikalar;
+  .hub/.locks klasorleri de 20:19 - o sırada Hermes ilk kez bu dizini kurmus.
+  Kesin surec kayitta yok; zaman uyumu tasima oturumu ile (%100).
+- Proje-disi Hermes kosesi (KOPYA): D:\HYPEORBIT_Doc\99_PROJE_DISI\HERMES\.agents\skills
+  Kanit (C2): gercek kopya, 601 oge, son yazim 19.12.2026 18:24
+  V1 plani buraya _shared JUNCTION'u istiyordu (SKILL_KURULUM_SIRA_V1, satir 40) - yapilmadi.
+- Cift kopya tespiti (D2 yontem notu: skills_shared sayimi arizali cikti, 1 saydi;
+  gercek kopya kaniti C2 + E kisitli listeleri ile: hermes-home 559 = skills_shared ile ayni isimler).
+
+1.3 MCP (A kaniti - 3 kayit, hepsi duruyor)
+- ho-readonly-shared : skills_shared + mcp salt-okunur | HERMES, HERMES_DESKTOP, OPENCODE
+- ho-submit-mailbox  : 02_MAILBOX_IN + 03_OUTBOX_AJAN tek yazma | HERMES_DESKTOP
+- mcp-gsc            : Google Search Console | BEKLIYOR-ANAHTAR (durum: anahtar bekliyor)
+
+1.4 PANEL (kanit G2)
+- Next.js, port 8710, sadece LAN IP'ye bagli: 192.168.1.13:8710 (127.0.0.1 RED)
+- Kanit: api/health -> 200 {"ok":true} (21.12.2026 12:36)
+- Dinleyici: 192.168.1.13:8710, surec: node x2
+- API uclari (repo kodu): GET health, ho/{state,audit,vault,outputs,graph,sim,evidence,sources,notebooks}
+  POST ho/{order,optimize-prompt,decide,mode,release,gamer,stop,recover,ingest,quarantine,note,friday,...}
+  worker/{heartbeat,claim,complete,status,note}
+- Simulasyon mu gercek mi: ALTYAPI GERCEK (drizzle DB, hash'li audit zinciri, broker yazimi,
+  onay dosyalari). SIMULE olan: GPU render (SIMULATED_RENDER) ve metin-LLM worker baglantisi yok.
+- Onay akisi: karar tek giristen - lib/ho/decisions.ts -> actor===OZKAN zorunlu.
+  Sen ONAY verirsin; sistem otomatik brokerWrite cagirir ("broker'a yaz" demene gerek yok).
+
+1.5 HERMES (CEO)
+- Kurulu: MSIX NousResearch.HermesBundled 2026.8478.2506.0 (F1 kaniti)
+- HERMES_HOME (User + Proc): C:\HYPEORBIT_System\hermes-home  [DOGRU]
+- Surec: KAPALI (kimse acmadi / otomatik baslatma YOK)
+- 00_Ortak_Skills\skill.md: True | obsidian plugin skills: 7
+- Proje modu / kisisel mod AYRIMI SUAN YOK: tek uygulama, tek HERMES_HOME.
+  Kisisel konfig yollari (APPDATA\Hermes, .hermes vb.) YOK (F34).
+  Proje modu internet kisiti: HENUZ UYGULANMADI (1.7 madde B4).
+- MASASIUSTU KISAYOL: HypeOrbit Panel.lnk -> wscript.exe (panel baslatici)
+
+1.6 OPENCODE (teknik gorevli)
+- PATH: C:\HYPEORBIT_System\tools\npm-global\opencode.{ps1,cmd}  [DOGRU]
+- OPENCODE_CONFIG: C:\HYPEORBIT_System\config\opencode\opencode.json
+- XDG_CONFIG_HOME: C:\HYPEORBIT_System  [DOGRU]
+- KRITIK EKSIK: opencode.json DOSYASI YOK (F2 kaniti: False) - config hedefi bosluga bakiyor
+- 00_Ortak_Skills (opencode): True (junction uzerinden)
+- Surec: KAPALI | node sureci: 2 (panel)
+- MASASIUSTU KISAYOL: OpenCode.lnk -> powershell.exe (betik baslatir)
+
+1.7 ARACLAR
+- graphify: C:\HYPEORBIT_System\tools\Python\Scripts\graphify.exe [VAR]
+- python:   C:\HYPEORBIT_System\tools\Python\python.exe [VAR] (3.14.9)
+- venv:     C:\HYPEORBIT_System\tools\.venv -> YOK (A kaniti False; ONARIM'da PASS idi -
+            tasinmis ya da silinmis olabilir - yeniden kurulacak, madde A5)
+- folder_tree.json: YOK (F5 kaniti) - Deep_seek/Gemini config'leri buna referans veriyor - madde A4
+
+1.8 VAULT (D:\HYPEORBIT_Doc\01_VAULT) - D2 kaniti, 12 ust seviye klasor
+  .obsidian | 00_Haftalik_Not_Defterleri | 00_Ortak_Vault | 01_Icerik_Medya_Marka |
+  02_Web_SEO_GEO_SaaS | 03_Pazar_B2B_Eticaret_POD | 04_Istihbarat_Trend_Analiz |
+  05_Yerel_GPU_Medya_Uretimi | 06_Guvenlik_KPI_Sistem | 90_EGITIM | 99_SABLONLAR | ARSIV
+- 00_Ortak_Skills KLASORU VAULT'TA YOK (F5: vault 00 YOK) - var olan: 00_Ortak_Vault.
+  Tutarlilik karari gerekli: ya vault'a 00_Ortak_Skills acilacak ya V3 metni
+  00_Ortak_Vault ile hizalanacak (karar: OZKAN - madde A6).
+- 99_SABLONLAR: Tur/Bolum/Sistem YOK (SABLON KUR v2 HENUZ CALISTIRILMADI) - madde C10.
+- Vault .md sayisi (3 seviye): 30 (seyrek - 2000 dosya hedefi icin henuz bos).
+
+1.9 IZLEME / OTOMATIK GOREVLER (H kaniti)
+- 17 zamanlanmis gorev var. Hazir (Ready):
+  HO-Backup, HO-GCollect, HO-GitGc, HO-GraphIndex, HO-GTest, HO-Intake,
+  HO-Sentinel, HO-SentinelDaily, HO-VaultGitDaily, HypeOrbitDashboard
+- KAPALI (Disabled): HO-Broker, HO-InitKey  -> nedeni bilinmiyor, incelenecek (madde A8)
+- Sentinel: alerts.log son 18.12.2026 02:08 | sentinel_state.json 15.12.2026
+  -> 19-21.12 arasi UYARI/heartbeat kaydi GUNCEL DEGIL (gorev calisiyor mu dogrulanacak)
+- Broker onay dosyalari: approval_1 (17.12), approval_5 (20.12), approval_6 (21.12 00:34) [CANLI]
+- Gamer senkron: logs\gamer_sync.log - TOZ-GAMER HER 15 SANIYE heartbeat, mode=auto_pull [CANLI]
+- Audit zinciri: logs\audit.jsonl seq 266-268 (21.12 10:44):
+  JOB_DONE -> BROKER_WRITE kanit -> BROKER_WRITE kanit_hash  [ZINCIR CANLI VE SAGLIKLI]
+
+1.10 GAMER (TOZ-GAMER)
+- Bagli: EVET (heartbeat + auto_pull)
+- GERCEK URETIM: HAYIR - 21.12 is emri SIMULATED_RENDER verdi
+  (JOB-MXX5EAD1-HYW7.txt: frame_000..003 noise hash, RESIM YOK)
+- Gercek render icin: GAMER uzerindeki gercek motor (ComfyUI vb.) worker'a baglanmali (madde B12)
+
+1.11 FAZ DURUMU OZETI
+- Kurulum/doğrulama (faz 1-2): TAMAMLANDI sayilabilir (kanitli)
+- Kopru duzeltmeleri (tek kaynak): %70 (opencode tam, hermes eksik)
+- Canli baglama (faz 3 - FAZ-CANLI): BASLAMADI (Hermes/OpenCode sureci yok, LLM ucu yok,
+  gercek GPU yok) - TAM LISTE BLOK 4
+
+
+================================================================================
+BLOK 2 - ILK MIMARI + TUM DEGISIKLIKLER (ZAMAN SIRASI, EKSIKSIZ)
+================================================================================
+
+[2026-12-15] ILK KURULUM KARARLARI (OZKAN onayli):
+- Kok bolme: C = program/veri, D = dokuman/vault (MIMARI_KURALLAR 6.1/7.1)
+- Skills tek kaynak: C:\skills_shared; MCP: C:\mcp; Kanit: D:\08_ARSIV_KANIT
+- Ajan protokolu: PROTOKOL_AGENTLAR_V1 -> HERMES = orkestratregor (karar, onay dengesi),
+  OPENCODE = teknik uygulayici (kod/betik), son karar HER ZAMAN OZKAN
+- Yetki: OpenCode salt-okunur skills_shared + mcp; yazma yalniz 99_PROJE_DISI\OPENCODE
+- MCP izinleri: ho-readonly-shared (herkes okur), ho-submit-mailbox (yalniz HERMES_DESKTOP)
+- Panel fikri: 8710 portu, emir (order) -> birim siniflandirma (classify) -> is (job) ->
+  onay (decide) -> kanit (broker) -> ciktilar (03_OUTBOX_AJAN)
+- Skill planlari: V1 (15 kaynak, F0-F6 fazlari) onaylandi; V2 uretli cikarildi (OZKAN);
+  V3 ClawHub->GitHub dogrulama + H4 junction scripti (hedefler: USERPROFILE .config opencode,
+  D:\HERMES .agents\skills, LOCALAPPDATA hermes)
+- Vault: 8 bolum + 00_Ortak + 00_Ortak_Skills sabit (V3 degismez) + 99_SABLONLAR
+
+[2026-12-15..18] KURULUM DALGALARI:
+- skills_shared dolduruldu (582 oge, registry_skills.json yazildi)
+- opencode config + XDG kuruldu; tools\npm-global, tools\Python (3.14.9), graphify.exe PATH'e
+- panel deposu (Gemini_Carbon) kuruldu; 17 zamanlanmis gorev olusturuldu (HO-*)
+
+[2026-12-17] TAŞIMA KARARI:
+- C:\AI ve D:\HypeOrbit artik YOK (17.12 tasindi) - KATALOG v12.1a notu
+- GAMER haritasi: TOZ-GAMER = E:\LOCAL (onayli kok) + E:\Toz_Local (kisisel)
+
+[2026-12-19] JUNCTION DALGASI 1 (opencode - BASARILI):
+- OpenCode V3 raporu -> Rev-3 duzeltmesi: GERCEK dizinler kesinlesti
+  (XDG_CONFIG_HOME=C:\HYPEORBIT_System -> config\opencode\skills)
+  (HERMES_HOME=C:\HYPEORBIT_System\hermes-home)
+- config\opencode\skills ici 1640 JUNCTION kuruldu -> skills_shared [BUGUN DE SAGLIKLI]
+- V3 notu: "+2 hedef eklenecek: config\opencode\skills ve hermes-home\skills" ->
+  opencode yapildi, HERMES YAPILMADI ("onay sonra" diye ertelendi - KOK NEDENLERDEN BIRI)
+- D:\HERMES\.agents\skills kopya olarak yazildi (19.12 18:24) - junction degil
+
+[2026-12-20] GUNLUK OLAYLAR (sirayla):
+- 10:03 POLITIKA_TARAMA guncellendi -> hedef VIOLATION=0
+- ~17:10 POLITIKA_UGULA (7.1 uygulamasi)
+- 17:xx FINAL #3: Tailscale PF 1.106.6 kuruldu (kalici - tasima/silme YOK)
+- 17:xx C:\HypeOrbit silindi (eski kok - 17.12 kararinin uygulanmasi)
+- 20:17-20:19 _TASIMA_YEDEK\20261220_201759: UserProfile\.config (574 oge), .local (38),
+  .agents (1 oge) YEDEKLENDI (UGULA7/KURTARMA oturumu)
+- 20:19-20:20 AYNI DAKIKALARDA: skills_shared'e 465 dizin yazildi VE
+  C:\HYPEORBIT_System\hermes-home\skills ILK KEZ OLUŞTU (574/559 dizin GERCEK KOPYA olarak)
+  -> "cift kopya" sorunu burada DOGDU. Kayit: E bloğu zaman damgalari.
+- 20:41 ONARIM: venv+ensurepip, markitdown, faster_whisper PASS (ParserError kalibi cozuldu)
+- Aksam: DOGRULAMA_RAPORU + SABLON KUR v1 (8 bolum Sablon_Bolum.md)
+- PR #34 MERGED (0760a8c): kurulum/vault_sablonlari/ (Tur 5 + Bolum 8 + Sistem 4 + README)
+- PR #35 MERGED (c339717): docs/ORTAM_ENVANTERI.md + AGENTS.md isareti
+  -> KURAL: her onemli ortam bulgusu aninda ORTAM_ENVANTERI'ye PR ile
+
+[2026-12-20 gece - 21.12] ADLI KONTROL SERISI (A..I):
+- A: MCP 3 kayit saglikli; graphify/python var; venv YOK; registry var
+- B: 624 SKILL.md dizini; 1640 junction (opencode); masaustu 2 lnk (Panel->wscript, OpenCode->ps1)
+- C2: kopya/junction gercek durumu (yukari 1.2); backup .config=574
+- D2: vault 12 klasor; hermes 559 gercek skill; yontem hatasi ile skills_shared=1 sayildi
+- E: kopma ani 20.12 20:18-20:20 kaniti
+- F1: Hermes MSIX var, surec yok, HERMES_HOME dogru
+- F2: opencode PATH dogru, opencode.json YOK, surec yok
+- F34: kisisel konfigler neredeyse bos; D:\HERMES (5 oge), D:\OPENCODE (13 kanit dosyasi)
+- F5: 00_Ortak uc yerde de var (shared/hermes/opencode); folder_tree YOK; vault 00 YOK
+- G/G2: panel LAN'da CANLI (health 200); 127.0.0.1 baglanmiyor (bound 192.168.1.13)
+- H: 17 gorev; HO-Broker/InitKey Disabled; TOZ-GAMER 15sn heartbeat; audit zinciri canli
+- GAMER is emri: SIMULATED_RENDER (gercek resim uretilmedi)
+
+[21.12] DUZELTMELER (hatali bilgiler + dogrulari):
+- "Junction hic kurulmadi" -> YANLISTI: opencode'da 1640 var (B kaniti)
+- "skills_shared bos" -> YANLISTI: 582 oge dolu (C2)
+- "OpenCode calismiyor" -> YANLIS IFDE: kurulu, surec o an kapaliydi; lnk ile aciliyor
+- "exe arama" metrigi -> YANLISTI: Hermes MSIX, kontrol Get-AppxPackage ile
+- G2'deki $R hata yigininin KOKENI: PowerShell degiskenleri KUCUK/BUYUK harf DUYARLI -
+  $r (response) ile $R (array) AYNI DEGISKEN - response objesi array'i ezdi.
+  Yeni bloklarda cevap degiskeni $resp olarak ayristirildi.
+- G2 hatasina ragmen kanit alindi: health 200 (alt kisim) + listener 192.168.1.13
+
+
+================================================================================
+BLOK 3 - SU ANKI ASAMA: MONSTER / GAMER DURUMU (21.12.2026 ~14:00)
+================================================================================
+
+MONSTER (asıl makine):
+- Panel:          ACIK ve CANLI (192.168.1.13:8710, health 200) - sadece LAN, localhost yok
+- Hermes (CEO):   KURULU, KAPALI (surec yok) - otomatik baslatma YOK
+- OpenCode:       KURULU, KAPALI - config dosyasi EKSIK (opencode.json)
+- Skills:         Kasa saglikli (582); opencode koprusu saglikli (1640 J);
+                  hermes kosesi KOPYA (559) - duzeltilmeli; D:\HERMES kosesi kopya (601)
+- Vault:          12 klasor, seyrek (30 .md); 99_SABLONLAR eksik; 00_Ortak_Skills yok
+- Izleme:         17 gorev; 10 Ready; 2 Disabled (HO-Broker, HO-InitKey);
+                  sentinel log'lari 18.12'den beri taze DEGIL
+- Kanit zinciri:  CANLI (audit.jsonl + broker + approval_6)
+- venv / folder_tree.json: YOK
+
+GAMER (TOZ-GAMER):
+- Baglanti:       CANLI (heartbeat 15sn, auto_pull mod)
+- Uretim:         SIMULASYON (SIMULATED_RENDER - resim yok)
+- Gercek motor:   worker'a baglanmadi
+
+ASAMA OZETI: Kurulum ve dogrulama bitti sayilir; simdi "tek kaynak duzeltmesi +
+canliya baglama" asamasindayiz. Sistem SAHTE DEGIL (altyapi, kanit, onay, izleme gercek);
+CANLI OLMAYAN TEK SEY: ajan surecleri + LLM ucu + gercek GPU render.
+
+
+================================================================================
+BLOK 4 - TAMAMLAMA LISTESI (SIRALI, EKSIKSIZ, ATLAMADAN)
+================================================================================
+KURAL: Her madde BIR CIKTI dosyasi uretir (_ADLI_*.txt veya kanit dosyasi).
+Hicbir madde "unuttum / kismen benim hatam" ile KAPATILMAZ; kapanis = kanitli test.
+
+--- A GRUBU: EKSIK DOSYA/DUZELTME (onayli kucuk isler) ---
+A1. hermes-home\skills KOPYASINI KOPRUYE CEVIR
+    Once: skills_shared ile icerik diff al (559 dizin karsilastir).
+    Farkli olanlar varsa (Hermes'e ozel skill) onlari tasi/say.
+    Sonra: gercek kopyayi kaldir -> her bir skill adina JUNCTION
+    (New-Item -ItemType Junction -Target skills_shared\<ad>) - V3 Rev-3'un 2. hedefi.
+    Kanit: LinkType=Junction + hedef dogrulama + sayi esitligi.
+A2. D:\HERMES\.agents\skills\_shared JUNCTION (V1 satir 40):
+    mklink /J "D:\HYPEORBIT_Doc\99_PROJE_DISI\HERMES\.agents\skills\_shared" "C:\HYPEORBIT_System\skills_shared"
+    (junction varsa tekrarlama). Kanit: fsutil reparsepoint query.
+A3. opencode.json OLUSTUR: C:\HYPEORBIT_System\config\opencode\opencode.json
+    Icinde: mcp bolumu (3 kayit) + skills yolu + model/ayarlar (mevcut config parcalarindan).
+    Kanit: opencode --version + config okuma + @ skills testi.
+A4. folder_tree.json OLUSTUR (config altinda): skills_shared, core_skills, custom_skills,
+    registry_skills.json, 01_VAULT referanslari (Deep_seek/Gemini config beklentisi).
+A5. venv YENIDEN KUR: tools\Python\python.exe -m venv tools\.venv
+    + ensurepip + markitdown + faster_whisper (ONARIM kaniti gibi PASS).
+A6. VAULT 00_Ortak_Skills KARARI: (i) vault'a 00_Ortak_Skills klasoru ac (V3 metni),
+    veya (ii) V3/PROTOKOL metinlerini 00_Ortak_Vault adiyla hizala. OZKAN KARARI.
+A7. research SKILL KOPYASI: skills_shared + opencode (D2 cift tespiti) -> tek gercek
+    skills_shared; opencode tarafi junction'a cevir (A1 ile ayni yontem).
+A8. HO-Broker ve HO-InitKey NEDEN DISABLED? -> nedenini bul (gorev gecmisi/sonuc),
+    gerekiyorsa aktif et (OZKAN onayi). Kanit: Get-ScheduledTask State=Ready.
+A9. SENTINEL TAZELIGI: HO-SentinelDaily gercekten calisiyor mu? alerts.log 19-21.12
+    arasi neden yazilmadi? -> neden + duzeltme. Kanit: taze alerts.log satiri.
+A10. PANEL LOCALHOST BAGLANTISI: 8710 sadece 192.168.1.13'te - 127.0.0.1 de acilsin
+     (bind 0.0.0.0 veya host ayari) ki localhost testleri de calissin. (onayli)
+A11. ORTAM_ENVANTERI GUNCELLEME (PR): bu dosyadaki yeni bulgular (opencode.json yok,
+     venv yok, folder_tree yok, panel LAN-only, hermes kopya, 17 gorev durumu).
+
+--- B GRUBU: CANLIYA BAGLAMA (FAZ-CANLI - asil amac) ---
+B1. PROJE MODU HERMES OTOMATIK BASLATMA (OZKAN'in modeli):
+    Panel acildiginda proje-modu Hermes (kisitli internet) arka planda baslar;
+    CEO + gorevli ajanlar + rutin ajanlar + sentinel/broker + OpenCode aktif;
+    isi olmayan ajanlar KAPALI kalir, GELDIGINDE baslar.
+    Uygulama: panel baslangic betigi -> Hermes baslat (proje profili) + surec izleme.
+    Kanit: panel acilir -> Get-Process hermes VAR + panel state'te aktif ajan listesi.
+B2. INTERNET POLITIKASI: proje modu = KISITLI erisim (firewall/proxy kurali),
+    kisisel mod = SINIRSIZ. Su an HIERBIRI YOK - kurulacak (onayli kural + kural dosyasi).
+    Ayrim mekanizmasi: HERMES_HOME/profil ayrimi (tek MSIX, iki profil) - tasarim B1 ile.
+B3. PANEL <-> HERMES KOPRUSU: source=hermes_desktop akisi + ho-submit-mailbox izni
+    kodda hazir. Test: panel'den emir -> Hermes kabul -> 03_OUTBOX_AJAN taslagi.
+B4. GERCEK LLM UCU: proje-modu Hermes gercek model cevabi versin (2+2 -> 4).
+    Kanit: panel order -> Çiktilar bolumunde GERCEK cevap (sim degil).
+B5. OPENCODE CANLI: surec baslat -> config (A3) uzerinden 3 rastgele skill testi
+    (isim + ne ise yarar) + bir teknik is emri -> kanit dosyasi.
+B6. AJAN LIFECYCLE (OZKAN modeli): is gelen birimde ajan BASLAR, bitince durur.
+    Uygulama: worker claim/complete + panel'de ajan durum gosterimi.
+    Kanit: yeni emir -> ilgili birim aktiflesir -> is bitince pasif.
+B7. RUTIN AJANLAR: gunluk (SentinelDaily, backup) + haftalik (GraphIndex, friday note)
+    gorevlerinin gercek kostugunu dogrula (log + kanit dosyasi).
+B8. ONAY AKISI TESTI: panel'de karar -> actor=OZKAN -> brokerWrite otomatik ->
+    approval dosyasi + audit satiri (zaten calisiyor; bir kez uc-uca test).
+B9. BIRIM AJANLARI KURULUMU: config_master.json units + keywords dogrula (I blok ciktisi);
+    her birim icin gorev/sorumluluk metni (PROTOKOL) yerinde mi kontrol et.
+B10. SKILL ESITLIK IZLEME: gunluk gorev - uc kosedeki (shared/hermes/opencode) sayi ve
+     isim esitligi; sapma varsa alerts.log'a yaz (A9 ile birlikte).
+B11. GRAPHIFY VAULT ENTTEGRASYONU: graphify indeksi + verifyGraph (panel graph ucu) +
+     --project --platform opencode (OZKAN'in istedigi entegrasyon).
+B12. GAMER GERCEK RENDER: TOZ-GAMER uzerindeki gercek uretim motorunu worker'a bagla
+     -> ayni "Mercedes Benz GLC" emrini tekrar GONDER -> gercek resim + kanit dosyasi.
+     SIMULATED_RENDER kaldirilmali / gercek mod gecisi.
+B13. UCLU CANLI TEST SUITESI (kabul testi):
+     (1) 2+2 emri -> gercek cevap Çiktilar'da
+     (2) gorsel emri -> gercek dosya + audit hash
+     (3) teknik is -> OpenCode kanit dosyasi
+     (4) onay ornegi -> approval + brokerWrite
+     (5) izleme -> taze alerts/heartbeat
+     (6) esitlik -> uc kose ayni sayi
+     HEPSI GECTIGINDE "SISTEM CANLI" denir.
+
+--- C GRUBU: MEVCUT PROJE KUYRUGU (onceden planli, sirasi korunur) ---
+C1.  SABLON KUR v2: PR #34'den pull -> 99_SABLONLAR\Tur(5)+Sistem(4) kopyala ->
+     8 Bolum kopyasini dogrula+SIL -> templates.json kontrol -> Obsidian UI:
+     Settings->Templates->99_SABLONLAR.
+C2.  VAULT 2000 DOSYA HAZIRLIGI (OZKAN): egitim vaultlari, promptlar, n8n semalari,
+     alan rehberleri D:\01_VAULT icine - grafig bunu bekliyor.
+C3.  GRAPHIFY PLATFORM: --project + --platform opencode (B11 ile).
+C4.  STANDART Rev-8 (VAULT_INTEGRASYON_STANDART_V1) - skills_shared kaydi guncel.
+C5.  ILK GERCEK DOSYA TESTI (vault uzerinde tam entegrasyon testi).
+C6.  GAMER VIDEO: 720p mockup -> OZKAN onayi -> 1080p/2K.
+C7.  TAMAMLANMA RAPORU -> TEST DONEMI -> YEDEK TEMIZLIGI (E onayi) -> OBSIDIAN KARARLARI.
+C8.  PROJE DISI KULLANIM dokumani (PROJE_DISI_KULLANIM.md) - kisisel mod kurallari ile
+     guncelle (B1/B2 modeline gore).
+
+--- SIRA ONCELIKLERI (tek bakista) ---
+1) A1+A2 (tek kaynak koprusu)  2) A3+A4+A5 (eksik dosyalar)  3) A6 (vault karari)
+4) B1+B2 (proje modu hermes + internet)  5) B3+B4 (panel-hermes + gercek LLM)
+6) B5+B6+B9 (opencode canli + ajan lifecycle)  7) B12 (gercek GPU)
+8) B13 (kabul testi)  9) A8+A9+A10+B7+B10 (izleme sagligi)  10) C1..C8 (kuyruk)
+
+
+================================================================================
+EK A - YENI SOHMET BASLANGIC MESAJI (kopyala-yapistir)
+================================================================================
+Repo: tozsolutions25-design/Hybrit_HypeOrbit_v12.1
+(branch: arena/5cf2531f-hybrit-hypeorbit-v12-1)
+Once docs/DEVIR_DOSYASI_2026-12-21.txt dosyasini oku, tum kanitlari ve kurallari uygula.
+Gorev: BLOK 4 madde [A1] - [sira numarasi]. Ciktilar kanitli, Turkce, PR ile.
+Kurallar: C:/D/ siniri (7.1), tek kaynak (6.1), her bulgu ORTAM_ENVANTERI'ye PR ile,
+hata gizlenmez, "unuttum/kismen benim hatam" ile kapanis YOK - kapanis = kanitli test.
+
+Not: Bu dosya + git gecmissi + ORTAM_ENVANTERI + MIMARI_KURALLAR + PROTOKOL_AGENTLAR
+birlikte okundugunda yeni sohbet bu dosyayi okuyan ajanla AYNI BILGI DUZEYINE ulasir.
+Konusma hafizasi degil, DOSYALAR esastir.
+
+================================================================================
+EK B - KISACA CEVAPLANAN SORULAR
+================================================================================
+Q: Obsidian'daki gercek dosyalarin yolu C'de kisayol olsa olmaz mi?
+A: Skill'ler icin tek GERCEK yer zaten var: skills_shared (C). Vault'ta skill dosyasi
+   YOK (00_Ortak_Vault farkli sey - insan bilgisi). Sorun kisayol degil, HERMES
+   KOSESINDEKI 559 luk GERCEK KOPYA - o kopruye cevrilecek (A1). Vault bilgisi (insan)
+   D'de gercek kalir, skill tarifleri (ajan) C'de gercek kalir; ikisi farkli icerik,
+   cakisma yok. OPENCODE_CAGIR ikisini birlikte okur.
+
+Q: Proje modu Hermes ne zaman aktif?
+A: SUAN: hicbir zaman otomatik olarak - surec yok (F1). Panel acilinca kendiliginden
+   baslamiyor. ISTENEN MODEL (B1): panel acilinca proje-modu hermes + gorevli ajanlar +
+   sentinel/broker + opencode aktif; issiz ajanlar gorev gelince baslar. Kurulacak.
+
+Q: Kisisel Hermes'i biraktim, proje modu her zaman olacak mi?
+A: Evet - BLOK 4 B1+B2 tam olarak bunu kurar. Kisisel kullanim artik opsiyonel;
+   proje yolu ana yoldur.
+
+Q: DEVIR dosyasi nerede?
+A: GitHub repo'da docs/DEVIR_DOSYASI_2026-12-21.txt. Monster'da
+   D:\HYPEORBIT_Doc\07_PROJELER\Hybrit_HypeOrbit_v12.1\docs\ altinda (git pull ile).
+================================================================================
