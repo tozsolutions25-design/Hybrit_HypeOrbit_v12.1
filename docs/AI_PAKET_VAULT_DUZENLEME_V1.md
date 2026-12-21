@@ -45,6 +45,12 @@
 - **İsimlendirme:** ASCII Türkçe; boşluk yerine alt çizgi; çift alt çizgi yok;
   80 karakterden uzun ad yok; yeni/son/final/sürüm/tarih eki yok; dosya adı
   sistemde benzersiz.
+- **Silinecekler (v2):** işe yaramayan dosyalar — vault/skill/prompt/n8n şablonu
+  olmayan gereksiz/ikiz/yarım/kırık/eksik dosyalar (txt/md/html dahil), eski projelere
+  yol gösteren dosyalar, eski proje kurulum/sistem dosyaları, mp3/mp4/jpg medya,
+  içi boş klasörler, projede Obsidian'a ait olmayan ve sadece şu anki çalışma
+  klasöründe bulunan her şey — **silinmez, çalışma kökündeki `Silinecekler/`
+  klasörüne taşınır** (rapor → tek onay → taşı → doğrula).
 - **Geri alınabilirlik:** her taşımadan önce yedek; işlem raporda yazılır.
 - **Dil:** rapor ve dosya içeriği Türkçe.
 
@@ -120,7 +126,7 @@ D:\HYPEORBIT_Doc\
 |---|-------|-------------|-----------|-------------------|------|
 | 1 | ...   | Vault dersi | 01_VAULT/02_Web_SEO_GEO_SaaS/... | ... | yok/ikiz/şüpheli |
 
-ÖZET: N dosya · N tür · N hedef bölüm · ikiz/şüpheli: N
+ÖZET: N dosya · N tür · N hedef bölüm · ikiz/şüpheli: N · Silinecekler: N
 ONAY BEKLİYOR: evet/hayır — OZKAN onaylayınca uygulanacak.
 ```
 
@@ -237,9 +243,10 @@ Hazırlayan: Agent Luna @tozecosolutions
 
 ## EK-B — TÜR ŞABLONLARI (kaynak: `kurulum/vault_sablonlari/Tur/` · görev kopyası)
 
-> Bölüm şablonları (`Bolum/Sablon_Bolum_00..90`) ve sistem şablonları
-> (`Sistem/SABLON_Posta_Kutusu · Outbox_Ajan · Onay · Haftalik_Not_Defteri`)
-> ayrıca verilir; Bölüm şablonunun `alan:` alanı hedef yolu söyler.
+> Bölüm şablonları (`Bolum/SABLON_Bolum_00..90`) ve sistem şablonları
+> (`Sistem/SABLON_Posta_Kutusu · Outbox_Ajan · Onay · Haftalik_Not_Defteri ·
+> Silinecekler`) ayrıca verilir; Bölüm şablonunun `alan:` alanı hedef yolu söyler.
+> Tüm paket ASCII Türkçedir (özel harfler düz harfle: s/o/c/i/u/g) — v2 · 2026-12-21.
 
 ### B.1 SABLON_Vault.md
 
@@ -253,30 +260,34 @@ tarih: {{date}}
 durum: Taslak
 ---
 
-> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tür:** Vault dersi · **Hazırlayan:** Agent Luna @tozecosolutions
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Vault dersi · **Hazirlayan:** Agent Luna @tozecosolutions
 
-# [Ders adı]
+# [Ders adi]
 
-## Amaç
-[İlk görüşte anlaşılsın]
+## Amac
+[Ilk goruste anlasilsin]
 
-## Kazanımlar
+## Kazanimlar
 - [ ]
 
-## İçerik
-[Gövde — köşeli parantezli yer tutucular silinir]
+## Icerik
+[Govde — koseli parantezli yer tutucular silinir]
 
-## Uygulama / Ödev
+## Uygulama / Odev
 [ ]
 
 ## Kaynak
-- Kaynak: [pdf/txt/docx] → işlenmiş: [yeni .md] · 0 hata kanıtı: [ ]
+- Kaynak: [pdf/txt/docx] → islenmis: [yeni .md] · 0 hata kaniti: [ ]
 
-## Kullanım Yeri (tek cümle)
+## Kullanim Yeri (tek cumle)
 [ ]
 
-## İlgili Dosyalar
+## Ilgili Dosyalar
 - [[]]
+## Dosya adi kurali (v2)
+- - Hedef ad: `Konu_Eylem_veya_Sonuc.md` (tur eki almaz)
+- Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
+  80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.
 ```
 
 ### B.2 SABLON_Skill.md
@@ -291,27 +302,31 @@ tarih: {{date}}
 durum: Taslak
 ---
 
-> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tür:** Skill · **Hazırlayan:** Agent Luna @tozecosolutions
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Skill · **Hazirlayan:** Agent Luna @tozecosolutions
 
-# [Skill adı]
+# [Skill adi]
 
 ## Tetik
-[Ne gelince bu skill çağrılır]
+[Ne gelince bu skill cagrilir]
 
 ## Girdi
 [ ]
 
-## Adımlar
+## Adimlar
 1. [ ]
 
-## Çıktı
+## Cikti
 [ ]
 
-## Sınırlar / Yasaklar
+## Sinirlar / Yasaklar
 [ ]
 
-## İlgili Dosyalar
+## Ilgili Dosyalar
 - [[]]
+## Dosya adi kurali (v2)
+- - Hedef ad: `Konu_Eylem_SKILL/` klasoru + icinde `skill.md`
+- Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
+  80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.
 ```
 
 ### B.3 SABLON_Prompt.md
@@ -326,33 +341,37 @@ tarih: {{date}}
 durum: Taslak
 ---
 
-> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tür:** Prompt · **Hazırlayan:** Agent Luna @tozecosolutions
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Prompt · **Hazirlayan:** Agent Luna @tozecosolutions
 
-# [Prompt adı]
+# [Prompt adi]
 
 ## Rol
 [ ]
 
-## Amaç
+## Amac
 [ ]
 
-## Bağlam
+## Baglam
 [ ]
 
-## Görev
+## Gorev
 [ ]
 
-## Kısıtlar
+## Kisitlar
 [ ]
 
-## Çıktı Formatı
+## Cikti Formati
 [ ]
 
-## Ücretsiz Araç Notu
-[Ücretli araç geçerse docs/obsidian.txt Bölüm 18 kara listesinden ücretsiz karşılığı]
+## Ucretsiz Arac Notu
+[Ucretli arac gecerse docs/obsidian.txt Bolum 18 kara listesinden ucretsiz karsiligi]
 
-## İlgili Dosyalar
+## Ilgili Dosyalar
 - [[]]
+## Dosya adi kurali (v2)
+- - Hedef ad: `Konu_Cikti_Prompt.md` (prompt basina klasor acilmaz)
+- Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
+  80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.
 ```
 
 ### B.4 SABLON_n8n.md
@@ -361,33 +380,37 @@ durum: Taslak
 ---
 firma: TozEcoSolutions
 marka: HypeOrbit
-tur: n8n şablonu
+tur: n8n sablonu
 hazirlayan: Agent Luna @tozecosolutions
 tarih: {{date}}
 durum: Taslak
 ---
 
-> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tür:** n8n şablonu · **Hazırlayan:** Agent Luna @tozecosolutions
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** n8n sablonu · **Hazirlayan:** Agent Luna @tozecosolutions
 
-# [Workflow adı]
+# [Workflow adi]
 
 ## Tetik
 [Webhook / schedule / Manuel]
 
-## Düğümler
+## Dugumler
 1. [ ]
 
-## Girdi / Çıktı
+## Girdi / Cikti
 [ ]
 
-## Güvenlik
-[Şifre/token YAZILMAZ — yalnız değişken adı]
+## Guvenlik
+[Sifre/token YAZILMAZ — yalniz degisken adi]
 
 ## Test
 [ ]
 
-## İlgili Dosyalar
+## Ilgili Dosyalar
 - [[]]
+## Dosya adi kurali (v2)
+- - Hedef ad: `Tetikleyici_Is.md` + ayni adli `.json` (akisa basina klasor acilmaz)
+- Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
+  80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.
 ```
 
 ### B.5 SABLON_AlanRehberi.md
@@ -402,21 +425,26 @@ tarih: {{date}}
 durum: Taslak
 ---
 
-> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tür:** Alan rehberi · **Hazırlayan:** Agent Luna @tozecosolutions
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Alan rehberi · **Hazirlayan:** Agent Luna @tozecosolutions
 
-# [Alan / Grup adı]
+# [Alan / Grup adi]
 
 ## Kapsam
 [ ]
 
-## Dosyalar (gerçek bağlantı)
-- [[]] — [tek cümle kullanım yeri]
+## Dosyalar (gercek baglanti)
+- [[]] — [tek cumle kullanim yeri]
 
-## Güncelleme
-- Son: {{date}} · Hazırlayan: Agent Luna @tozecosolutions
+## Guncelleme
+- Son: {{date}} · Hazirlayan: Agent Luna @tozecosolutions
+## Dosya adi kurali (v2)
+- - Hedef ad: `00_AlanRehberi_Birim.md` / grup `00_AlanRehberi_Birim_GrupKisa.md`
+- Genel: ASCII Turkce (s/o/c/i/u/g harfleri), bosluk yerine alt cizgi, cift alt cizgi yok,
+  80 karakterden uzun ad yok, yeni/son/final/surm/tarih eki yok, sistemde benzersiz.
 ```
 
 ---
 
 *Hazırlayan: Arena AI (OZKAN görevi) · 2026-12-21 · Kaynaklar: Salon.md v1.4 ·
-`kurulum/vault_sablonlari/` (PR #34) · folder_tree.json (panel) · A6-PROBE 18:46.*
+`kurulum/vault_sablonlari/` (PR #34; **v2 ASCII + Silinecekler · 2026-12-21**) ·
+folder_tree.json (panel) · A6-PROBE 18:46. · v1.1: Silinecekler kuralı (§2/§6) + EK-B ASCII kaynakla eşitlendi.*

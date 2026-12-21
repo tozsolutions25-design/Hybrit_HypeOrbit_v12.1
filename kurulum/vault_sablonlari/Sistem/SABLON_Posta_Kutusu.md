@@ -1,24 +1,24 @@
 ---
 firma: TozEcoSolutions
 marka: HypeOrbit
-tur: Posta Kutusu kaydı (02_MAILBOX_IN)
+tur: Posta Kutusu kaydi (02_MAILBOX_IN)
 hazirlayan: Agent Luna @tozecosolutions
 tarih: {{date}}
 durum: Taslak
 ---
 
-> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tür:** Posta Kutusu kaydı (02_MAILBOX_IN) · **Hazırlayan:** Agent Luna @tozecosolutions
+> **Firma:** TozEcoSolutions · **Marka:** HypeOrbit · **Tur:** Posta Kutusu kaydi (02_MAILBOX_IN) · **Hazirlayan:** Agent Luna @tozecosolutions
 
-# [Gelen dosya adı]
+# [Gelen dosya adi]
 
-| Alan | Değer |
+| Alan | Deger |
 |---|---|
-| Dosya | [ad + uzantı] |
-| Tür | [pdf/docx/transkript/görsel/...] |
+| Dosya | [ad + uzanti] |
+| Tur | [pdf/docx/transkript/gorsel/...] |
 | Kaynak | [nereden geldi] |
-| Tek cümlelik özet | [ ] |
-| Hedef bölüm tahmini | [01_.. 06_.. / 90_..] |
-| Durum | Yeni → İşleniyor → Bitti |
+| Tek cumlelik ozet | [ ] |
+| Hedef bolum tahmini | [01_.. 06_.. / 90_..] |
+| Durum | Yeni → Isleniyor → Bitti |
 | ONAY-1 (Hermes) | [ ] |
 
 ## Notlar
