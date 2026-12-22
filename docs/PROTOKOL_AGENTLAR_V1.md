@@ -63,3 +63,15 @@ f) Gizlilik: şifre/token/API anahtarı yazma (yalnız değişken adı). Abartı
 **6. Tepki kuralları.** Görev gelmeden proje alanına dokunma; belirsiz soru varsa işe başlama, sor; hata görürsen susturma — rapora yaz; OZKAN onayı gelmeden yasak alanı geçme.
 
 **7. İlk sıradaki iş.** V1+V2 skill kurulumu master prompt'unu uygula (madde 5) → kanıt dosyası + rapor. Ardından gelen teknik işler (ör. drop/attachment bug — `src/app/ui/OperationsViews.tsx`, `collectDropFiles`) görev metniyle sıraya girer.
+
+---
+
+## BLOK C — ANAYASA (2026-12-22 · OZKAN)
+
+**Doğrudan yazım = YOK.** Korumalı bölgelere (`01_VAULT`, `skills_shared`, `mcp`, `core`, `broker`, `sentinel`, `models_router`, `logs`) hiçbir ajan (Hermes, OpenCode, harici) doğrudan dosya oluşturamaz/değiştiremez. Sapma = A1 dersi (junction yerine gerçek kopya → sistem ikiye bölünür). Tespit: günlük `HO-Skill-Denetim` görevi → `logs\SKILL_DENETIM.log` + sapmada `sentinel\alerts.log`.
+
+**Yeni skill/araç/paket akışı:** (1) ihtiyaç OZKAN'a iletilir → (2) OZKAN **ayrı ayrı** onaylar → (3) içerik `C:\HYPEORBIT_System\skills_shared\<skill>\SKILL.md` olarak yazılır + `hermes-home\skills` altına **junction** köprüsü kurulur → (4) audit + kanıtlı rapor.
+
+**Pip/paket:** yalnız `C:\HYPEORBIT_System\tools\.venv` içine, OZKAN onayıyla. Hazır örnek: `markitdown==0.1.10` (21.12 A5 kurulumu, 22.12 `MARKITDOWN OK`) — **tekrar kurulmaz**.
+
+**Okuma kanalı:** `AGENTS.md` + `99_PROJE_DISI\{HERMES,OPENCODE}\AGENTS.md` = her iki ajanın kalıcı kuralı; dış prompt ile tekrar anlatılmaz.
