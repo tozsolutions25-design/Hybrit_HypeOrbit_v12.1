@@ -43,7 +43,7 @@
     "OPENCODE": ["opencode_ops/sandbox_work", "opencode_ops/active_tickets", "opencode_ops/test_proofs"],
     "WORKER": ["gpu_work"]
   },
-  "protected_zones": ["01_VAULT", "skills_shared", "mcp", "core", "broker", "sentinel", "models_router", "logs"],
+  "protected_zones": ["01_VAULT", "skills_shared", "mcp", "core", "broker", "sentinel", "models_router", "logs", "config"],
   "untrusted_sources": ["02_MAILBOX_IN", "web", "external_file", "hermes_desktop"],
   "secrets": {
     "policy": "Yalnizca ortam degiskeni ADI yazilir; deger asla dosya/log/vault icine yazilmaz.",
