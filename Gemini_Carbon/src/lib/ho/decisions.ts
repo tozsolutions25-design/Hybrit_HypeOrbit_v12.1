@@ -8,7 +8,7 @@ import type { LockParams } from "./queue";
 
 /** Single entry for every owner decision. Each handler enforces actor === OZKAN. */
  
-export async function decide(approvalId: number, decision: string, actor: string, params?: Partial<LockParams> & { dropItems?: number[] }): Promise<any> {
+export async function decide(approvalId: number, decision: string, actor: string, params?: Partial<LockParams> & { dropItems?: number[]; note?: string }): Promise<any> {
   const ap = await loadApproval(approvalId);
   switch (ap.kind) {
     case "OUTPUT":

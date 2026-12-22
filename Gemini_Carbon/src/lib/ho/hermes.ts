@@ -68,7 +68,19 @@ export async function createOrder(input: OrderInput) {
     await audit("HERMES", "UNTRUSTED_ORDER_DOWNGRADED", { source, note: "emir degil veri olarak mailbox'a alindi" });
     return { blocked: true as const, quarantine: r };
   }
+  // A+ EMIR YASAM DONGUSU (OZKAN 22.12): kesin eksik uretimi baslamadan durdurur.
+  const missing: string[] = [];
+  if (input.title.trim().length < 3) missing.push("Baslik en az 3 karakter olmali");
+  if (input.body.trim().length < 10) missing.push("Emir metni en az 10 karakter olmali (ne yapilacagini acikca yaz)");
+  if (missing.length) {
+    await audit("HERMES", "ORDER_BLOCKED_MISSING", { title: input.title.slice(0, 60), missing });
+    return { blocked: true as const, missing };
+  }
   const kind = input.kind ?? "general";
+  // Soft uyari: uretimi durdurmaz, OZKAN'a bilgi verilir (A+)
+  const warnings: string[] = [];
+  if (kind !== "general" && !input.params) warnings.push("Parametre verilmedi; varsayilan seed/workflow/timing kullanilacak");
+  if (kind === "general" && !(input.urls?.length) && !input.sourceFolder) warnings.push("Kaynak linki/klasor yok - model guncel bilgiyi dis kaynaktan dogrulayamaz (No-Guess)");
   const validUnits = loadConfig<MasterCfg>("config_master.json").units.map((u) => u.id);
   const explicit = kind === "general" && input.targetUnit && validUnits.includes(input.targetUnit) ? input.targetUnit : null;
   const { unit, lowConfidence } = explicit ? { unit: explicit, lowConfidence: false } : classify(kind, `${input.title} ${input.body}`);
@@ -85,23 +97,31 @@ export async function createOrder(input: OrderInput) {
 
   if (kind === "general") {
     await produceDraft(order.id, 1);
-    return { blocked: false as const, order: (await db.select().from(hoOrders).where(eq(hoOrders.id, order.id)))[0] };
+    if (warnings.length) await audit("HERMES", "ORDER_WARNINGS", { order: code, warnings });
+    return {
+      blocked: false as const,
+      order: (await db.select().from(hoOrders).where(eq(hoOrders.id, order.id)))[0],
+      warnings,
+    };
   }
 
   const params = defaultParams(code, input.body, input.params);
-  if (kind === "gpu") {
-    await createJob({ orderId: order.id, stage: "GPU" });
+  // A+ (OZKAN 22.12): GPU artik diger yollardaki gibi iki kademeli —
+  // onizleme (DRAFT_LOWRES) -> OZKAN uretim oncesi onayi -> FINAL_HIGHRES.
+  const lock = await createParamLock(order.id, params);
+  if (input.bypassDraft) {
+    await audit("OZKAN", "BYPASS_DRAFT_SELECTED", { order: code, lockHash: lock.hash });
+    await createJob({ orderId: order.id, stage: "FINAL_HIGHRES", lockId: lock.id, hash: lock.hash, released: true });
   } else {
-    const lock = await createParamLock(order.id, params);
-    if (input.bypassDraft) {
-      await audit("OZKAN", "BYPASS_DRAFT_SELECTED", { order: code, lockHash: lock.hash });
-      await createJob({ orderId: order.id, stage: "FINAL_HIGHRES", lockId: lock.id, hash: lock.hash, released: true });
-    } else {
-      await createJob({ orderId: order.id, stage: "DRAFT_LOWRES", lockId: lock.id, hash: lock.hash });
-    }
+    await createJob({ orderId: order.id, stage: "DRAFT_LOWRES", lockId: lock.id, hash: lock.hash });
   }
   await db.update(hoOrders).set({ status: "QUEUED_GPU", updatedAt: new Date() }).where(eq(hoOrders.id, order.id));
-  return { blocked: false as const, order: (await db.select().from(hoOrders).where(eq(hoOrders.id, order.id)))[0] };
+  if (warnings.length) await audit("HERMES", "ORDER_WARNINGS", { order: code, warnings });
+  return {
+    blocked: false as const,
+    order: (await db.select().from(hoOrders).where(eq(hoOrders.id, order.id)))[0],
+    warnings,
+  };
 }
 
 type RouterCfg = {
@@ -189,7 +209,7 @@ async function draftFromNim(
 }
 
 /** Unit agent writes a draft to OUTBOX; HERMES checks it and forwards to INBOX_ONAY + approval queue. */
-async function produceDraft(orderId: number, version: number) {
+async function produceDraft(orderId: number, version: number, note?: string) {
   const [o] = await db.select().from(hoOrders).where(eq(hoOrders.id, orderId));
   const cfg = loadConfig<MasterCfg>("config_master.json");
   const unit = cfg.units.find((u) => u.id === o.unit);
@@ -207,6 +227,7 @@ async function produceDraft(orderId: number, version: number) {
     `HypeOrbit birim taslagi uret. Birim: ${unit?.name ?? o.unit}. ` +
       `Gorev: ${o.title}. Emir: ${o.body}.` +
       (srcLines.length ? ` Kaynaklar:${srcLines.join(" ")}` : "") +
+      (note ? ` Degisiklik notu (OZKAN): ${note}.` : "") +
       ` Bolumler: Kapsam, Yaklasim, Adimlar, Riskler. Turkce, abartisiz yaz.`,
   );
   const draft = [
@@ -220,6 +241,7 @@ async function produceDraft(orderId: number, version: number) {
     o.body,
     ...srcLines,
     ``,
+    ...(note ? [`## Degisiklik notu (OZKAN)`, note, ``] : []),
     ...(nim ? [`## Model taslagi (${nim.model})`, nim.text, ``] : []),
     `## Taslak plan`,
     `1. Kapsam ve kaynaklar belirlenir (dis veri GUVENILMEYEN kabul edilir).`,
@@ -244,7 +266,7 @@ async function produceDraft(orderId: number, version: number) {
 
 export type Decision = "APPROVE" | "REVISE" | "REJECT" | "APPROVE_HIGHRES" | "REVISE_DRAFT" | "REJECT_CANCEL";
 
-export async function decideOutputOrPromotion(approvalId: number, decision: Decision, actor: string, params?: Partial<LockParams>) {
+export async function decideOutputOrPromotion(approvalId: number, decision: Decision, actor: string, params?: Partial<LockParams> & { note?: string }) {
   await requireOwner(actor, `decide:${decision}`, { approvalId });
   const ap = await loadApproval(approvalId);
   if (ap.status !== "PENDING") throw new HoError("BAD_STATE", `Onay #${approvalId} zaten ${ap.status}`);
@@ -273,10 +295,11 @@ export async function decideOutputOrPromotion(approvalId: number, decision: Deci
       await db.update(hoOrders).set({ status: "REJECTED", updatedAt: new Date() }).where(eq(hoOrders.id, order.id));
       return { ok: true };
     }
+    const note = (params as { note?: string } | undefined)?.note;
     await markApproval(ap.id, "REVISED", decision, "OZKAN");
-    await audit("OZKAN", "APPROVAL_DECIDED", { approvalId, decision, order: order.code });
+    await audit("OZKAN", "APPROVAL_DECIDED", { approvalId, decision, order: order.code, ...(note ? { note } : {}) });
     const version = ((ap.payload as { version?: number }).version ?? 1) + 1;
-    await produceDraft(order.id, version);
+    await produceDraft(order.id, version, note);
     return { ok: true, revisedVersion: version };
   }
 
@@ -298,10 +321,12 @@ export async function decideOutputOrPromotion(approvalId: number, decision: Deci
     return { ok: true, finalJob: job.code };
   }
   if (decision === "REVISE_DRAFT") {
+    const { note, ...rest } = (params ?? {}) as Partial<LockParams> & { note?: string };
     await markApproval(ap.id, "REVISED", decision, "OZKAN");
-    await audit("OZKAN", "APPROVAL_DECIDED", { approvalId, decision, order: order.code });
+    await audit("OZKAN", "APPROVAL_DECIDED", { approvalId, decision, order: order.code, ...(note ? { note } : {}) });
     const old = (await db.select().from(hoParamLocks).where(eq(hoParamLocks.orderId, order.id)).orderBy(desc(hoParamLocks.id)).limit(1))[0];
-    const merged = { ...(old.params as LockParams), ...(params ?? {}) } as LockParams;
+    const merged = { ...(old.params as LockParams), ...rest } as LockParams;
+    if (note) merged.prompt = `${merged.prompt}\nDEGISIKLIK_NOTU: ${note}`;
     const lock = await createParamLock(order.id, merged);
     const job = await createJob({ orderId: order.id, stage: "DRAFT_LOWRES", lockId: lock.id, hash: lock.hash });
     await db.update(hoOrders).set({ status: "QUEUED_GPU", updatedAt: new Date() }).where(eq(hoOrders.id, order.id));

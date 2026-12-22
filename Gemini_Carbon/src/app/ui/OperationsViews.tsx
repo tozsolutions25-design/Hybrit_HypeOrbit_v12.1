@@ -246,6 +246,11 @@ export function OrdersView({
       urls: urls.length ? urls : undefined,
       sourceFolder: f.sourceFolder || undefined,
     });
+    if (r?.blocked && Array.isArray(r.missing)) {
+      // A+ eksik-kontrol: form korunur, eksikler soylene uretim baslamaz
+      setQNote({ ok: false, msg: `Emir eksik — üretim başlamadı: ${r.missing.join(" · ")}` });
+      return;
+    }
     if (r) {
       setF({
         title: "",
@@ -265,12 +270,19 @@ export function OrdersView({
       setAdvOpen(false);
       if (r.blocked) {
         setQNote({ ok: false, msg: "Emir karantinaya alındı — ek dosyalar yüklenmedi." });
-      } else if (queued.length && r.order?.code) {
-        const files = await Promise.all(queued.map((x) => b64FromFile(x)));
-        const up = await run("Ek dosya yükle", "sources", { op: "upload", code: r.order.code, files });
-        if (up) {
-          setQueued([]);
-          setQNote({ ok: true, msg: `${files.length} dosya → 02_MAILBOX_IN/projeler/${r.order.code} yüklendi (kartın Kaynaklar alanında görünür).` });
+      } else {
+        const warn = r.warnings?.length ? ` · Uyarı: ${r.warnings.join(" · ")}` : "";
+        if (queued.length && r.order?.code) {
+          const files = await Promise.all(queued.map((x) => b64FromFile(x)));
+          const up = await run("Ek dosya yükle", "sources", { op: "upload", code: r.order.code, files });
+          if (up) {
+            setQueued([]);
+            setQNote({ ok: true, msg: `${files.length} dosya → 02_MAILBOX_IN/projeler/${r.order.code} yüklendi (kartın Kaynaklar alanında görünür).${warn}` });
+          } else if (warn) {
+            setQNote({ ok: true, msg: `Emir ${r.order?.code ?? ""} alındı${warn}` });
+          }
+        } else if (warn) {
+          setQNote({ ok: true, msg: `Emir ${r.order?.code ?? ""} alındı${warn}` });
         }
       }
     }
@@ -323,7 +335,7 @@ export function OrdersView({
               >
                 <option value="general">Genel (Birim → Onay)</option>
                 <option value="media">Medya (DRAFT → FINAL)</option>
-                <option value="gpu">Ağır GPU (Kuyruk)</option>
+                <option value="gpu">Ağır GPU (Önizleme → Onay → Final)</option>
               </select>
             </div>
             <div>
@@ -764,6 +776,7 @@ function OrderSources({ code, run, busy }: { code: string; run: RunFn; busy: boo
    ========================================================================= */
 export function ApprovalsView({ st, run, busy, onSelectUnit }: { st: S; run: RunFn; busy: boolean; onSelectUnit: (id: string) => void }) {
   const [seed, setSeed] = useState<Record<number, string>>({});
+  const [notes, setNotes] = useState<Record<number, string>>({});
   const [kindFilter, setKindFilter] = useState("ALL");
   // VAULT_BATCH: hangi maddeler onaydan çıkarılacak (approvalId -> item.i -> true=çıkar)
   const [drops, setDrops] = useState<Record<number, Record<number, boolean>>>({});
@@ -798,6 +811,18 @@ export function ApprovalsView({ st, run, busy, onSelectUnit }: { st: S; run: Run
       { d: "OPENCODE_CAGIR", label: "OPENCODE_ÇAĞIR", tone: "base" },
       { d: "RED", label: "RED", tone: "danger" },
     ];
+  };
+
+  // A+ revizyon notu: REVISE / REVISE_DRAFT kararlariyla notu decide'e tasi
+  const mkParams = (a: S, d: string): Record<string, unknown> | undefined => {
+    const base =
+      d === "REVISE_DRAFT" && seed[a.id]
+        ? { seed: Number(seed[a.id]) }
+        : a.kind === "VAULT_BATCH" && d === "APPROVE"
+          ? { dropItems: Object.entries(drops[a.id] ?? {}).filter(([, v]) => v).map(([k]) => Number(k)) }
+          : undefined;
+    const note = (d === "REVISE" || d === "REVISE_DRAFT") && notes[a.id]?.trim() ? { note: notes[a.id].trim() } : undefined;
+    return base || note ? { ...(base ?? {}), ...(note ?? {}) } : undefined;
   };
 
   const pending = (st.pending ?? []).filter((a: S) => kindFilter === "ALL" || a.kind === kindFilter);
@@ -917,6 +942,21 @@ export function ApprovalsView({ st, run, busy, onSelectUnit }: { st: S; run: Run
                   </pre>
                 )}
 
+                {(a.kind === "OUTPUT" || a.kind === "HIGHRES_PROMOTION") && (
+                  <div className="mb-3">
+                    <label className="mb-1 block text-[10.5px] text-slate-400">
+                      Değişiklik notu (REVISE / REVISE_DRAFT ile yeni üretime gider)
+                    </label>
+                    <textarea
+                      className={`${inputCls} resize-none py-1.5 text-xs`}
+                      rows={2}
+                      value={notes[a.id] ?? ""}
+                      onChange={(e) => setNotes({ ...notes, [a.id]: e.target.value })}
+                      placeholder="örn. logo yuvarlak olsun, renk mavi, bölüm başlıkları ekle"
+                    />
+                  </div>
+                )}
+
                 <div className="flex flex-wrap gap-2">
                   {decisionsFor(a.kind).map(({ d, label, tone }) => (
                     <button
@@ -924,18 +964,7 @@ export function ApprovalsView({ st, run, busy, onSelectUnit }: { st: S; run: Run
                       type="button"
                       disabled={busy}
                       className={tone === "primary" ? btnPrimary : tone === "success" ? btnSuccess : tone === "danger" ? btnDanger : btnBase}
-                      onClick={() =>
-                        run(`${label} #${a.id}`, "decide", {
-                          id: a.id,
-                          decision: d,
-                          params:
-                            d === "REVISE_DRAFT" && seed[a.id]
-                              ? { seed: Number(seed[a.id]) }
-                              : a.kind === "VAULT_BATCH" && d === "APPROVE"
-                                ? { dropItems: Object.entries(drops[a.id] ?? {}).filter(([, v]) => v).map(([k]) => Number(k)) }
-                                : undefined,
-                        })
-                      }
+                      onClick={() => run(`${label} #${a.id}`, "decide", { id: a.id, decision: d, params: mkParams(a, d) })}
                     >
                       {label}
                     </button>

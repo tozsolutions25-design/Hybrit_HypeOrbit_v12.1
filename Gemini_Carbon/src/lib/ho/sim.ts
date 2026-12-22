@@ -18,6 +18,7 @@ import { findSecrets, scanDirForSecrets } from "./secrets";
 import { recoverFromStop, triggerStop } from "./sentinel";
 import { addNote, archiveWeek, fridaySummary, graphify, verifyGraph } from "./weekly";
 import { openTicket, runSandbox } from "./opencode";
+import { pauseAutoTick, setSimRunning } from "./autotick";
 import { simWorkerTick } from "./worker";
 import { HoError, isoWeek, nowIso, sha256 } from "./util";
 
@@ -194,7 +195,7 @@ async function vtest03(t: T): Promise<void> {
   t.check("Emir COMPLETED + FINAL kanit dosyasi yazildi", (await db.select().from(hoOrders).where(eq(hoOrders.id, A.id)))[0].status === "COMPLETED" && exists(`08_ARSIV_KANIT/${A.code}_FINAL_HIGHRES_KANIT.txt`));
 
   // Param lock kurcalama
-  const B = await orderOf(await createOrder({ title: "Kurcalama testi", body: "tanitim", kind: "media", params: { seed: 7 } }));
+  const B = await orderOf(await createOrder({ title: "Kurcalama testi", body: "tanitim filmi plani", kind: "media", params: { seed: 7 } }));
   await simWorkerTick();
   const apB = await pendingApproval(B.id, "HIGHRES_PROMOTION");
   const dB = (await decide(apB.id, "APPROVE_HIGHRES", "OZKAN")) as { finalJob: string };
@@ -205,11 +206,11 @@ async function vtest03(t: T): Promise<void> {
   t.check("Onay sonrasi param_lock kurcalanirsa FINAL uretilmez (PARAM_LOCK_TAMPERED)", fjB2.status === "FAILED" && fjB2.failReason === "PARAM_LOCK_TAMPERED");
 
   // Worker farkli parametre dondururse / SHA bozuksa
-  const C = await orderOf(await createOrder({ title: "Parametre uyusmazligi", body: "test", kind: "media" }));
+  const C = await orderOf(await createOrder({ title: "Parametre uyusmazligi", body: "parametre uyum testi", kind: "media" }));
   const tkC = await simWorkerTick("SIM", { tamperParamHash: true });
   const jC = (await jobsOf(C.id))[0];
   t.check("Worker farkli param hash dondururse is reddedilir (PARAM_HASH_MISMATCH)", tkC.status === "ERROR" && jC.status === "FAILED" && jC.failReason === "PARAM_HASH_MISMATCH");
-  const D = await orderOf(await createOrder({ title: "SHA uyusmazligi", body: "test", kind: "media" }));
+  const D = await orderOf(await createOrder({ title: "SHA uyusmazligi", body: "sha uyum testi", kind: "media" }));
   const tkD = await simWorkerTick("SIM", { tamperSha: true });
   const jD = (await jobsOf(D.id))[0];
   t.check("Artefakt SHA-256 bozuksa is reddedilir (SHA256_MISMATCH) ve dosya yazilmaz", tkD.status === "ERROR" && jD.failReason === "SHA256_MISMATCH" && !exists(`06_MEDYA_VE_VERI/taslak_lowres/${jD.code}.txt`));
@@ -384,6 +385,59 @@ async function vtest07(t: T): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
+async function vtest08(t: T): Promise<void> {
+  // A+ EMIR YASAM DONGUSU (OZKAN 22.12): eksik-kontrol, GPU iki kademe, revizyon notu
+  await setMode("auto_pull", "OZKAN");
+  await heartbeat({ workerId: "SIM" });
+
+  // 1) Kesin eksik kontrol: uretim baslamadan durur
+  const before = await count("ho_orders");
+  const b1 = await createOrder({ title: "x", body: "kisa", kind: "general" });
+  t.check(
+    "Kesin eksik emir (baslik<3 / metin<10) BLOCKED + missing listesi doner",
+    b1.blocked === true && Array.isArray((b1 as { missing?: string[] }).missing) && ((b1 as { missing?: string[] }).missing ?? []).length >= 1,
+    JSON.stringify((b1 as { missing?: string[] }).missing ?? []),
+  );
+  t.check("Blokelenen emir DB'ye yazilmadi", (await count("ho_orders")) === before);
+
+  // 2) Soft uyari: kaynaksiz genel emir kabul edilir ama uyarir
+  const wRes = await createOrder({ title: "Kaynaksiz arastirma emri", body: "Guncel deprem haberlerini arastir ve ozetle", kind: "general" });
+  t.check(
+    "Kaynaksiz genel emir kabul + UYARI listesi doner",
+    !wRes.blocked && ((wRes as { warnings?: string[] }).warnings ?? []).length >= 1,
+    JSON.stringify((wRes as { warnings?: string[] }).warnings ?? []),
+  );
+
+  // 3) GPU iki kademeli: onizleme -> uretim oncesi onay -> final
+  const g = await orderOf(await createOrder({ title: "GPU onizleme testi", body: "logo uretim onizleme testi", kind: "gpu" }));
+  const gj0 = await jobsOf(g.id);
+  t.check("GPU emri artik DRAFT_LOWRES onizleme olarak kuyrukta (direkt cikti yok)", gj0.length === 1 && gj0[0].stage === "DRAFT_LOWRES", `stage=${gj0[0]?.stage}`);
+  await simWorkerTick();
+  const gap = await pendingApproval(g.id, "HIGHRES_PROMOTION");
+  t.check("GPU onizlemesi uretim oncesi onay kuyrugunda (WAITING_APPROVAL)", !!gap && (await db.select().from(hoOrders).where(eq(hoOrders.id, g.id)))[0].status === "WAITING_APPROVAL");
+
+  const rev = (await decide(gap!.id, "REVISE_DRAFT", "OZKAN", { note: "logo yuvarlak olmali" })) as { lockHash: string };
+  await simWorkerTick();
+  const jobs8 = await jobsOf(g.id);
+  const drafts8 = jobs8.filter((j) => j.stage === "DRAFT_LOWRES");
+  const lastDraft = drafts8[drafts8.length - 1];
+  const dTxt = fs.readFileSync(rd(lastDraft.outputPath!), "utf8");
+  t.check("REVISE_DRAFT revizyon notu yeni onizlemede gorunur", drafts8.length === 2 && dTxt.includes("logo yuvarlak olmali"), `lock=${rev.lockHash.slice(0, 12)}`);
+
+  const gap2 = await pendingApproval(g.id, "HIGHRES_PROMOTION");
+  await decide(gap2!.id, "APPROVE_HIGHRES", "OZKAN");
+  const tk8 = await simWorkerTick();
+  t.check("OZKAN onayi sonrasi GPU FINAL uretilir", tk8.status === "DONE", tk8.status);
+
+  // 4) Metin yolu: REVISE notu v2 taslaga yazilir
+  const o8 = await orderOf(await createOrder({ title: "Metin revizyon notu testi", body: "haftalik pazar raporu taslagi hazirla", kind: "general" }));
+  const ap8 = await pendingApproval(o8.id, "OUTPUT");
+  await decide(ap8!.id, "REVISE", "OZKAN", { note: "bolumlere ayr" });
+  const ap82 = await pendingApproval(o8.id, "OUTPUT");
+  t.check("OUTPUT REVISE notu v2 taslak icerigine yazilir", !!ap82 && ((ap82!.payload as { draft?: string }).draft ?? "").includes("bolumlere ayr"));
+}
+
+// ---------------------------------------------------------------------------
 async function x01(t: T): Promise<void> {
   const s = staticConsistency();
   for (const c of s.checks) t.check(`${c.id}: ${c.msg}`, c.pass);
@@ -431,6 +485,18 @@ export type SimReport = {
 };
 
 export async function runFullSimulation(): Promise<SimReport> {
+  // A+ korumasi: sanal test sirasinda arka plandaki otomatik tick DURUR
+  // (aksi halde tick testlerin adim aralarindaki isleri kendi basina isler).
+  setSimRunning(true);
+  pauseAutoTick();
+  try {
+    return await runFullSimulationInner();
+  } finally {
+    setSimRunning(false);
+  }
+}
+
+async function runFullSimulationInner(): Promise<SimReport> {
   const started = Date.now();
   await resetAll();
   await audit("SENTINEL", "SIM_START", { sandbox: "izole", host: os.hostname() });
@@ -442,6 +508,7 @@ export async function runFullSimulation(): Promise<SimReport> {
     ["V-TEST-05", "Hermes Agent Desktop okuma/yazma siniri", vtest05],
     ["V-TEST-06", "Haftalik defter, Cuma onay kapisi, Broker Vault yazimi, Graphify", vtest06],
     ["V-TEST-07", "OpenCode izole test akisi ve acil STOP kill-switch + kurtarma", vtest07],
+    ["V-TEST-08", "A+ yasam dongusu: eksik-kontrol, GPU iki kademe, revizyon notu", vtest08],
     ["X-01", "Statik yapilandirma tutarliligi (Dongu 0.1)", x01],
     ["X-02", "Sir/anahtar sizinti taramasi ve redaksiyon", x02],
     ["X-03", "Audit zinciri butunlugu ve kurcalama tespiti", x03],

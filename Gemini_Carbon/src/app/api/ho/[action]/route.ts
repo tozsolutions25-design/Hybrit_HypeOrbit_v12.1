@@ -16,6 +16,7 @@ import { latestSim, resetToBlank, runFullSimulation } from "@/lib/ho/sim";
 import { dashboardState, listEvidence, readEvidence } from "@/lib/ho/state";
 import { addNote, archiveWeek, fridaySummary, graphify, verifyGraph } from "@/lib/ho/weekly";
 import { simWorkerTick } from "@/lib/ho/worker";
+import { ensureAutoTick } from "@/lib/ho/autotick";
 import { isoWeek } from "@/lib/ho/util";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ type Ctx = { params: Promise<{ action: string }> };
 export async function GET(req: Request, ctx: Ctx) {
   boot();
   if (!ownerOk(req)) return NextResponse.json({ error: "yetkisiz" }, { status: 401 });
+  ensureAutoTick();
   const { action } = await ctx.params;
   const url = new URL(req.url);
   try {
@@ -84,6 +86,7 @@ export async function GET(req: Request, ctx: Ctx) {
 export async function POST(req: Request, ctx: Ctx) {
   boot();
   if (!ownerOk(req)) return NextResponse.json({ error: "yetkisiz" }, { status: 401 });
+  ensureAutoTick();
   const { action } = await ctx.params;
    
   const b: any = await req.json().catch(() => ({}));
