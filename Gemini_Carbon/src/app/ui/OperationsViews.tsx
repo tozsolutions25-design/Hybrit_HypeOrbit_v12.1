@@ -1081,9 +1081,9 @@ export function GamerView({ st, run, busy }: { st: S; run: RunFn; busy: boolean 
                 <PowerOff className="h-3.5 w-3.5 text-rose-400" /> Kapat
               </button>
             </div>
-            <button type="button" className={`${btnPrimary} py-2`} disabled={busy} onClick={() => run("Worker tick", "gamer", { op: "tick" })}>
-              <Play className="h-3.5 w-3.5" /> Worker 1 İş Al &amp; İşle
-            </button>
+            {/* A+ KALAN-4 (22.12 OZKAN): "Worker tick" butonu KALDIRILDI —
+                elle tick sim tick'ini tetikliyordu (SIM-TOZ-GAMER sahte
+                tamamlama); uretim artik autotick (gercek, 5 sn) ile. */}
           </div>
         </Panel>
       </div>
