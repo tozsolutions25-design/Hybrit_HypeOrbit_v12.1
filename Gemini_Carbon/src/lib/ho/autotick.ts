@@ -29,6 +29,6 @@ export function ensureAutoTick() {
   if (g.__hoAutoTick || g.__hoSimRunning) return;
   g.__hoAutoTick = setInterval(() => {
     if (g.__hoSimRunning) return;
-    void simWorkerTick().catch(() => {});
+    void simWorkerTick(undefined, { real: true }).catch(() => {});
   }, TICK_MS);
 }

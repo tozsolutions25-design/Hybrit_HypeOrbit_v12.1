@@ -135,7 +135,7 @@ export async function POST(req: Request, ctx: Ctx) {
         await release(String(b.job), "OZKAN");
         return NextResponse.json({ ok: true });
       case "gamer": {
-        if (b.op === "tick") return NextResponse.json(await simWorkerTick());
+        if (b.op === "tick") return NextResponse.json(await simWorkerTick(undefined, { real: true }));
         if (b.op === "online") return NextResponse.json(await heartbeat({ workerId: "SIM-TOZ-GAMER", simulated: true }));
         if (b.op === "offline") {
           await setOffline("dashboard");

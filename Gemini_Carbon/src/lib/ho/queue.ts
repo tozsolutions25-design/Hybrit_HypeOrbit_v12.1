@@ -138,7 +138,7 @@ export async function release(jobCode: string, actor: string) {
   await audit("OZKAN", "JOB_RELEASED", { job: jobCode });
 }
 
-async function failJob(jobId: number, code: string, reason: string, extra: Record<string, unknown> = {}) {
+export async function failJob(jobId: number, code: string, reason: string, extra: Record<string, unknown> = {}) {
   await db.update(hoJobs).set({ status: "FAILED", failReason: reason, updatedAt: new Date() }).where(eq(hoJobs.id, jobId));
   await audit("BROKER", "JOB_FAILED", { job: code, reason, ...extra });
 }
@@ -208,7 +208,7 @@ export async function claim(workerId: string) {
   return { reason: "NO_ELIGIBLE_JOB" as const };
 }
 
-export async function complete(args: { jobCode: string; artifactB64: string; sha256: string; paramHash?: string | null; workerId: string }) {
+export async function complete(args: { jobCode: string; artifactB64: string; sha256: string; paramHash?: string | null; workerId: string; ext?: string }) {
   if (await isKilled()) {
     await audit("SENTINEL", "KILL_SWITCH_BLOCKED", { actor: "WORKER", action: "complete", job: args.jobCode });
     throw new HoError("KILL_SWITCH_ACTIVE", "STOP aktif: sonuc kabul edilmedi");
@@ -227,7 +227,8 @@ export async function complete(args: { jobCode: string; artifactB64: string; sha
     throw new HoError("PARAM_HASH_MISMATCH", "Worker farkli parametre ile uretmis");
   }
   const sub = job.stage === "DRAFT_LOWRES" ? "taslak_lowres" : job.stage === "FINAL_HIGHRES" ? "final_highres" : "transkript_analiz";
-  const rel = `06_MEDYA_VE_VERI/${sub}/${job.code}.txt`;
+  const ext = (args.ext ?? "txt").replace(/[^a-z0-9]/gi, "").toLowerCase() || "txt";
+  const rel = `06_MEDYA_VE_VERI/${sub}/${job.code}.${ext}`;
   const w = await brokerWrite({ root: "DOC", rel, content: buf, purpose: `job_${job.stage}` });
   await db
     .update(hoJobs)
@@ -252,7 +253,10 @@ export async function complete(args: { jobCode: string; artifactB64: string; sha
           draftPath: rel,
           draftSha256: w.sha256,
           params: lock.params,
-          preview: buf.toString("utf8").slice(0, 600),
+          preview:
+            ext === "txt"
+              ? buf.toString("utf8").slice(0, 600)
+              : `[binary .${ext} ${buf.length}B - onizleme: Ciktilar sekmesi]`,
         },
       })
       .returning();
