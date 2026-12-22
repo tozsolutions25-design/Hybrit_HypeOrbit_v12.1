@@ -51,9 +51,17 @@ export async function GET(req: Request, ctx: Ctx) {
         return NextResponse.json(getVaultSnapshot());
       case "file": {
         if (url.searchParams.get("raw")) {
-          const r = readOutputRaw(url.searchParams.get("rel") ?? "");
+          const relRaw = url.searchParams.get("rel") ?? "";
+          const r = readOutputRaw(relRaw);
           if (!r) return NextResponse.json({ error: "Dosya bulunamadi veya erisim engellendi" }, { status: 404 });
-          return new NextResponse(new Uint8Array(r.buf), { headers: { "content-type": r.mime, "cache-control": "no-store" } });
+          const headers: Record<string, string> = { "content-type": r.mime, "cache-control": "no-store" };
+          if (url.searchParams.get("download")) {
+            const name = relRaw.split("/").pop() || "cikti";
+            const ascii = name.replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_");
+            headers["content-disposition"] =
+              `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(name)}`;
+          }
+          return new NextResponse(new Uint8Array(r.buf), { headers });
         }
         const root = url.searchParams.get("root") ?? "DOC";
         const rel = url.searchParams.get("rel") ?? "";
