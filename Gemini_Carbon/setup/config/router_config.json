@@ -22,9 +22,10 @@
     "local_gpu": {
       "provider": "ollama+comfyui",
       "description": "Yerel / gizli / agir uretim (TOZ-GAMER E:\\LOCAL)",
-      "ollama_url": "http://EKSIK_BILGI:11434",
-      "comfyui_url": "http://EKSIK_BILGI:8188",
-      "note": "Ollama 11434 ve ComfyUI 8188 yazilim varsayilanlaridir; bu ortamda DOGRULANAMADI"
+      "ollama_url": "http://192.168.1.100:11434",
+      "comfyui_url": "http://192.168.1.100:8188",
+      "bridge_url": "http://192.168.1.100:5080",
+      "note": "DOGRULANDI (OZKAN 22.12 onayli; kaynak: kurulum/HO_V12_1_PRECHECK.ps1 295-299 = GAMER 192.168.1.100 port 5080/8188/11434; ENVANTER 43 = PANEL 192.168.1.13:8710). bridge adi OZKAN tanimi (5080 precheck port listesinde). Canli dogrulama GAMER acikken FAZ3-B testi."
     }
   },
   "routes": [
