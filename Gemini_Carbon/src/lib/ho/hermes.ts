@@ -9,6 +9,7 @@ import { createJob, createParamLock, lockHash, type LockParams } from "./queue";
 import { ingestUntrusted } from "./quarantine";
 import { loadApproval, markApproval, requireOwner } from "./owner";
 import { initSources, readManifest } from "./sources";
+import { FALLBACK_MODEL } from "./masterprompt";
 import { HoError, nowIso, sha256 } from "./util";
 
 type Unit = { id: string; name: string; keywords: string[] };
@@ -103,6 +104,76 @@ export async function createOrder(input: OrderInput) {
   return { blocked: false as const, order: (await db.select().from(hoOrders).where(eq(hoOrders.id, order.id)))[0] };
 }
 
+type RouterCfg = {
+  tiers: { fast_cloud: { base_url: string; api_key_env: string; model_id: string | null } };
+};
+
+/**
+ * FAZ3-A: birim taslagi icin gercek NVIDIA NIM cagrisi (fast_cloud rota).
+ * Anahtar/cagri basarisizsa null doner — produceDraft sablona duser (akir kirilmaz).
+ */
+async function draftFromNim(
+  prompt: string,
+): Promise<{ text: string; model: string } | null> {
+  let tier: RouterCfg["tiers"]["fast_cloud"];
+  try {
+    tier = loadConfig<RouterCfg>("router_config.json").tiers.fast_cloud;
+  } catch {
+    return null;
+  }
+  const model = tier.model_id || FALLBACK_MODEL;
+  const keyEnv = tier.api_key_env || "NVIDIA_API_KEY";
+  const key = process.env[keyEnv];
+  if (!key) return null;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 45_000);
+  try {
+    const res = await fetch(`${tier.base_url}/chat/completions`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${key}`,
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          {
+            role: "system",
+            content:
+              "HypeOrbit birim asistanisin. Turkce, abartisiz, kanit odakli taslak yaz; uydurma bilgi verme.",
+          },
+          { role: "user", content: prompt },
+        ],
+        temperature: 0.4,
+        max_tokens: 900,
+        chat_template_kwargs: { enable_thinking: false },
+      }),
+      signal: ctl.signal,
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      choices?: { message?: { content?: string | { text?: string }[] } }[];
+    };
+    const c = data.choices?.[0]?.message?.content;
+    const raw =
+      typeof c === "string"
+        ? c.trim()
+        : Array.isArray(c)
+          ? c
+              .map((p) =>
+                p && typeof p === "object" && "text" in p ? String(p.text ?? "") : "",
+              )
+              .join("")
+              .trim()
+          : "";
+    return raw ? { text: raw, model } : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Unit agent writes a draft to OUTBOX; HERMES checks it and forwards to INBOX_ONAY + approval queue. */
 async function produceDraft(orderId: number, version: number) {
   const [o] = await db.select().from(hoOrders).where(eq(hoOrders.id, orderId));
@@ -118,15 +189,24 @@ async function produceDraft(orderId: number, version: number) {
       srcLines.push(`- Dosya: ${src.files.length} adet (toplam ${totalBytes} bayt) — güvenilmeyen bölge, vault geçişi onaylıdır`);
     }
   }
+  const nim = await draftFromNim(
+    `HypeOrbit birim taslagi uret. Birim: ${unit?.name ?? o.unit}. ` +
+      `Gorev: ${o.title}. Emir: ${o.body}.` +
+      (srcLines.length ? ` Kaynaklar:${srcLines.join(" ")}` : "") +
+      ` Bolumler: Kapsam, Yaklasim, Adimlar, Riskler. Turkce, abartisiz yaz.`,
+  );
   const draft = [
     `# ${o.code} - ${o.title} (v${version})`,
     `Birim: ${o.unit} - ${unit?.name}`,
-    `Uretim: SIMULATED_DRAFT (model cagrisi yapilmadi; rota=fast_cloud/NVIDIA NIM, anahtar dogrulamasi icin FAZ3)`,
+    nim
+      ? `Uretim: NVIDIA NIM ${nim.model} - GERCEK model cagrisi (FAZ3-A)`
+      : `Uretim: SIMULATED_DRAFT (NIM cagrisi yok - yedek sablon; FAZ3-A)`,
     ``,
     `## Emir`,
     o.body,
     ...srcLines,
     ``,
+    ...(nim ? [`## Model taslagi (${nim.model})`, nim.text, ``] : []),
     `## Taslak plan`,
     `1. Kapsam ve kaynaklar belirlenir (dis veri GUVENILMEYEN kabul edilir).`,
     `2. Ilk taslak hazirlanir ve 04_INBOX_ONAY'a sunulur.`,

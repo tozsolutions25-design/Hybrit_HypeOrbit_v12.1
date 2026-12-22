@@ -10,7 +10,7 @@ type RouterCfg = {
 };
 
 /** S3 onayli hizli model (router_config'te model_id EKSIK_BILGI olursa yedek). */
-const FALLBACK_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b";
+export const FALLBACK_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b";
 
 function stripFences(s: string): string {
   const m = s.match(/^```[a-zA-Z]*\n([\s\S]*?)\n?```$/);
