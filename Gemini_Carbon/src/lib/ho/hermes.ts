@@ -118,13 +118,17 @@ async function draftFromNim(
   let tier: RouterCfg["tiers"]["fast_cloud"];
   try {
     tier = loadConfig<RouterCfg>("router_config.json").tiers.fast_cloud;
-  } catch {
+  } catch (e) {
+    await audit("HERMES", "NIM_DRAFT_FAIL", { error: "config", msg: String((e as Error).message).slice(0, 200) }).catch(() => {});
     return null;
   }
   const model = tier.model_id || FALLBACK_MODEL;
   const keyEnv = tier.api_key_env || "NVIDIA_API_KEY";
   const key = process.env[keyEnv];
-  if (!key) return null;
+  if (!key) {
+    await audit("HERMES", "NIM_DRAFT_FAIL", { error: "no_key", keyEnv }).catch(() => {});
+    return null;
+  }
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 45_000);
   try {
@@ -150,7 +154,11 @@ async function draftFromNim(
       }),
       signal: ctl.signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      await audit("HERMES", "NIM_DRAFT_FAIL", { status: res.status, model, body: body.slice(0, 300) }).catch(() => {});
+      return null;
+    }
     const data = (await res.json()) as {
       choices?: { message?: { content?: string | { text?: string }[] } }[];
     };
@@ -166,8 +174,14 @@ async function draftFromNim(
               .join("")
               .trim()
           : "";
-    return raw ? { text: raw, model } : null;
-  } catch {
+    if (!raw) {
+      await audit("HERMES", "NIM_DRAFT_FAIL", { error: "empty_content", model }).catch(() => {});
+      return null;
+    }
+    return { text: raw, model };
+  } catch (e) {
+    const msg = (e as Error).name === "AbortError" ? "timeout_45s" : String((e as Error).message).slice(0, 200);
+    await audit("HERMES", "NIM_DRAFT_FAIL", { error: "fetch", model, msg }).catch(() => {});
     return null;
   } finally {
     clearTimeout(timer);

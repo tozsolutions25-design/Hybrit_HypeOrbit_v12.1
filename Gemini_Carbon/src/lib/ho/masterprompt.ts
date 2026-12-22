@@ -58,7 +58,13 @@ export async function optimizePrompt(input: { kind: string; text: string }): Pro
         }),
         signal: ctl.signal,
       });
-      if (!res.ok) throw new HoError("NIM_UNAVAILABLE", `NIM çağrısı HTTP ${res.status} — prompt geliştirilemedi`);
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new HoError(
+          "NIM_UNAVAILABLE",
+          `NIM çağrısı HTTP ${res.status} — prompt geliştirilemedi${body ? ` | ${body.slice(0, 300)}` : ""}`,
+        );
+      }
       const data = (await res.json()) as {
         choices?: {
           finish_reason?: string;
