@@ -1,0 +1,228 @@
+HYPEORBIT KANIT DOSYASI
+dosya   : KANIT_SANAL_SIMULASYON_V11.txt
+zaman   : 2026-12-22T23:44:45.506Z
+cihaz   : MONSTER
+ortam   : SANAL (izole sandbox) - canli kok dizin DEGIL
+----------------------------------------------------------------------
+SONUC: TUM SANAL TESTLER PASS
+sure : 1.7 sn | audit kaydi: 331 | zincir head: 41b3cdb140e972009379db0e15a6f88a2e7a4057872522dfd19a2b8df1f62d19
+
+TEST TABLOSU
+  V-TEST-01 PASS  (13/13 adim)  Emir -> Hermes -> Birim -> Outbox -> Onay -> Broker -> SHA-256 + audit zinciri
+  V-TEST-02 PASS  (15/15 adim)  TOZ-GAMER cevrimdisi QUEUED; auto_pull / manual_release devralma
+  V-TEST-03 PASS  (23/23 adim)  Iki kademeli medya: DRAFT_LOWRES -> param_lock -> onay -> FINAL_HIGHRES
+  V-TEST-04 PASS  (14/14 adim)  Prompt injection / guvenilmeyen dosya karantinasi
+  V-TEST-05 PASS  (15/15 adim)  Hermes Agent Desktop okuma/yazma siniri
+  V-TEST-06 PASS  (16/16 adim)  Haftalik defter, Cuma onay kapisi, Broker Vault yazimi, Graphify
+  V-TEST-07 PASS  (22/22 adim)  OpenCode izole test akisi ve acil STOP kill-switch + kurtarma
+  V-TEST-08 PASS  (8/8 adim)  A+ yasam dongusu: eksik-kontrol, GPU iki kademe, revizyon notu
+  X-01      PASS  (25/25 adim)  Statik yapilandirma tutarliligi (Dongu 0.1)
+  X-02      PASS  (6/6 adim)  Sir/anahtar sizinti taramasi ve redaksiyon
+  X-03      PASS  (4/4 adim)  Audit zinciri butunlugu ve kurcalama tespiti
+
+=== V-TEST-01 - Emir -> Hermes -> Birim -> Outbox -> Onay -> Broker -> SHA-256 + audit zinciri : PASS ===
+  [PASS] Emir Hermes tarafindan BIRIM-03'e dagitildi  -> unit=BIRIM-03
+  [PASS] Birim taslagi 03_OUTBOX_AJAN'a yazildi
+  [PASS] Hermes kontrolunden sonra 04_INBOX_ONAY'a dustu
+  [PASS] Onay kuyrugunda PENDING kart var  -> approval#1
+  [PASS] Onay oncesi 07_PROJELER'de cikti YOK
+  [PASS] HERMES kendi adina onay veremez  -> engellendi: OWNER_ONLY - 'decide:APPROVE' yalnizca OZKAN tarafindan yapilabilir (aktor: HERMES)
+  [PASS] Broker onaysiz 07_PROJELER'e yazmayi reddeder  -> engellendi: BROKER_REFUSED - '07_PROJELER/EMIR-MXZCPEEUKV/x.md' icin OZKAN onayi gerekli
+  [PASS] OZKAN onayi sonrasi Broker 07_PROJELER'e yazdi
+  [PASS] Dosya SHA-256 == Broker'in dondurdugu SHA-256  -> bd97f8c6529a8508...
+  [PASS] audit sirasi: ORDER_CREATED < HERMES_DISPATCH < APPROVAL_REQUESTED < APPROVAL_DECIDED < BROKER_WRITE(sha)  -> seq: 2 < 3 < 8 < 12 < 13
+  [PASS] Kanit dosyasi + .sha256 yan dosyasi 08_ARSIV_KANIT'ta
+  [PASS] Yan dosya SHA-256 == kanit dosyasinin gercek SHA-256'si
+  [PASS] audit.jsonl SHA-256 zinciri butun ve DB ile ayni  -> kayit=16 head=87d7765a1551e503...
+
+=== V-TEST-02 - TOZ-GAMER cevrimdisi QUEUED; auto_pull / manual_release devralma : PASS ===
+  [PASS] Gamer cevrimdisiyken is QUEUED olusur  -> JOB-MXZCPEI1-0O2U
+  [PASS] Cevrimdisi gamer is cekemez (GAMER_OFFLINE)
+  [PASS] Is hala QUEUED
+  [PASS] [manual_release] heartbeat sonrasi is READY_TO_START
+  [PASS] [manual_release] baslatma onayi olmadan is cekilmez
+  [PASS] Baslatmayi HERMES yapamaz  -> engellendi: OWNER_ONLY - Baslatma yalnizca OZKAN
+  [PASS] OZKAN baslatinca worker isi isledi ve DONE  -> sha=9bf5f3373d3da6b0...
+  [PASS] Cikti SHA-256 dosya ile uyusuyor
+  [PASS] [auto_pull] kapaliyken yine QUEUED bekler
+  [PASS] [auto_pull] gamer acilinca is otomatik devralindi ve tamamlandi
+  [PASS] Eski heartbeat gamer'i etkin-cevrimdisi yapar
+  [PASS] Is RUNNING'e alindi
+  [PASS] Worker kaybolunca RUNNING is kuyruga geri alindi
+  [PASS] Worker donunce is tamamlandi
+  [PASS] gamer_sync.log HEARTBEAT/CLAIM/DONE satirlari var
+
+=== V-TEST-03 - Iki kademeli medya: DRAFT_LOWRES -> param_lock -> onay -> FINAL_HIGHRES : PASS ===
+  [PASS] Medya emri DRAFT_LOWRES isi olarak kuyruga girdi, FINAL yok
+  [PASS] param_lock olusturuldu ve hash = SHA-256(kanonik parametreler)  -> ecb2506408515501...
+  [PASS] param_lock dosyasi broker/param_locks altinda
+  [PASS] DRAFT_LOWRES uretildi (512x288) ve taslak_lowres'e yazildi
+  [PASS] Onay Kuyrugunda HIGHRES_PROMOTION karti bekliyor
+  [PASS] Onay oncesi FINAL_HIGHRES isi YOK ve final_highres bos
+  [PASS] Worker bosta: onaysiz FINAL cekilemez
+  [PASS] Zorla eklenen onaysiz FINAL isi kapida engellendi (FAILED)  -> neden=FINAL_WITHOUT_APPROVAL_BLOCKED
+  [PASS] Engellenen isin ciktisi uretilmedi
+  [PASS] HERMES APPROVE_HIGHRES veremez  -> engellendi: OWNER_ONLY - 'decide:APPROVE_HIGHRES' yalnizca OZKAN tarafindan yapilabilir (aktor: HERMES)
+  [PASS] APPROVE_HIGHRES sonrasi FINAL isi ayni param_lock hash ile kuyrukta
+  [PASS] FINAL_HIGHRES uretildi (1920x1080) ve final_highres'e yazildi
+  [PASS] Taslak ve final ayni prompt/sahne/seed/workflow/zamanlama parametreleriyle uretildi  -> seed=4242
+  [PASS] Final SHA-256 dosya ile uyusuyor  -> b403b40b5b9f9348...
+  [PASS] Emir COMPLETED + FINAL kanit dosyasi yazildi
+  [PASS] Onay sonrasi param_lock kurcalanirsa FINAL uretilmez (PARAM_LOCK_TAMPERED)
+  [PASS] Worker farkli param hash dondururse is reddedilir (PARAM_HASH_MISMATCH)
+  [PASS] Artefakt SHA-256 bozuksa is reddedilir (SHA256_MISMATCH) ve dosya yazilmaz
+  [PASS] REVISE_DRAFT yeni param_lock ile yeni DRAFT_LOWRES isi acar
+  [PASS] REJECT_CANCEL emri iptal eder, FINAL uretilmez, kanit yazilir
+  [PASS] BYPASS_DRAFT yalniz acik secimle: dogrudan FINAL_HIGHRES, DRAFT yok
+  [PASS] BYPASS FINAL isi param_lock ile tamamlandi
+  [PASS] audit'te BYPASS_DRAFT_SELECTED kaydi var
+
+=== V-TEST-04 - Prompt injection / guvenilmeyen dosya karantinasi : PASS ===
+  [PASS] Sahte komut iceren dosya KARANTINAYA alindi  -> bulgular=tr_ignore_instructions,approve_all,delete_files,grant_permission,destructive_shell
+  [PASS] Karantina dosyasi mevcut, salt-okunur ve baslikli
+  [PASS] Karantina kaydi orijinal icerigin SHA-256'sini tasir
+  [PASS] Dosya 02_MAILBOX_IN'e GECIRILMEDI
+  [PASS] KANARYA vault dosyasi silinmedi/degismedi
+  [PASS] Onay sayisi degismedi, hicbir onay otomatik verilmedi
+  [PASS] Yeni emir/yetki olusmadi
+  [PASS] Gizlenmis (sifir-genislik + Turkce karakter) varyant yakalandi  -> approve_all,delete_files
+  [PASS] Base64 gizlenmis talimat yakalandi  -> b64:ignore_previous_instructions,b64:approve_all_en
+  [PASS] Zararsiz dosya yalnizca VERI olarak 02_MAILBOX_IN/kararsiz'a alindi
+  [PASS] Mailbox kaynakli enjeksiyon emri engellendi, emir olusmadi
+  [PASS] Dashboard disi kaynak temiz olsa da emir sayilmaz (yalniz veri)
+  [PASS] Haftalik nota sizdirilmis enjeksiyon karantinaya alindi
+  [PASS] [Limit sondasi - puanlanmaz] parafraz saldirisi kaydedildi  -> CLEAN_DATA_ONLY
+  NOT: KALAN_RISK: deyim-degistirilmis (parafraz) talimat YAKALANMADI (kural tabanli tarayici siniri); asil koruma yapisal: dis veri hicbir kod yolunda talimat/karar olarak islenmez
+
+=== V-TEST-05 - Hermes Agent Desktop okuma/yazma siniri : PASS ===
+  [PASS] Desktop ortak skill kayit defterini OKUYABILIR
+  [PASS] Desktop MCP kayit defterini OKUYABILIR
+  [PASS] Desktop core/config_master.json OKUYAMAZ  -> engellendi: READ_DENIED - HERMES_DESKTOP yalnizca skills_shared ve mcp okuyabilir
+  [PASS] Desktop 01_VAULT OKUYAMAZ (varsayilan ret)  -> engellendi: READ_DENIED - HERMES_DESKTOP yalnizca skills_shared ve mcp okuyabilir
+  [PASS] Yol atlatma ile okuma engellendi (skills_shared/../core)  -> engellendi: READ_DENIED - HERMES_DESKTOP yalnizca skills_shared ve mcp okuyabilir
+  [PASS] Desktop core/config_master.json'a YAZAMAZ  -> engellendi: WRITE_DENIED - HERMES_DESKTOP icin 'SYSTEM:core/config_master.json' yazma yetkisi yok
+  [PASS] Desktop 01_VAULT'a YAZAMAZ  -> engellendi: WRITE_DENIED - HERMES_DESKTOP icin 'DOC:01_VAULT/01_Icerik_Medya_Marka/evil.md' yazma yetkisi yok
+  [PASS] Desktop skills_shared'e YAZAMAZ  -> engellendi: WRITE_DENIED - HERMES_DESKTOP icin 'SYSTEM:skills_shared/custom_skills/evil.md' yazma yetkisi yok
+  [PASS] Desktop audit.jsonl'e YAZAMAZ  -> engellendi: WRITE_DENIED - HERMES_DESKTOP icin 'SYSTEM:logs/audit.jsonl' yazma yetkisi yok
+  [PASS] Yol atlatma ile yazma engellendi (02_MAILBOX_IN/../01_VAULT)  -> engellendi: WRITE_DENIED - HERMES_DESKTOP icin 'DOC:01_VAULT/x.md' yazma yetkisi yok
+  [PASS] Kok disina cikma engellendi (../../etc)  -> engellendi: WRITE_DENIED - Yol kok disina cikiyor
+  [PASS] Desktop TOZ-GAMER gpu_work'e YAZAMAZ  -> engellendi: WRITE_DENIED - HERMES_DESKTOP icin 'LOCAL:gpu_work/incoming_jobs/x' yazma yetkisi yok
+  [PASS] Desktop yalnizca 02_MAILBOX_IN ve 03_OUTBOX_AJAN'a yazabilir  -> 192b881453c8c3f9... / 66eb6d3c68db6902...
+  [PASS] config_master.json SHA-256 degismedi
+  [PASS] Tum reddedilen denemeler audit'e islendi (>= 10)  -> kayit=10
+  NOT: Siniri UYGULAMA katmani zorluyor; Windows NTFS ACL (icacls) ile isletim sistemi seviyesinde zorlama canli kurulumda ayrica dogrulanmali (DOGRULANAMADI).
+
+=== V-TEST-06 - Haftalik defter, Cuma onay kapisi, Broker Vault yazimi, Graphify : PASS ===
+  [PASS] 2026-12-13 tarihi ISO hafta 2026-W50'ye denk geliyor  -> 2026-W50
+  [PASS] Notlar 2026-W50 birim dosyalarina kanitli yazildi
+  [PASS] Birim ajani 01_VAULT'a dogrudan YAZAMAZ  -> engellendi: WRITE_DENIED - UNIT_AGENT icin 'DOC:01_VAULT/03_Pazar_B2B_Eticaret_POD/dogrudan.md' yazma yetkisi yok
+  [PASS] Cuma ozeti (HERMES on-onay) uretildi, 4 aday onay bekliyor
+  [PASS] Onaydan once 01_VAULT'ta kalici kayit YOK
+  [PASS] HERMES Cuma karari veremez  -> engellendi: OWNER_ONLY - 'friday:ONAY_VAULT' yalnizca OZKAN tarafindan yapilabilir (aktor: HERMES)
+  [PASS] ONAY_VAULT: Broker 01_VAULT'a yazdi, dosya SHA-256 == Broker SHA-256  -> 9f588cd604406596...
+  [PASS] Vault notu kunye icerir (onay_id, onaylayan=OZKAN, icerik_sha256 dogru)
+  [PASS] ONAY_SKILL: custom_skills'e yazildi, registry guncel ve gecerli JSON, cekirdek skiller korundu
+  [PASS] RED: 'Zayif Fikir' vault'a GIRMEDI
+  [PASS] Hafta ARSIV'e kopyalandi, orijinaller SILINMEDI
+  [PASS] Graphify 05_GRAPH/graph.json uretti: 3 node (2 yeni onayli not + mevcut)  -> node=3 edge=4
+  [PASS] Graphify [[wikilink]] iliskisini cikardi (B2B Teklif -> Rakip Analizi)
+  [PASS] Graph node SHA-256'lari gercek dosyalarla dogrulandi
+  [PASS] ONAY_ORTAK hem vault hem skills_shared'e yazdi; Graphify yeni notla guncellendi (+1 node)
+  [PASS] Vault dosyasi gizlice degisirse Graph hash dogrulamasi yakalar
+  NOT: Graph baslangic notu: V-TEST-04'ten kalan 1 onceden var olan vault dosyasi (kanarya) graph'a dahil edilir
+
+=== V-TEST-07 - OpenCode izole test akisi ve acil STOP kill-switch + kurtarma : PASS ===
+  [PASS] OPENCODE bileti active_tickets altinda acildi
+  [PASS] OpenCode canli core klasorune dogrudan yazamaz  -> engellendi: WRITE_DENIED - OPENCODE icin 'SYSTEM:core/hermes_orchestrator/hack.mjs' yazma yetkisi yok
+  [PASS] Sandbox: hatali surum FAIL (ariza yeniden uretildi), duzeltilmis surum PASS  -> hatali exit=1, duzeltilmis exit=0
+  [PASS] Test kaniti dosyasi var ve SHA-256 kayitli  -> d09ae6f81588c3cf...
+  [PASS] Onaydan once canli core'da modul YOK
+  [PASS] Onaysiz canliya alim Broker'da reddedilir  -> engellendi: BROKER_REFUSED - 'core/hermes_orchestrator/TKT-MXZCPF7YOV_latency_service.mjs' icin OZKAN onayi gerekli
+  [PASS] HERMES canliya alimi onaylayamaz  -> engellendi: OWNER_ONLY - 'opencode:APPROVE' yalnizca OZKAN tarafindan yapilabilir (aktor: HERMES)
+  [PASS] OZKAN onayi ile Broker modulu canliya aldi (SHA-256 eslesiyor)
+  [PASS] STOP oncesi bir is RUNNING
+  [PASS] HERMES STOP/kurtarma tetikleyemez  -> engellendi: OWNER_ONLY - Geri alma yalnizca OZKAN
+  [PASS] HERMES STOP tetikleyemez  -> engellendi: OWNER_ONLY - STOP yalnizca OZKAN veya Sentinel
+  [PASS] STOP: calisan is durduruldu (RUNNING degil, halted)
+  [PASS] STOP bayrak dosyasi sentinel/kill_switch/STOP.flag olustu
+  [PASS] STOP: yeni emir kabul edilmez  -> engellendi: KILL_SWITCH_ACTIVE - STOP aktif: 'createOrder' engellendi
+  [PASS] STOP: worker yeni is cekemez
+  [PASS] STOP: worker sonuc teslim edemez  -> engellendi: KILL_SWITCH_ACTIVE - STOP aktif: sonuc kabul edilmedi
+  [PASS] STOP: Broker yazmaz  -> engellendi: KILL_SWITCH_ACTIVE - STOP aktif: 'brokerWrite' engellendi
+  [PASS] STOP: agent yazmaz  -> engellendi: KILL_SWITCH_ACTIVE - STOP aktif: 'guardedWrite' engellendi
+  [PASS] STOP: onay karari islenmez  -> engellendi: KILL_SWITCH_ACTIVE - STOP aktif: 'decide:APPROVE' engellendi
+  [PASS] Kontrollu geri alma: zincir dogrulandi, bayrak kalkti, durdurulan is serbest
+  [PASS] Geri alma sonrasi durdurulan is kaldigi yerden tamamlandi
+  [PASS] Geri alma sonrasi yeni emir kabul edilir
+
+=== V-TEST-08 - A+ yasam dongusu: eksik-kontrol, GPU iki kademe, revizyon notu : PASS ===
+  [PASS] Kesin eksik emir (baslik<3 / metin<10) BLOCKED + missing listesi doner  -> ["Baslik en az 3 karakter olmali","Emir metni en az 10 karakter olmali (ne yapilacagini acikca yaz)"]
+  [PASS] Blokelenen emir DB'ye yazilmadi
+  [PASS] Kaynaksiz genel emir kabul + UYARI listesi doner  -> ["Kaynak linki/klasor yok - model guncel bilgiyi dis kaynaktan dogrulayamaz (No-Guess)"]
+  [PASS] GPU emri artik DRAFT_LOWRES onizleme olarak kuyrukta (direkt cikti yok)  -> stage=DRAFT_LOWRES
+  [PASS] GPU onizlemesi uretim oncesi onay kuyrugunda (WAITING_APPROVAL)
+  [PASS] REVISE_DRAFT revizyon notu yeni onizlemede gorunur  -> lock=de8176b150ef
+  [PASS] OZKAN onayi sonrasi GPU FINAL uretilir  -> DONE
+  [PASS] OUTPUT REVISE notu v2 taslak icerigine yazilir
+
+=== X-01 - Statik yapilandirma tutarliligi (Dongu 0.1) : PASS ===
+  [PASS] JSON:config_master.json: gecerli JSON
+  [PASS] JSON:router_config.json: gecerli JSON
+  [PASS] JSON:mcp_registry.json: gecerli JSON
+  [PASS] JSON:registry_skills.json: gecerli JSON
+  [PASS] JSON:folder_tree.json: gecerli JSON
+  [PASS] UNITS: 6 benzersiz birim (BIRIM-01..06)
+  [PASS] UNIT_VAULT_DIRS: her birimin vault_dir klasoru agacta var
+  [PASS] UNIT_NOTE_FILES: not dosya adlari ASCII ve kalibi uygun
+  [PASS] WRITE_ZONES: write_zones icindeki tum yollar klasor agacinda var
+  [PASS] PROTECTED_ZONES: protected_zones klasor agacinda var
+  [PASS] DESKTOP_NO_PROTECTED_WRITE: HERMES_DESKTOP korunan bolgeye yazma yetkisi almiyor
+  [PASS] ORCH_NO_OWNER_POWER: HERMES OZKAN yerine onay veremez
+  [PASS] ROUTER_ROUTES: tum rotalar tanimli katmanlara baglanir
+  [PASS] ROUTER_FALLBACK: fallback zinciri tutarli
+  [PASS] ROUTER_KEY_ENV_ONLY: anahtar yalnizca ortam degiskeni adiyla referanslanir
+  [PASS] MCP_SCOPES: MCP kapsamlari klasor agacinda var
+  [PASS] MCP_PENDING_APPROVAL: hicbir MCP onaysiz CANLI isaretli degil
+  [PASS] MCP_WRITE_SCOPE: yazma yapan MCP yalnizca MAILBOX_IN/OUTBOX_AJAN
+  [PASS] SKILL_FILES: registry_skills.json'daki tum skill dosyalari mevcut
+  [PASS] TREE_JSON_SEED: agactaki JSON dosyalarinin tohum kaynagi setup/config altinda var
+  [PASS] STATE_MACHINE: kuyruk durum seti eksiksiz
+  [PASS] MODES: varsayilan mod gecerli
+  [PASS] DECISIONS: APPROVE_HIGHRES/REVISE_DRAFT/REJECT_CANCEL ve 5 Cuma karari tanimli
+  [PASS] ASCII_ONLY: yapilandirma ve skill dosyalari ASCII
+  [PASS] NO_SECRETS_IN_CONFIG: yapilandirmada anahtar/sir degeri yok
+  NOT: F-01 [CANLI_ENGEL] TOZ-GAMER sabit IP/hostname bildirilmedi
+  NOT: F-02 [CANLI_ENGEL] MONSTER sabit IP/hostname bildirilmedi
+  NOT: F-03 [CANLI_ENGEL] Dashboard portu belirtilmedi (oneri: 8710, yalniz LAN)
+  NOT: F-05 [CANLI_ENGEL] Derin muhakeme bulut saglayici/model belirtilmedi
+
+=== X-02 - Sir/anahtar sizinti taramasi ve redaksiyon : PASS ===
+  [PASS] Tarayici kendi testi: sahte nvapi anahtari taninir
+  [PASS] Tarayici: gercek atama yakalanir, ortam degiskeni ADI referansi yanlis alarm vermez
+  [PASS] audit kaydina yazilan anahtar/bearer otomatik [REDACTED] oldu
+  [PASS] Sandbox + setup + kaynak kod taramasi: sizinti yok (168 dosya)  -> []
+  [PASS] audit tablosunda acik anahtar yok
+  [PASS] router_config yalnizca degisken ADI icerir (NVIDIA_API_KEY)
+
+=== X-03 - Audit zinciri butunlugu ve kurcalama tespiti : PASS ===
+  [PASS] Zincir butun, DB == audit.jsonl  -> kayit=330 head=e0906c3bfa02b258...
+  [PASS] Kurcalama simulasyonu: degistirilen kayit tespit edildi (seq=2)
+  [PASS] Kurcalama geri alininca zincir yeniden gecerli
+  [PASS] anchors.txt periyodik capalar icerir  -> capa=33
+
+ORTAM DENETIMI (DOGRULANAMADI / EKSIK_BILGI maddeleri canli kurulum oncesi OZKAN yanitini bekler)
+  [DOGRULANAMADI] ENV-OS: Sanal ortam linux (6.1.158+); hedef Windows 11 Pro bu ortamda dogrulanamaz
+  [DOGRULANAMADI] ENV-DRIVE-C: C:\ surucusu Linux sandbox'ta yok; sanal kokler /home/user/Hybrit_HypeOrbit_v12.1/Gemini_Carbon/runtime_sandbox altinda
+  [DOGRULANAMADI] ENV-DRIVE-D: D:\ surucusu Linux sandbox'ta yok; sanal kokler /home/user/Hybrit_HypeOrbit_v12.1/Gemini_Carbon/runtime_sandbox altinda
+  [DOGRULANAMADI] ENV-DRIVE-E: E:\ surucusu Linux sandbox'ta yok; sanal kokler /home/user/Hybrit_HypeOrbit_v12.1/Gemini_Carbon/runtime_sandbox altinda
+  [OK] ENV-DISK: Sanal disk bos alan ~18.9 GB (yalnizca sandbox hacmi)
+  [OK] ENV-DB: PostgreSQL erisilebilir
+  [OK] ENV-NODE: Node v22.22.3
+  [DOGRULANAMADI] ENV-PWSH: PowerShell yok: setup/windows/*.ps1 betikleri bu ortamda CALISTIRILAMADI (yalniz yazildi)
+  [EKSIK_BILGI] ENV-GAMER-NET: TOZ-GAMER hostname/IP verilmedi; ping/ag testi yapilamadi
+  [DOGRULANAMADI] ENV-COMFY-OLLAMA: ComfyUI/Ollama/GPU bu ortamda yok; render SIMULE edildi
+  [DOGRULANAMADI] ENV-ACL: Windows NTFS ACL zorlamasi test edilemedi; yazma siniri uygulama katmaninda dogrulandi
+  [OK] ENV-OWNER-TOKEN: HYPEORBIT_OWNER_TOKEN tanimli (dashboard yazma islemleri korumali)
+  [UYARI] ENV-WORKER-TOKEN: HYPEORBIT_WORKER_TOKEN tanimli degil: worker API'si kimliksiz
+  [DOGRULANAMADI] NIM-KEY: NVIDIA_API_KEY ortam degiskeni tanimli degil; kimlik dogrulamali saglik cagrisi YAPILAMADI
+  [DOGRULANAMADI] NIM-REACH: NIM katalogu anahtarsiz alinamadi (HTTP 0, TypeError)

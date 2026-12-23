@@ -19,6 +19,7 @@
   },
   "dirs": {
     "SYSTEM": [
+      "config",
       "core",
       "core/hermes_orchestrator",
       "core/queue_manager",
