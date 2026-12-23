@@ -19,7 +19,7 @@ try{
 # 2) Chat probe (403 govdesi - asil kanit)
 $body=@{model='nvidia/nemotron-3.5-lightning-30b-a3b';messages=@(@{role='user';content='merhaba'});max_tokens=20;chat_template_kwargs=@{enable_thinking=$false}}|ConvertTo-Json -Depth 5
 try{
-  $r=Invoke-WebRequest -Uri "$base/chat/completions" -Method Post -Headers @{authorization="Bearer $key";'content-type'='application/json'} -Body $body -TimeoutSec 40
+  $r=Invoke-WebRequest -UseBasicParsing -Uri "$base/chat/completions" -Method Post -Headers @{authorization="Bearer $key";'content-type'='application/json'} -Body $body -TimeoutSec 40
   $out += 'CHAT-OK '+$r.StatusCode
   $out += $r.Content.Substring(0,[Math]::Min(300,$r.Content.Length))
 }catch{
