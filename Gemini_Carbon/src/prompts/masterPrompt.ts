@@ -22,8 +22,8 @@ const ROUTES: { cat: Category; words: string[] }[] = [
   { cat: "research", words: ["arastir", "trend", "rakip", "pazar", "istihbarat", "rapor", "analiz", "survey", "market research", "niches", "nis"] },
   { cat: "seo", words: ["seo", "geo", "siralama", "ranking", "anahtar kelime", "keyword", "arama motoru", "google", "blog icerigi", "icrik strateji", "icerik plani"] },
   { cat: "social", words: ["instagram", "tiktok", "twitter", "linkedin", "sosyal medya", "caption", "hashtag", "post seriesi", "gnderi"] },
-  { cat: "video", words: ["video", "klip", "reels", "short", "animasyon", "senaryo", "storyboard", "voiceover", "altyazi", "montaj"] },
-  { cat: "image", words: ["gorsel", "logo", "afis", "poster", "midjourney", "stable diffusion", "comfy", "illustration", "illüstrasyon", "tasarim brief"] },
+  { cat: "video", words: ["video", "klip", "reels", "short", "animasyon", "senaryo", "storyboard", "voiceover", "altyazi", "montaj", "mp4"] },
+  { cat: "image", words: ["gorsel", "logo", "afis", "poster", "midjourney", "stable diffusion", "comfy", "illustration", "illüstrasyon", "tasarim brief", "manzara", "resim", "medya", "gpu", "image"] },
   { cat: "coding", words: ["kod", "api", "hata duzelt", "bug", "refactor", "test yaz", "script", "fonksiyon", "sql", "sayfa olustur", "typescript", "react"] },
 ];
 
@@ -39,7 +39,7 @@ TEMEL KURALLAR (hepsi zorunlu):
 1. Cikti TEK bir prompt blogu olsun (uc tirnakla acilan tek blog). Bloktan sonra en fazla 1 satirlik "not: ..." ekle.
 2. Görev metnindeki bilgileri aynen koru. Görev metninde OLMAYAN olgu, istatistik, kaynak veya link UYDURMA. Dogrulanamayan bir iddiaya "kaynak belirt" talimati ekle, kendin kaynak icat etme.
 3. Uzunluk is gore: kapsamli/karmaik is = uzun, yapilandirilmis prompt; tek basit is = kisa prompt. Gereksiz tekrar yok.
-4. Dil: Görev metni Türkçe ise prompt Türkçe yazilir. Görsel/video/araç komutlari (araç dili Ingilizce ise) aynen Ingilizce korunur.
+4. Dil: research/seo/social/coding/general kategorilerinde görev metni Türkçe ise prompt Türkçe yazilir. IMAGE ve VIDEO kategorilerinde ise prompt BLOĞU (ana prompt + negative prompt + storyboard gorsel talimatlari) MUTLAKA Ingilizce yazilir — kullanıcının Türkçe anlatimindaki her detay Ingilizceye cevrilip aynen korunur; yalnizca bloğun ardindaki tek satirlik "not:" Türkçe olabilir. (Görüntü/video modelleri (ComfyUI, LTX, Z-Image vb.) Ingilizce daha iyi anlar — OZKAN kurali 23.12.)
 5. Istenen cikti formatini (tablo / listeli rapor / adimli plan) promptun icinde acikca tarif et.
 6. Kullanici "kaynakli" is istediyse: "yalnizca bilinen ve dogrulanabilir kaynaklari kullan; kaynak yoksa bunu belirt, kaynak icat etme" kuralini ekle.`;
 
@@ -84,13 +84,14 @@ Cikti semasi:
 - acilis kanca plani ve kapanis CTA
 - teknik notlar (kamera, hiz, gecis) — arac komutlari Ingilizce kalsin
 - altyazi/transkript notu.
+Cikti dili: prompt ve storyboard gorsel talimatlari INGILIZCE yazilir (kullanici detaylari Ingilizceye cevrilir); yalnizca "not:" satiri Türkçe olabilir.
 Kisa islerde (orn. 15 sn short) storyboard'u 3-4 sahneye indir.`,
 
   image: `
-KATEGORI: GORSEL (prompt dili Ingilizce yazilir — arac dili boyle).
+KATEGORI: GORSEL (Cikti dili: prompt BLOĞU — ana + negative — TAMAMEN Ingilizce yazilir; Türkçe görev detaylari Ingilizceye cevrilir. Arac dili boyle.)
 Cikti semasi:
-- tek satir ana prompt (konu + stil + kompozisyon + isik)
-- negative prompt (istenmeyenler)
+- tek satir ana prompt (konu + stil + kompozisyon + isik) — INGILIZCE
+- negative prompt (istenmeyenler) — INGILIZCE
 - en-boy orani ve varyasyon sayisi
 - stil/referans notu (varsa)
 - varsa marka kisitlari (renk, logo yok, metin yok vb.).
