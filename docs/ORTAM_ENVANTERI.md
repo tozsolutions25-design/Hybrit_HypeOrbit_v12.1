@@ -118,4 +118,4 @@ Oturum hafızası sıkışsa bile bu dosya esastır.
 
 ## GAMER AÇIK / TERMINAL AYRIMI (kullanıcı bildirimi — canlı çıktı bekleniyor)
 - GAMER şu anda açık. GAMER canary/bağlantı komutu ayrı PowerShell terminalinde; kalan MONSTER B0-B3 + KONTROL işleri ayrı terminal(ler)de çalıştırılacak.
-- Henüz canlı çıktı/kanıt yok; ilgili TODO maddeleri açık kalır. Canary kapsamında gerçek render veya yeni iş emri gönderilmez; B3 güç değişikliği yalnız explicit EVET + yönetici guard ile yapılır.
+- Henüz canlı çıktı/kanıt yok; ilgili TODO maddeleri açık kalır. Verilen canary bloğu salt-okunur bağlantı kontrolüdür; gerçek render/iş emri bu blokta yoktur. B3 güç değişikliği yalnız explicit EVET + yönetici guard ile yapılır.
