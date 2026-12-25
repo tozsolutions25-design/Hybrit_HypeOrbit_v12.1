@@ -135,3 +135,7 @@ Oturum hafızası sıkışsa bile bu dosya esastır.
 - MONSTER `.pub` fingerprint'ları: `toz_gamer_ed25519 = SHA256:csxo74L1vPqQnX5DOB7QVs3KJ3AYjMkvQL3CxaFKXmY` (`monster-toz-gamer`); `id_ed25519 = SHA256:qiJUXWFYePDIrwy5fz58zMy1pGOtSLRgGFHRU8So5PI` (`revolution@Monster`).
 - SSH verbose: GAMER yalnız `publickey` kimlik yöntemini sunuyor; istemci `toz_gamer_ed25519` anahtarını `SHA256:csxo...` ile explicit olarak teklif ediyor, ardından `Permission denied (publickey)` dönüyor. İstemci tarafında anahtarın yokluğu veya yanlış fingerprint kanıtı değil; GAMER tarafında kabul/yetkilendirme eşleşmesi incelenmeli.
 - Kanıt: OZKAN konsol çıktısı. Özel anahtar içeriği okunmadı/yazdırılmadı; authorized_keys, SSH config, ACL veya servis değişikliği yapılmadı. G2 açık. Sıradaki adım GAMER yerel `administrators_authorized_keys` / kullanıcı `authorized_keys` fingerprint karşılaştırması ve `sshd_config` salt-okunur kontrolü.
+
+## GAMER HARİÇ ÇALIŞMA MODU (kullanıcı kararı)
+- GAMER açık olsa da şu an kullanılamıyor. G1-G11, SSH/authorized_keys, GAMER'a bağlı Tailscale, video ve DHCP işleri şimdilik durduruldu; TODO Bölüm 2 `[!]` beklemede.
+- Öncelik MONSTER'deki B0-B3 + KONTROL raporları. GAMER'a bağlı SSH, Tailscale, firewall, DHCP veya render işlemleri bu aşamada yapılmayacak.
