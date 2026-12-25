@@ -124,3 +124,9 @@ Oturum hafızası sıkışsa bile bu dosya esastır.
 - `PORT 22=OPEN`, `PORT 5080=OPEN`; `PORT 8188=TIMEOUT`, `PORT 11434=TIMEOUT`; HTTP 8188/11434 timeout; `GET /api/jobs` = HTTP 404; SSH `RC=255 Permission denied (publickey)`.
 - Yorum: GAMER'a ağ üzerinden sshd ve AgentBridge portu ulaşılabilir. 8188/11434'ün LAN'dan timeout vermesi servislerin kapalı olduğunu tek başına kanıtlamaz; önceki kayıtta `127.0.0.1` bind/LAN kapalı bilgisi var. `/api/jobs` list ucu değil, doğru sağlık ucu envanter:78'deki `GET /api/ping`. SSH sorunu ağ değil `publickey` kimlik doğrulaması; key/kullanıcı/authorized_keys kontrolü gerekir. Hiçbir sistem değişikliği yapılmadı; G1/G2/G4 açık.
 - Kanıt: OZKAN konsol çıktısı + `C:\HYPEORBIT_System\_KANIT\gamer_acik_canary.txt`.
+
+## GAMER BRIDGE PING + SSH ANAHTAR KONTROLÜ (OZKAN canlı çıktısı)
+- `GET http://192.168.1.100:5080/api/ping` → **HTTP 200**; gövde `{"status":"pong","node":"Gamer_PC","comfyui":"available"}`. AgentBridge ve bridge üzerinden ComfyUI erisimi işlevsel görünüyor; bu, doğrudan LAN 8188 timeout'unu servis çöküklüğü diye yorumlamamak için kanıt.
+- `toz_gamer_ed25519` ve `id_ed25519` için PRIVATE=True, PUBLIC=True; her iki `hopyuk@192.168.1.100` denemesi de `RC=255 Permission denied (publickey)`.
+- Yorum: SSH sorunu ağ değil; sunucunun kabul ettiği anahtar/kullanıcı/authorized_keys eşleşmesi kontrol edilmeli. Özel anahtar içeriği okunmadı veya yazılmadı; authorized_keys/firewall/servis değişikliği yapılmadı. G2 açık; G4 için bridge taraflı işlevsel kanıt kaydedildi, doğrudan LAN sağlık kriteri ayrıca netleştirilmeli.
+- Kanıt: OZKAN konsol çıktısı. Sıradaki salt-okunur adım: yerel `.pub` fingerprint'ları + SSH verbose kimlik teklif kaydı; ardından GAMER yerel authorized_keys karşılaştırması.
