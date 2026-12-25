@@ -130,3 +130,8 @@ Oturum hafızası sıkışsa bile bu dosya esastır.
 - `toz_gamer_ed25519` ve `id_ed25519` için PRIVATE=True, PUBLIC=True; her iki `hopyuk@192.168.1.100` denemesi de `RC=255 Permission denied (publickey)`.
 - Yorum: SSH sorunu ağ değil; sunucunun kabul ettiği anahtar/kullanıcı/authorized_keys eşleşmesi kontrol edilmeli. Özel anahtar içeriği okunmadı veya yazılmadı; authorized_keys/firewall/servis değişikliği yapılmadı. G2 açık; G4 için bridge taraflı işlevsel kanıt kaydedildi, doğrudan LAN sağlık kriteri ayrıca netleştirilmeli.
 - Kanıt: OZKAN konsol çıktısı. Sıradaki salt-okunur adım: yerel `.pub` fingerprint'ları + SSH verbose kimlik teklif kaydı; ardından GAMER yerel authorized_keys karşılaştırması.
+
+## GAMER SSH FINGERPRINT + VERBOSE SONUCU (OZKAN canlı çıktısı)
+- MONSTER `.pub` fingerprint'ları: `toz_gamer_ed25519 = SHA256:csxo74L1vPqQnX5DOB7QVs3KJ3AYjMkvQL3CxaFKXmY` (`monster-toz-gamer`); `id_ed25519 = SHA256:qiJUXWFYePDIrwy5fz58zMy1pGOtSLRgGFHRU8So5PI` (`revolution@Monster`).
+- SSH verbose: GAMER yalnız `publickey` kimlik yöntemini sunuyor; istemci `toz_gamer_ed25519` anahtarını `SHA256:csxo...` ile explicit olarak teklif ediyor, ardından `Permission denied (publickey)` dönüyor. İstemci tarafında anahtarın yokluğu veya yanlış fingerprint kanıtı değil; GAMER tarafında kabul/yetkilendirme eşleşmesi incelenmeli.
+- Kanıt: OZKAN konsol çıktısı. Özel anahtar içeriği okunmadı/yazdırılmadı; authorized_keys, SSH config, ACL veya servis değişikliği yapılmadı. G2 açık. Sıradaki adım GAMER yerel `administrators_authorized_keys` / kullanıcı `authorized_keys` fingerprint karşılaştırması ve `sshd_config` salt-okunur kontrolü.
