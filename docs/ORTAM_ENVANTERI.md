@@ -119,3 +119,8 @@ Oturum hafızası sıkışsa bile bu dosya esastır.
 ## GAMER AÇIK / TERMINAL AYRIMI (kullanıcı bildirimi — canlı çıktı bekleniyor)
 - GAMER şu anda açık. GAMER canary/bağlantı komutu ayrı PowerShell terminalinde; kalan MONSTER B0-B3 + KONTROL işleri ayrı terminal(ler)de çalıştırılacak.
 - Henüz canlı çıktı/kanıt yok; ilgili TODO maddeleri açık kalır. Verilen canary bloğu salt-okunur bağlantı kontrolüdür; gerçek render/iş emri bu blokta yoktur. B3 güç değişikliği yalnız explicit EVET + yönetici guard ile yapılır.
+
+## GAMER AÇIK CANARY (MONSTER -> 192.168.1.100; OZKAN canlı çıktısı)
+- `PORT 22=OPEN`, `PORT 5080=OPEN`; `PORT 8188=TIMEOUT`, `PORT 11434=TIMEOUT`; HTTP 8188/11434 timeout; `GET /api/jobs` = HTTP 404; SSH `RC=255 Permission denied (publickey)`.
+- Yorum: GAMER'a ağ üzerinden sshd ve AgentBridge portu ulaşılabilir. 8188/11434'ün LAN'dan timeout vermesi servislerin kapalı olduğunu tek başına kanıtlamaz; önceki kayıtta `127.0.0.1` bind/LAN kapalı bilgisi var. `/api/jobs` list ucu değil, doğru sağlık ucu envanter:78'deki `GET /api/ping`. SSH sorunu ağ değil `publickey` kimlik doğrulaması; key/kullanıcı/authorized_keys kontrolü gerekir. Hiçbir sistem değişikliği yapılmadı; G1/G2/G4 açık.
+- Kanıt: OZKAN konsol çıktısı + `C:\HYPEORBIT_System\_KANIT\gamer_acik_canary.txt`.
