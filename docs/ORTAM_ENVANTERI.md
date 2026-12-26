@@ -139,3 +139,39 @@ Oturum hafızası sıkışsa bile bu dosya esastır.
 ## GAMER HARİÇ ÇALIŞMA MODU (kullanıcı kararı)
 - GAMER açık olsa da şu an kullanılamıyor. G1-G11, SSH/authorized_keys, GAMER'a bağlı Tailscale, video ve DHCP işleri şimdilik durduruldu; TODO Bölüm 2 `[!]` beklemede.
 - Öncelik MONSTER'deki B0-B3 + KONTROL raporları. GAMER'a bağlı SSH, Tailscale, firewall, DHCP veya render işlemleri bu aşamada yapılmayacak.
+
+## MONSTER B0-B3 + KONTROL RAPORU (23.12 — canlı çıktı)
+- B0-B2 rapor dosyaları ve KONTROL özeti oluşturuldu. B3 promptuna `h` girildi; betik yalnız `EVET` durumunda `powercfg /change` çalıştırdığı için `T12_guc_raporu.txt` = `GUC_DEGISIKLIGI_YAPILMADI`. Güç ayarı değiştirilmedi.
+- T11 rapor özeti: `JUNCTION_OK=559`, `JUNCTION_KIRIK=0`; `GERCEK_KLASOR=17`, `AYNI=0`, `FARKLI=1`, `HEVAZ=16`. Görünen örnekler arasında gerçek klasör `web` ve `web-development` var; tam gerçek-klasör listesi ve karşılaştırma ayrıntıları istenecek.
+- Yorum: junction satırlarındaki `YEREL_FILES=0` ve `SHARED_FILES=0`, junction'ların boş olduğu anlamına gelmez; rapor betiği reparse point içeriğini saymadığı için bu alanlar junctionlar için anlamlı değildir. 17 gerçek klasörün `skills_shared` eşleşmesi ayrıca incelenmeli. T11 henüz kapalı değil; T9 panel ve B0 ENV raporlarının tam içeriği de bekleniyor.
+- Kanıt: OZKAN konsol çıktısı; raporlar `C:\HYPEORBIT_System\_KANIT\` altında. Hiçbir GAMER veya güç ayarı değişikliği yapılmadı.
+- T11 gerçek-klasör ayrıntısı: `research` yerel 1 dosya/179 bayt, shared 2 dosya/941 bayt ve `FARKLI`; `productivity` yerel 56 dosya/437825 bayt, shared 0 ve `HEVAZ`. Diğer görünen gerçek klasörler `creative`, `devops`, `email`, `media`, `note-taking`, `security`, `social-media`, `software-development`, `web`, `web-development` olarak raporlandı. HEVAZ, shared karşılığının yokluğu veya rapor betiğinin karşılaştıramaması anlamına gelebilir; dosya içerikleri değiştirilmedi.
+- B0 ENV: sorgulanan `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `TOZ_GAMER_BRIDGE_URL`, `HYPEORBIT_ROOT`, `HO_SEED_DEMO`, `HO_HMAC_SECRET`, `DATABASE_URL` değerleri current PowerShell Process/User/Machine kapsamlarında `YOK`. Yalnız `C:\HYPEORBIT_System\tools\_GAMER_PAKET\Hybrit_HypeOrbit_v12.1\Gemini_Carbon\.env` içinde `DATABASE_URL=VAR len=67 <MASKLI>` bulundu. Paneli çalıştıran `D:\HYPEORBIT_Doc\07_PROJELER\Hybrit_HypeOrbit_v12.1\Gemini_Carbon` klonu bu taramada yok; ENV henüz kapanmadı.
+- T9 panel: log son satırlarında `8710 DINLEYEN YOK`, `OLDUR-DURUM=BOS`, `HEALTH=200 OK` ve `HATA_IMZASI_YOK` birlikte görünüyor; bu çelişki taze listener/health ve log zaman damgasıyla doğrulanmalı. BAT 10 satır; panel `D:\HYPEORBIT_Doc\07_PROJELER\Hybrit_HypeOrbit_v12.1\Gemini_Carbon` klonundan `npx next start -H 192.168.1.13 -p 8710` ile başlatılıyor. T9 açık; bind/restart yapılmadı.
+
+## MONSTER PANEL + TAILSCALE READ-ONLY SONUCU
+- `PANEL_RESTART.log` metadata: son yazılma `22.12.2026 11:49:49`, boyut 51 bayt; içeriği `8710 DINLEYEN YOK` / `OLDUR-DURUM=BOS` / `HEALTH=200 OK`. Log tarihli ve çelişkili; tek başına güncel panel çökmesi kanıtı değil.
+- Canlı test: `192.168.1.13:8710` TCP=True ve `GET /api/health` HTTP 200 `{"ok":true}`. `127.0.0.1:8710` TCP=False ve HTTP bağlantı hatası; `100.109.115.47:8710` de TCP=False ve HTTP bağlantı hatası. Panel LAN bind nedeniyle localhost/Tailscale IP üzerinden doğrudan erişilemiyor.
+- `Get-NetTCPConnection -LocalPort 8710 -State Listen` çıktısı boş; ancak LAN TCP+HTTP 200 kanıtı nedeniyle bunu tek başına dinleyici yok kanıtı saymıyoruz. `netstat`/port 9120 kontrolü gerekecek.
+- Tailscale status listesinde MONSTER `100.109.115.47 hypeorbit-monster` ve mobile `100.69.216.60 hypeorbit-mobile` görünüyor; `tailscale ip -4` = `100.109.115.47`.
+- **Tailscale Serve zaten etkin:** `https://hypeorbit-monster.tail5cf16c.ts.net (tailnet only)` ve `/ proxy http://127.0.0.1:9120`. Mevcut proxy hedefi panelin `8710` portu değil; Serve üzerinden panel yayınlandığı söylenemez. Serve URL/9120 listener ve health ayrıca salt-okunur doğrulanmalı.
+- T3/T9 açık. Serve hedefi, panel bind, ACL, firewall veya restart değişikliği yapılmadı; bunlardan biri için explicit onay gerekir. GAMER işlemleri kapsam dışı kalıyor.
+- Taze `netstat`: `192.168.1.13:8710 LISTENING PID=13848`; `127.0.0.1:9120 LISTENING PID=3548`. Önceki boş `Get-NetTCPConnection` çıktısı dinleyici yok kanıtı değildir; `netstat` dinleyiciyi doğruladı.
+- 9120 localhost health: HTTP 200, `{"ok":true,"version":"1.1.0","displayVersion":"1.1.0","commit":"064c0c9df2d1df27a813b5978bcd11fd757dcb2d","auth_required":true}`. `192.168.1.13:9120` bağlantı hatası veriyor; 9120 yalnız loopback dinliyor.
+- Serve health: `https://hypeorbit-monster.tail5cf16c.ts.net/api/health` HTTP 200 ve gövde 9120 health gövdesiyle aynı; `FINAL` aynı Serve URL'si. Serve proxy->9120 kanalı çalışıyor. PID 3548 command line `hermes.exe gateway run` olduğu için 9120'nin Hermes gateway'i olduğu doğrulandı; HypeOrbit paneli değildir.
+- Process kimlikleri PID 3548 (Hermes gateway) ve PID 13848 (Next.js panel) için doğrulandı. Serve hedefi/bind/ACL/restart için explicit onay bekleniyor.
+
+## MONSTER PROCESS KİMLİKLERİ (canlı output)
+- PID 3548 = `python.exe`; `NousResearch.HermesBundled_2026.8563.939.0_x64` paketinden çalışıyor; command line `hermes.exe gateway run`; parent PID `17860`; created output `12/24/2026 22:52:42`. **9120 = Hermes gateway.**
+- PID 13848 = `node.exe`; executable `C:\HYPEORBIT_System\tools\node\node.exe`; command line `next start -H 192.168.1.13 -p 8710`; parent PID `13676`; created output `12/23/2026 22:35:36`. **8710 = HypeOrbit Next.js panel.**
+- Sonuç: mevcut Tailscale Serve `/ proxy http://127.0.0.1:9120` ile **Hermes gateway'i** yayınlıyor; HypeOrbit panelini yayınlamıyor. Serve hedefini panel için değiştirmek mevcut Hermes/mobile erişimini bozabilir; explicit onay olmadan Serve/panel değişikliği YOK.
+- Panel log timestamp `22.12.2026 11:49:49`; canlı panel process creation output `12/23/2026 22:35:36`. Logdaki `8710 DINLEYEN YOK` / `HEALTH=200 OK` çelişkisi güncel çökme kanıtı değildir; T9 açık.
+- Hermes process path version `2026.8563.939.0`; önceki envanter kaydı `2026.8478.2506.0` ile farklı. Canlı sürüm ayrıca doğrulanmalı; eski kaydı sessizce değiştirmedim.
+- Sıradaki read-only adım: parent PID `17860`/`13676` process metadata ve Hermes gateway/Serve yapılandırmasının salt-okunur incelemesi. Bind/restart/Serve/ACL/firewall için explicit onay gerekir.
+- Parent process output: PID `17860` = `hermes.exe`, command line `hermes.exe gateway run`, parent PID `15468`, created output `12/24/2026 22:52:41`. PID `13676` = `cmd.exe`, command line `cmd.exe /d /s /c next start -H 192.168.1.13 -p 8710`, parent PID `8924`, created output `12/23/2026 22:35:36`.
+- `tailscale serve get-config` flagsiz çalıştırıldığında `must specify either --service=svc:<service-name> or --all` hatası verdi; bu bir config değişikliği veya Serve hatası değildir. Resmi dokümanda read-only listeleme için `tailscale serve get-config --all` belirtiliyor. Serve status değişmedi: `/ proxy http://127.0.0.1:9120` (Hermes gateway).
+
+## MONSTER NON-GAMER READ-ONLY KOD KAYDI VE KONSOL KANITI
+- Nihai kod kullanıcı tarafından `docs/MONSTER_NON_GAMER_READONLY.ps1` olarak olduğu gibi kaydedildi.
+- Kullanıcı konsol çıktısı: rapor klasörü `C:\HYPEORBIT_System\_KANIT\MONSTER_NON_GAMER_20261226_031916`; `YONETICI=False`; `DEGISIKLIK_YAPILMADI`; T11 `GERCEK=17 JUNCTION_OK=559 JUNCTION_KIRIK=0 AYNI=0 FARKLI=1 HEVAZ=16`.
+- Konsol `>>` devam satırlarıyla etkileşimli çalıştırılmış; paylaşılan çıktı tek `.ps1` dosyasının tam çalıştırma kanıtı değildir. T9 kök nedeni, T11 kopya/junction kararı, T12 güç/DHCP, ENV eksikleri ve notebook bulgu analizi kapanmadı. GAMER/Tailscale değişikliği yapılmadı.
