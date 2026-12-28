@@ -5,10 +5,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "tsx --test tests/workerPolicy.test.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/jetbrains-mono": "6.0.1",
+    "@fontsource-variable/space-grotesk": "6.0.1",
     "dotenv": "17.3.1",
     "drizzle-orm": "0.45.2",
     "framer-motion": "^15.0.2",
@@ -29,6 +33,7 @@
     "eslint-config-next": "16.4.6",
     "postcss": "8.5.23",
     "tailwindcss": "4.1.17",
+    "tsx": "4.23.16",
     "typescript": "5.9.3"
   }
 }

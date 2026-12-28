@@ -1,4 +1,4 @@
-import { simWorkerTick } from "./worker";
+import { realWorkerTick } from "./worker";
 
 /**
  * A+ EMIR YASAM DONGUSU (OZKAN 22.12 onayi): uretim kendiliginden ilerler.
@@ -29,10 +29,8 @@ export function ensureAutoTick() {
   if (g.__hoAutoTick || g.__hoSimRunning) return;
   g.__hoAutoTick = setInterval(() => {
     if (g.__hoSimRunning) return;
-    // skipHeartbeat: GAMER canliligi yalnizca GERCEK GAMER worker'inin
-    // /api/worker/heartbeat POST'u ile olculur. Autotick (panel uzerindeki
-    // GPU tick'i) kalp atarsa GAMER kapaliyken bile effective=true kalir
-    // (yeşil rozet + claim zinciri GAMER aci sanir + bridge hatalari).
-    void simWorkerTick(undefined, { real: true, skipHeartbeat: true }).catch(() => {});
+    // realWorkerTick never emits a heartbeat. GAMER canliligi yalnizca
+    // GERCEK GAMER worker'inin /api/worker/heartbeat POST'u ile olculur.
+    void realWorkerTick().catch(() => {});
   }, TICK_MS);
 }

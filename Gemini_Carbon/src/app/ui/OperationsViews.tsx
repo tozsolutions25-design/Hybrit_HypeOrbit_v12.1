@@ -21,8 +21,6 @@ import {
   Lock,
   Paperclip,
   Play,
-  Power,
-  PowerOff,
   RefreshCw,
   RotateCcw,
   Search,
@@ -1042,7 +1040,7 @@ export function GamerView({ st, run, busy }: { st: S; run: RunFn; busy: boolean 
             </div>
           </div>
           <div className="mt-3 rounded-lg border border-orange-500/20 bg-orange-500/[0.06] px-2.5 py-1.5 text-[10.5px] text-orange-200">
-            Bu ortamda gerçek GPU / ComfyUI yok; worker <b>SİMÜLE</b> çalışır.
+            Gerçek GPU / ComfyUI bu ortamda doğrulanamadı. <b>ONLINE</b> yalnız gerçek worker heartbeat ile görünür.
           </div>
         </div>
 
@@ -1071,20 +1069,10 @@ export function GamerView({ st, run, busy }: { st: S; run: RunFn; busy: boolean 
           </p>
         </Panel>
 
-        <Panel icon={Play} title="Simülasyon Kontrolleri" subtitle="Gerçek TOZ-GAMER yerine test tetikleri">
-          <div className="flex flex-col gap-2">
-            <div className="grid grid-cols-2 gap-2">
-              <button type="button" className={btnBase} disabled={busy} onClick={() => run("Gamer aç", "gamer", { op: "online" })}>
-                <Power className="h-3.5 w-3.5 text-emerald-400" /> Gamer&apos;ı Aç
-              </button>
-              <button type="button" className={btnBase} disabled={busy} onClick={() => run("Gamer kapat", "gamer", { op: "offline" })}>
-                <PowerOff className="h-3.5 w-3.5 text-rose-400" /> Kapat
-              </button>
-            </div>
-            {/* A+ KALAN-4 (22.12 OZKAN): "Worker tick" butonu KALDIRILDI —
-                elle tick sim tick'ini tetikliyordu (SIM-TOZ-GAMER sahte
-                tamamlama); uretim artik autotick (gercek, 5 sn) ile. */}
-          </div>
+        <Panel icon={Play} title="GAMER Durum Kontrolleri" subtitle="Canlılık gerçek worker heartbeat ile ölçülür">
+          <p className="text-[11px] leading-relaxed text-slate-400">
+            Panelden GAMER’i online yapma veya simüle tick başlatma butonu yoktur. Gerçek worker heartbeat vermediğinde rozet OFFLINE kalır.
+          </p>
         </Panel>
       </div>
 
