@@ -9,13 +9,13 @@ import { getVaultSnapshot, listOutputs, readOutputRaw, readSafeFile } from "@/li
 import { openTicket, runSandbox } from "@/lib/ho/opencode";
 import { listNotebooks, weekendMeeting } from "@/lib/ho/notebooks";
 import { decideQuarantine, ingestUntrusted } from "@/lib/ho/quarantine";
-import { heartbeat, release, setMode, setOffline } from "@/lib/ho/queue";
+import { release, setMode, setOffline } from "@/lib/ho/queue";
 import { recoverFromStop, triggerStop } from "@/lib/ho/sentinel";
 import { addUrls, getOrderSources, listFolders, scanFolder, uploadFiles } from "@/lib/ho/sources";
 import { latestSim, resetToBlank, runFullSimulation } from "@/lib/ho/sim";
 import { dashboardState, listEvidence, readEvidence } from "@/lib/ho/state";
 import { addNote, archiveWeek, fridaySummary, graphify, verifyGraph } from "@/lib/ho/weekly";
-import { simWorkerTick } from "@/lib/ho/worker";
+import { realWorkerTick } from "@/lib/ho/worker";
 import { ensureAutoTick } from "@/lib/ho/autotick";
 import { isoWeek } from "@/lib/ho/util";
 
@@ -135,8 +135,13 @@ export async function POST(req: Request, ctx: Ctx) {
         await release(String(b.job), "OZKAN");
         return NextResponse.json({ ok: true });
       case "gamer": {
-        if (b.op === "tick") return NextResponse.json(await simWorkerTick(undefined, { real: true }));
-        if (b.op === "online") return NextResponse.json(await heartbeat({ workerId: "SIM-TOZ-GAMER", simulated: true }));
+        if (b.op === "tick") return NextResponse.json(await realWorkerTick());
+        if (b.op === "online") {
+          return NextResponse.json(
+            { error: "GAMER online yalniz gercek worker heartbeat ile degistirilebilir", code: "GAMER_ONLINE_MANUAL_BLOCKED" },
+            { status: 400 },
+          );
+        }
         if (b.op === "offline") {
           await setOffline("dashboard");
           return NextResponse.json({ ok: true });

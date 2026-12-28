@@ -88,8 +88,8 @@ export async function environmentAudit(): Promise<EnvItem[]> {
       ? { id: "ENV-PWSH", status: "OK", msg: "PowerShell mevcut" }
       : { id: "ENV-PWSH", status: "DOGRULANAMADI", msg: "PowerShell yok: setup/windows/*.ps1 betikleri bu ortamda CALISTIRILAMADI (yalniz yazildi)" },
   );
-  items.push({ id: "ENV-GAMER-NET", status: "EKSIK_BILGI", msg: "TOZ-GAMER hostname/IP verilmedi; ping/ag testi yapilamadi" });
-  items.push({ id: "ENV-COMFY-OLLAMA", status: "DOGRULANAMADI", msg: "ComfyUI/Ollama/GPU bu ortamda yok; render SIMULE edildi" });
+  items.push({ id: "ENV-GAMER-NET", status: "EKSIK_BILGI", msg: "Canli GAMER ag testi bu ortamda yapilamadi; router_config degeriyle ayri canli test gerekir" });
+  items.push({ id: "ENV-COMFY-OLLAMA", status: "DOGRULANAMADI", msg: "ComfyUI/Ollama/GPU bu ortamda yok; gercek render bu ortamda dogrulanamadi" });
   items.push({ id: "ENV-ACL", status: "DOGRULANAMADI", msg: "Windows NTFS ACL zorlamasi test edilemedi; yazma siniri uygulama katmaninda dogrulandi" });
   items.push(
     process.env.HYPEORBIT_OWNER_TOKEN

@@ -22,6 +22,7 @@ import {
 } from "./gpu";
 import { claim, complete, failJob, heartbeat, type LockParams } from "./queue";
 import { sha256 } from "./util";
+import { renderModeForClaim } from "./workerPolicy";
 
 type ClaimedJob = {
   code: string;
@@ -246,7 +247,9 @@ async function startRealRender(job: JobRow, wid: string): Promise<TickResult> {
 
 export async function simWorkerTick(workerId = "SIM-TOZ-GAMER", opts: SimOpts = {}) {
   const wid = opts.real ? "GPU-TOZ-GAMER" : workerId;
-  if (!opts.skipHeartbeat) await heartbeat({ workerId: wid, simulated: !opts.real });
+  // A panel tick must never create a GAMER heartbeat. Only the real worker's
+  // authenticated /api/worker/heartbeat endpoint can mark GAMER online.
+  if (!opts.skipHeartbeat && !opts.real) await heartbeat({ workerId: wid, simulated: true });
   if (opts.real) {
     try {
       const inflight = await realGpuTickInFlight(wid);
@@ -258,10 +261,18 @@ export async function simWorkerTick(workerId = "SIM-TOZ-GAMER", opts: SimOpts = 
   const c = await claim(wid);
   if (!("job" in c) || !c.job) return { status: c.reason ?? "NO_JOB" } as { status: string; job?: ClaimedJob; sha256?: string; error?: string; code?: string };
   const job = c.job as ClaimedJob;
-  if (opts.real && (job.stage === "DRAFT_LOWRES" || job.stage === "FINAL_HIGHRES")) {
+  const mode = renderModeForClaim(job.stage, !!opts.real);
+  if (mode === "unsupported") {
     const row = await getJobRow(job.code);
-    if (row) return await startRealRender(row, wid);
+    if (row) await failJob(row.id, row.code, "REAL_RENDER_UNSUPPORTED_STAGE");
+    return { status: "ERROR", error: "REAL_RENDER_UNSUPPORTED_STAGE", code: "REAL_RENDER_UNSUPPORTED_STAGE", job };
   }
+  if (mode === "real") {
+    const row = await getJobRow(job.code);
+    if (!row) return { status: "ERROR", error: "JOB_ROW_MISSING", code: "JOB_ROW_MISSING", job };
+    return await startRealRender(row, wid);
+  }
+  // renderArtifact is reachable only through the explicit simulation mode.
   const art = renderArtifact(job);
   try {
     const r = await complete({
@@ -275,4 +286,9 @@ export async function simWorkerTick(workerId = "SIM-TOZ-GAMER", opts: SimOpts = 
   } catch (e) {
     return { status: "ERROR", job, error: (e as Error).message, code: (e as { code?: string }).code };
   }
+}
+
+/** Production tick: never emits a heartbeat and never falls back to simulation. */
+export async function realWorkerTick() {
+  return simWorkerTick("GPU-TOZ-GAMER", { real: true, skipHeartbeat: true });
 }
